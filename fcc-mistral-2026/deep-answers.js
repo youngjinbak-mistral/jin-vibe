@@ -2,7 +2,7 @@
   var FCC_DEEP_ANSWERS = [
   {
     "id": "q-tacit",
-    "status": "personal_draft",
+    "status": "final",
     "tag": {
       "ko": "암묵지와 문제 해결",
       "en": "Tacit Knowledge"
@@ -12,11 +12,11 @@
       "en": "How do you manage tacit knowledge and approach structured problem-solving?"
     },
     "short_answer": {
-      "ko": "모든 것을 기록하려 하기보다, 중요한 의사결정과 다시 쓸 원칙만 남깁니다.",
-      "en": "Instead of documenting everything, I record key decisions and reusable principles."
+      "ko": "이해가 처음, 구조화는 귀납적으로, 반복적 리뷰.",
+      "en": "Understand, think inductive, iterate and review."
     },
     "answer": {
-      "ko": "모든 경험을 문서로 정리하면 기록 자체가 부담이 됩니다. 중요한 결정을 내릴 때 세 가지만 짧게 적습니다. 어떤 가정으로 선택했는지, 무엇이 달라지면 판단을 바꿀지, 다음에 비슷한 상황이 오면 적용할 한 줄 원칙이 무엇인지입니다. 이 메모가 쌓이면 실무에서 꺼내 쓸 수 있는 기준이 됩니다.",
+      "ko": "충분한 이해가 선행돼야만 제대로 진짜 정보를 찾아낼 수 있습니다. 전체 구조를 처음부터 만들려고 하면 놓치거나 틀리는 부분이 생기기 쉽습니다. 일단 모으고, 그 다음 정리해야 합니다. 가능하면 전문가와 반복적으로 리뷰하고 개선해야 합니다.",
       "en": "Trying to archive every experience turns note-taking into overhead. When I make an important call, I write down three things: the assumption behind it, what would make me change course, and one principle to reuse next time. Over time, those short notes become working judgment."
     },
     "author_note": {
@@ -26,7 +26,7 @@
   },
   {
     "id": "q-overload",
-    "status": "personal_draft",
+    "status": "final",
     "tag": {
       "ko": "정보 과부하",
       "en": "Attention Filter"
@@ -50,7 +50,7 @@
   },
   {
     "id": "q-strategy",
-    "status": "personal_draft",
+    "status": "final",
     "tag": {
       "ko": "전략적 사고",
       "en": "Strategic Thinking"
@@ -74,7 +74,7 @@
   },
   {
     "id": "q-unknowns",
-    "status": "personal_draft",
+    "status": "final",
     "tag": {
       "ko": "불확실성 대응",
       "en": "Unknown-Unknowns"
@@ -88,7 +88,7 @@
       "en": "Instead of overthinking alone, I run the smallest real test to get feedback from reality."
     },
     "answer": {
-      "ko": "책상 앞에서 생각만 거듭해서는 내가 놓치고 있는 변수를 찾기 어렵습니다. 초안이 거칠더라도 작은 프로토타입을 만들거나 현업 사람에게 바로 보여주면, 미처 예상하지 못한 제약과 질문이 금방 드러납니다. 현실과 부딪히는 횟수를 늘리는 것이 가장 빠릅니다.",
+      "ko": "책상 앞에서 생각만 거듭해서는 내가 놓치고 있는 변수를 찾기 어렵습니다. 초안이 거칠더라도 작은 프로토타입을 만들거나 현업 사람에게 바로 보여주면, 미처 예상하지 못한 제약과 질문이 금방 드러납니다. 현실과 부딪히는 횟수를 늘리는 것이 가장 빠릅니다. 근데, 뭘 알고 싶은 건가요?",
       "en": "Sitting at a desk rarely uncovers variables you do not know exist. Putting a rough prototype or draft in front of a real user or colleague surfaces hidden constraints right away. Direct contact beats extended speculation."
     },
     "author_note": {
@@ -98,7 +98,7 @@
   },
   {
     "id": "q-reflection",
-    "status": "personal_draft",
+    "status": "final",
     "tag": {
       "ko": "성장과 회고",
       "en": "Reflection Loops"
@@ -122,7 +122,7 @@
   },
   {
     "id": "q-living",
-    "status": "personal_draft",
+    "status": "final",
     "tag": {
       "ko": "삶의 균형",
       "en": "Living Well"
@@ -132,11 +132,11 @@
       "en": "When you ask yourself whether you are living well, what do you look at?"
     },
     "short_answer": {
-      "ko": "삶을 점수표로 관리하기보다 일, 관계, 호기심 세 가지만 가끔 점검합니다.",
-      "en": "Rather than treating life as a scorecard, I periodically check work, relationships, and curiosity."
+      "ko": "기준이 스스로에게 있지 않은 한은 답이 없습니다.",
+      "en": "Rather than treating life as a scorecard, find your own meaning."
     },
     "answer": {
-      "ko": "매일 최적화하고 남과 비교하면 성취가 쌓여도 마음이 편하지 않습니다. 가끔 세 가지를 묻습니다. 지금 하는 일이 저를 조금이라도 자라게 하는지, 소중한 사람들과 충분한 시간을 보내고 있는지, 여전히 알고 싶은 것이 남아 있는지입니다. 이 세 가지가 크게 어긋나지 않으면 괜찮다고 생각합니다.",
+      "ko": "잘 사는 게 뭘까요? 저도 모르겠습니다. 왜냐면 그때그때 다르거든요. 잘 산다는 개념을 어떻게 정의할지, 정의된 개념을 어떻게 측정해서 평가할지를 정하는 것만이 대답일 것 같습니다.",
       "en": "Constant optimization and comparison leave little room for peace. Every so often I check three things: whether my work still helps me grow, whether I am present for the people I care about, and whether I still feel curious. If those are mostly aligned, I consider that enough."
     },
     "author_note": {
