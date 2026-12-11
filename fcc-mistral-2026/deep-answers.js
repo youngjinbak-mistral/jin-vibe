@@ -13,15 +13,11 @@
     },
     "short_answer": {
       "ko": "이해가 처음, 구조화는 귀납적으로, 반복적 리뷰.",
-      "en": "Understand, think inductive, iterate and review."
+      "en": "Understand first, structure inductively, iterate and review."
     },
     "answer": {
       "ko": "충분한 이해가 선행돼야만 제대로 진짜 정보를 찾아낼 수 있습니다. 전체 구조를 처음부터 만들려고 하면 놓치거나 틀리는 부분이 생기기 쉽습니다. 일단 모으고, 그 다음 정리해야 합니다. 가능하면 전문가와 반복적으로 리뷰하고 개선해야 합니다.",
-      "en": "Trying to archive every experience turns note-taking into overhead. When I make an important call, I write down three things: the assumption behind it, what would make me change course, and one principle to reuse next time. Over time, those short notes become working judgment."
-    },
-    "author_note": {
-      "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-      "en": "Author note: Personal draft to be expanded directly on GitHub."
+      "en": "Deep understanding has to come first before you can spot what actually matters. Trying to build the whole structure upfront makes it easy to miss things or get them wrong. Gather first, then organize inductively. Whenever possible, review and refine it repeatedly with domain experts."
     }
   },
   {
@@ -42,10 +38,6 @@
     "answer": {
       "ko": "구독 채널을 늘릴수록 이해도가 높아지기보다 불안이 커집니다. 당장 이번 달의 업무나 선택에 영향을 주지 않는 소식은 놓쳐도 괜찮다고 받아들입니다. 더 빨리 읽는 것보다 읽을 대상을 줄이는 편이 훨씬 효과적입니다.",
       "en": "Adding more feeds usually increases anxiety rather than clarity. If an update will not change my work or decisions this month, I am fine missing it. Cutting inputs works better than trying to read faster."
-    },
-    "author_note": {
-      "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-      "en": "Author note: Personal draft to be expanded directly on GitHub."
     }
   },
   {
@@ -66,10 +58,6 @@
     "answer": {
       "ko": "역사는 인간의 동기, 조직의 이해관계, 시장의 구조처럼 쉽게 바뀌지 않는 요소를 보여줍니다. 현재의 트렌드는 기술 역량과 비용 구조가 얼마나 빠르게 달라지고 있는지를 보여줍니다. 두 시선을 함께 보아야 과장에 흔들리지 않고 실질적인 방향을 잡을 수 있습니다.",
       "en": "History shows what stays constant: human incentives, organizational behavior, and market structure. Current trends show how fast capabilities and costs are shifting today. Looking through both lenses keeps you grounded."
-    },
-    "author_note": {
-      "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-      "en": "Author note: Personal draft to be expanded directly on GitHub."
     }
   },
   {
@@ -89,11 +77,7 @@
     },
     "answer": {
       "ko": "책상 앞에서 생각만 거듭해서는 내가 놓치고 있는 변수를 찾기 어렵습니다. 초안이 거칠더라도 작은 프로토타입을 만들거나 현업 사람에게 바로 보여주면, 미처 예상하지 못한 제약과 질문이 금방 드러납니다. 현실과 부딪히는 횟수를 늘리는 것이 가장 빠릅니다. 근데, 뭘 알고 싶은 건가요?",
-      "en": "Sitting at a desk rarely uncovers variables you do not know exist. Putting a rough prototype or draft in front of a real user or colleague surfaces hidden constraints right away. Direct contact beats extended speculation."
-    },
-    "author_note": {
-      "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-      "en": "Author note: Personal draft to be expanded directly on GitHub."
+      "en": "Sitting at a desk rarely uncovers variables you do not know exist. Putting a rough prototype or draft in front of a real user or colleague surfaces hidden constraints right away. Direct contact beats extended speculation. But first, what is it that you actually want to know?"
     }
   },
   {
@@ -114,10 +98,6 @@
     "answer": {
       "ko": "운이 좋아서 얻은 결과를 실력으로 착각하면 다음 선택에서 크게 흔들립니다. 주기적으로 멈춰서 당시 어떤 정보를 가지고 있었고, 어떤 가설로 결정했는지를 돌아봅니다. Act 1의 이야기처럼 결과의 운과 판단의 질을 분리해서 보려 합니다.",
       "en": "Confusing a lucky outcome with good judgment creates blind spots later. Periodically, I look back at what information I had and why I made the call at the time. As in Act 1, separating decision quality from luck helps real learning."
-    },
-    "author_note": {
-      "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-      "en": "Author note: Personal draft to be expanded directly on GitHub."
     }
   },
   {
@@ -133,15 +113,11 @@
     },
     "short_answer": {
       "ko": "기준이 스스로에게 있지 않은 한은 답이 없습니다.",
-      "en": "Rather than treating life as a scorecard, find your own meaning."
+      "en": "Unless the standard comes from yourself, there is no real answer."
     },
     "answer": {
       "ko": "잘 사는 게 뭘까요? 저도 모르겠습니다. 왜냐면 그때그때 다르거든요. 잘 산다는 개념을 어떻게 정의할지, 정의된 개념을 어떻게 측정해서 평가할지를 정하는 것만이 대답일 것 같습니다.",
-      "en": "Constant optimization and comparison leave little room for peace. Every so often I check three things: whether my work still helps me grow, whether I am present for the people I care about, and whether I still feel curious. If those are mostly aligned, I consider that enough."
-    },
-    "author_note": {
-      "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-      "en": "Author note: Personal draft to be expanded directly on GitHub."
+      "en": "What does it even mean to live well? I do not know either, because it changes depending on the season of life. The only real answer may be deciding for yourself how to define living well, and how you choose to measure and evaluate it."
     }
   }
 ];
