@@ -18,13 +18,41 @@
     return node[lang] != null ? node[lang] : (node.ko != null ? node.ko : '');
   }
 
-  function flameMarkSvg() {
-    return '<svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">'
-      + '<rect x="0" y="0" width="4" height="14" rx="1" fill="#FA500F"/>'
-      + '<rect x="6" y="3" width="4" height="11" rx="1" fill="#FF8205"/>'
-      + '<rect x="12" y="0" width="4" height="14" rx="1" fill="#FA500F"/>'
-      + '<rect x="17" y="7" width="3" height="7" rx="1" fill="#8C1D40"/>'
+  function cornerDots() {
+    return '<span class="corner-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  }
+
+  function mistralPixelMSvg() {
+    return '<svg width="21" height="15" viewBox="0 0 7 5" fill="none" shape-rendering="crispEdges" aria-hidden="true">'
+      + '<rect x="0" y="0" width="2" height="1" fill="#ffd800"/><rect x="5" y="0" width="2" height="1" fill="#ffd800"/>'
+      + '<rect x="0" y="1" width="3" height="1" fill="#ffaf00"/><rect x="4" y="1" width="3" height="1" fill="#ffaf00"/>'
+      + '<rect x="0" y="2" width="7" height="1" fill="#ff8205"/>'
+      + '<rect x="0" y="3" width="2" height="1" fill="#fa500f"/><rect x="3" y="3" width="1" height="1" fill="#fa500f"/><rect x="5" y="3" width="2" height="1" fill="#fa500f"/>'
+      + '<rect x="0" y="4" width="2" height="1" fill="#e10500"/><rect x="5" y="4" width="2" height="1" fill="#e10500"/>'
       + '</svg>';
+  }
+
+  function kuShieldSvg() {
+    return '<svg width="17" height="19" viewBox="0 0 18 20" fill="none" aria-hidden="true">'
+      + '<path d="M2 2 H16 V10 C16 14.5 12.5 17.5 9 19 C5.5 17.5 2 14.5 2 10 Z" fill="var(--accent-ku)"/>'
+      + '<path d="M3.5 3.5 H14.5 V9.8 C14.5 13.4 11.7 15.9 9 17.2 C6.3 15.9 3.5 13.4 3.5 9.8 Z" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.7"/>'
+      + '<text x="9" y="12" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700">KU</text>'
+      + '</svg>';
+  }
+
+  function renderParagraphs(text) {
+    return String(text || '')
+      .split(/\n\s*\n/)
+      .map(function (p) { return p.trim(); })
+      .filter(Boolean)
+      .map(function (p) { return '<p class="answer-para">' + escRich(p) + '</p>'; })
+      .join('');
+  }
+
+  function getDeepCards(data, deepAnswers) {
+    if (Array.isArray(deepAnswers) && deepAnswers.length > 0) return deepAnswers;
+    if (root && Array.isArray(root.FCC_DEEP_ANSWERS) && root.FCC_DEEP_ANSWERS.length > 0) return root.FCC_DEEP_ANSWERS;
+    return (data && data.act2_chapters && data.act2_chapters[4] && data.act2_chapters[4].cards) || [];
   }
 
   function renderTopbar(state, data) {
@@ -53,7 +81,8 @@
     }
 
     return '<div class="topbar-inner">'
-      + '<button type="button" class="brand-btn" data-nav="#intro">' + flameMarkSvg() + '<span>F.C.C. <span class="brand-dot">&middot;</span> Mistral AI</span></button>'
+      + '<button type="button" class="brand-btn" data-nav="#intro">'
+      + mistralPixelMSvg() + '<span class="brand-x" aria-hidden="true">&times;</span>' + kuShieldSvg() + '<span>F.C.C.</span></button>'
       + '<nav class="act-nav" aria-label="' + esc(t(ui.nav_aria, lang)) + '">' + navHtml + '</nav>'
       + '<div class="topbar-utils">'
       + '<button type="button" class="util-btn lang-toggle" data-action="toggle-lang" aria-label="' + esc(t(ui.lang_toggle_label, lang)) + '">'
@@ -77,14 +106,14 @@
         + (i < arr.length - 1 ? '<span class="arc-arrow" aria-hidden="true">&rarr;</span>' : '');
     }).join('');
 
-    return '<section class="reading-col intro-wrap">'
-      + '<div class="tag-row"><span class="pill-tag is-ku">' + esc(t(meta.event_badge, lang)) + '</span></div>'
-      + '<p class="eyebrow">' + esc(t(intro.kicker, lang)) + '</p>'
+    return '<section class="reading-col">'
+      + '<div class="aura-frame">' + cornerDots()
+      + '<div class="ku-subtitle">' + esc(t(meta.event_badge, lang)) + '</div>'
+      + '<p class="eyebrow" style="margin:0">' + esc(t(intro.kicker, lang)) + '</p>'
       + '<h1 class="display-title">' + esc(t(intro.headline, lang)) + '</h1>'
-      + '<p class="lead-copy">' + esc(t(meta.subtitle, lang)) + '</p>'
-      + '<div class="surface-card">'
-      + '<h2 class="sub-heading">' + esc(t(meta.title, lang)) + '</h2>'
-      + '<p>' + escRich(t(intro.body, lang)) + '</p>'
+      + '<p class="lead-copy">' + escRich(t(meta.subtitle, lang)) + '</p>'
+      + '<h2 class="sub-heading" style="font-size:var(--text-lg)">' + esc(t(meta.title, lang)) + '</h2>'
+      + '<p style="margin:0">' + escRich(t(intro.body, lang)) + '</p>'
       + '<div class="cta-row">'
       + '<button type="button" class="btn-primary" data-nav="#act1/1">' + esc(t(intro.cta, lang)) + '</button>'
       + '<button type="button" class="btn-secondary" data-nav="#act2/1">' + esc(t(ui.intro_secondary_cta, lang)) + '</button>'
@@ -92,7 +121,7 @@
       + '<div class="speaker-card">'
       + '<div class="speaker-head"><span class="speaker-name">' + esc(t(meta.speaker.name, lang)) + '</span><span class="speaker-role">' + esc(t(meta.speaker.role, lang)) + '</span></div>'
       + '<div class="arc-chips">' + arcHtml + '</div>'
-      + '<div class="icebreaker-box"><span class="icebreaker-label">' + esc(t(ui.speaker_icebreaker_label, lang)) + '</span>' + esc(t(meta.speaker.icebreaker, lang)) + '</div>'
+      + '<div class="icebreaker-box"><span class="icebreaker-label">' + esc(t(ui.speaker_icebreaker_label, lang)) + '</span>' + escRich(t(meta.speaker.icebreaker, lang)) + '</div>'
       + '</div></section>';
   }
 
@@ -111,11 +140,11 @@
       + '</div>'
       + '<div class="vote-controls">'
       + '<div class="vote-counter"><button type="button" class="vote-step-btn" data-action="vote" data-scenario="' + idx + '" data-choice="A" data-delta="-1" aria-label="Decrease A">&minus;</button>'
-      + '<span>A: ' + votes.A + '</span>'
+      + '<span>A ' + votes.A + '</span>'
       + '<button type="button" class="vote-step-btn" data-action="vote" data-scenario="' + idx + '" data-choice="A" data-delta="1" aria-label="Increase A">+</button></div>'
       + '<div class="vote-track" aria-hidden="true"><div class="vote-fill-a" style="width:' + pctA + '%"></div><div class="vote-fill-b" style="width:' + pctB + '%"></div></div>'
       + '<div class="vote-counter"><button type="button" class="vote-step-btn" data-action="vote" data-scenario="' + idx + '" data-choice="B" data-delta="-1" aria-label="Decrease B">&minus;</button>'
-      + '<span>B: ' + votes.B + '</span>'
+      + '<span>B ' + votes.B + '</span>'
       + '<button type="button" class="vote-step-btn" data-action="vote" data-scenario="' + idx + '" data-choice="B" data-delta="1" aria-label="Increase B">+</button></div>'
       + '</div></div>';
   }
@@ -147,7 +176,8 @@
         return '<p class="fw-line style-' + esc(item.style) + (vis ? ' is-visible' : '') + (isNew ? ' fw-line-enter' : '') + '" data-fw-id="' + esc(item.id) + '">' + escRich(item.text) + '</p>';
       }).join('');
 
-      return '<section class="reading-col fourth-wall-stage" data-action="fw-advance" aria-live="polite">'
+      return '<section class="reading-col">'
+        + '<div class="aura-frame fourth-wall-stage" data-action="fw-advance" aria-live="polite">' + cornerDots()
         + '<div class="fw-note">' + esc(t(sc.age_tag, lang)) + ' &middot; ' + esc(t(ui.fourth_wall_chosen_note, lang)) + '</div>'
         + '<div class="fw-lines">' + linesHtml + '</div>'
         + '<div class="fw-controls">'
@@ -156,7 +186,7 @@
             + '<button type="button" class="btn-ghost" data-action="fw-replay">' + esc(t(ui.fourth_wall_replay, lang)) + '</button></div>'
           : '<span class="fw-note">' + esc(t(ui.fourth_wall_hint, lang)) + '</span>'
             + '<button type="button" class="btn-ghost" data-action="fw-show-all">' + esc(t(ui.fourth_wall_show_all, lang)) + '</button>')
-        + '</div></section>';
+        + '</div></div></section>';
     }
 
     var stepperHtml = data.act1_scenarios.map(function (item, si) {
@@ -170,7 +200,7 @@
       var vCount = votes[ch.id] || 0;
       return '<button type="button" class="choice-card' + (sel ? ' is-selected' : '') + (muted ? ' is-muted' : '') + '" data-action="pick-choice" data-scenario="' + idx + '" data-choice="' + esc(ch.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">'
         + '<div class="choice-card-top"><span class="mono-badge">' + esc(t(ui.choice_prefix, lang)) + ' ' + esc(ch.id) + '</span>'
-        + (vCount > 0 ? '<span class="pill-tag is-flame">' + vCount + ' ' + esc(t(ui.vote_total, lang)) + '</span>' : '') + '</div>'
+        + (sel ? '<span class="pill-tag is-flame">' + esc(t(ui.choice_selected, lang)) + '</span>' : (vCount > 0 ? '<span class="pill-tag is-flame">' + vCount + ' ' + esc(t(ui.vote_total, lang)) + '</span>' : '')) + '</div>'
         + '<span class="choice-headline">' + esc(t(ch.label, lang)) + '</span>'
         + '<span class="choice-sub">' + esc(t(ch.short_tag, lang)) + '</span>'
         + '</button>';
@@ -205,6 +235,7 @@
     }
 
     return '<section class="reading-col">'
+      + '<div class="aura-frame">' + cornerDots()
       + '<div class="scenario-meta-row">'
       + '<span class="mono-badge">' + esc(t(ui.scenario_prefix, lang)) + ' ' + esc(sc.number) + ' / 03</span>'
       + '<div class="stepper">' + stepperHtml + '</div>'
@@ -212,10 +243,10 @@
       + '</div>'
       + '<span class="pill-tag is-ku">' + esc(t(sc.age_tag, lang)) + '</span>'
       + '<h1 class="section-title">' + esc(t(sc.title, lang)) + '</h1>'
-      + '<div class="surface-card narrative-card"><p style="margin:0">' + escRich(t(sc.setup, lang)) + '</p><p class="narrative-prompt">' + escRich(t(sc.prompt, lang)) + '</p></div>'
+      + '<div class="narrative-card"><p style="margin:0">' + escRich(t(sc.setup, lang)) + '</p><p class="narrative-prompt">' + escRich(t(sc.prompt, lang)) + '</p></div>'
       + (state.showVoteBar || state.presenter ? renderVoteBar(idx, state, data) : '')
       + '<div class="choice-grid">' + choicesHtml + '</div>'
-      + outcomeHtml + '</section>';
+      + outcomeHtml + '</div></section>';
   }
 
   function renderCh1(ch, state, data) {
@@ -250,11 +281,11 @@
       + '<div class="tag-row"><span class="pill-tag is-ku">' + esc(t(meta.stage, lang)) + '</span>'
       + (role.highlight ? '<span class="pill-tag is-flame">' + esc(t(ui.ch1_you_are_here, lang)) + '</span>' : '') + '</div>'
       + '<h3 style="margin:0;font-size:var(--text-xl)">' + esc(t(role.name, lang)) + '</h3>'
-      + '<p style="margin:0;color:var(--ink-secondary)">' + esc(t(role.focus, lang)) + '</p>'
-      + '<div><div class="mono-badge" style="margin-bottom:8px">' + esc(t(ui.ch1_balance_title, lang)) + '</div>'
+      + '<p style="margin:0;color:var(--ink-secondary)">' + escRich(t(role.focus, lang)) + '</p>'
+      + '<div><div class="mono-badge" style="margin-bottom:6px">' + esc(t(ui.ch1_balance_title, lang)) + '</div>'
       + '<div class="balance-bar-track"><div class="balance-biz" style="width:' + meta.bizPct + '%"></div><div class="balance-tech" style="width:' + meta.techPct + '%"></div></div>'
       + '<div class="balance-labels"><span>' + esc(t(ui.ch1_biz_label, lang)) + ' ' + meta.bizPct + '%</span><span>' + esc(t(ui.ch1_tech_label, lang)) + ' ' + meta.techPct + '%</span></div></div>'
-      + '<div><div class="mono-badge" style="margin-bottom:8px">' + esc(t(ui.ch1_partners_label, lang)) + '</div><div class="partner-chips">' + partnersHtml + '</div></div>'
+      + '<div><div class="mono-badge" style="margin-bottom:6px">' + esc(t(ui.ch1_partners_label, lang)) + '</div><div class="partner-chips">' + partnersHtml + '</div></div>'
       + '</div></div>'
       + '<div class="two-col">' + pointsHtml + '</div></div>';
   }
@@ -282,7 +313,7 @@
       var on = Boolean(state.pocChecks[i]);
       return '<button type="button" class="check-item" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-action="toggle-poc" data-index="' + i + '">'
         + '<span class="check-box" aria-hidden="true">' + (on ? '&#10003;' : '') + '</span>'
-        + '<span><strong style="display:block;margin-bottom:4px">' + esc(t(item.label, lang)) + '</strong><span style="font-size:var(--text-sm);color:var(--ink-secondary)">' + esc(t(item.detail, lang)) + '</span></span>'
+        + '<span><strong style="display:block;margin-bottom:4px">' + esc(t(item.label, lang)) + '</strong><span style="font-size:var(--text-sm);color:var(--ink-secondary)">' + escRich(t(item.detail, lang)) + '</span></span>'
         + '</button>';
     }).join('');
 
@@ -290,14 +321,14 @@
       + '<div class="three-col">' + bottlenecksHtml + '</div>'
       + '<div><h2 class="sub-heading">' + esc(t(ui.ch2_matrix_title, lang)) + '</h2>' + tableHtml + '</div>'
       + '<div class="surface-card">'
-      + '<div class="scenario-meta-row" style="margin-bottom:14px"><h2 class="sub-heading" style="margin:0">' + esc(t(ch.rubric.title, lang)) + '</h2>'
+      + '<div class="scenario-meta-row" style="margin-bottom:12px"><h2 class="sub-heading" style="margin:0">' + esc(t(ch.rubric.title, lang)) + '</h2>'
       + '<div class="cta-row" style="margin-top:0"><button type="button" class="util-btn" data-action="poc-all">' + esc(t(ui.ch2_check_all, lang)) + '</button>'
       + '<button type="button" class="util-btn" data-action="poc-reset">' + esc(t(ui.ch2_reset_checks, lang)) + '</button></div></div>'
       + '<div class="checklist-grid">' + itemsHtml + '</div>'
       + '<div class="verdict-banner is-' + verdictKey + '" aria-live="polite">'
-      + '<div><span class="mono-badge" style="color:inherit">' + esc(t(ui.ch2_verdict_label, lang)) + ' &middot; ' + checkedCount + ' / 4</span>'
+      + '<span class="mono-badge" style="color:inherit">' + esc(t(ui.ch2_verdict_label, lang)) + ' &middot; ' + checkedCount + ' / 4</span>'
       + '<div style="font-weight:700;margin-top:4px">' + esc(t(verdict.title, lang)) + '</div>'
-      + '<div style="font-size:var(--text-sm);opacity:0.9">' + esc(t(verdict.desc, lang)) + '</div></div></div>'
+      + '<div style="font-size:var(--text-sm);opacity:0.92">' + esc(t(verdict.desc, lang)) + '</div></div>'
       + '</div></div>';
   }
 
@@ -313,7 +344,7 @@
       var meta = data.enrichment.ch3_row_meta[i];
       var match = lens === 'all' || meta.lenses.indexOf(lens) !== -1;
       var cls = lens === 'all' ? '' : (match ? ' is-emph' : ' is-dimmed');
-      return '<tr class="' + cls + '"><td><strong>' + esc(t(r.axis, lang)) + '</strong></td><td>' + esc(t(r.detail, lang)) + '</td><td style="color:var(--ink-secondary)">' + esc(t(meta.closed, lang)) + '</td></tr>';
+      return '<tr class="' + cls + '"><td><strong>' + esc(t(r.axis, lang)) + '</strong></td><td>' + escRich(t(r.detail, lang)) + '</td><td style="color:var(--ink-secondary)">' + esc(t(meta.closed, lang)) + '</td></tr>';
     }).join('');
 
     var mobileHtml = ch.comparison.rows.map(function (r, i) {
@@ -321,7 +352,7 @@
       var match = lens === 'all' || meta.lenses.indexOf(lens) !== -1;
       return '<div class="surface-card" style="opacity:' + (match ? '1' : '0.45') + '">'
         + '<strong>' + esc(t(r.axis, lang)) + '</strong>'
-        + '<p style="margin:8px 0 6px;font-size:var(--text-sm)"><span class="mono-badge">Mistral</span> ' + esc(t(r.detail, lang)) + '</p>'
+        + '<p style="margin:8px 0 6px;font-size:var(--text-sm)"><span class="mono-badge">Mistral</span> ' + escRich(t(r.detail, lang)) + '</p>'
         + '<p style="margin:0;font-size:var(--text-sm);color:var(--ink-secondary)">' + esc(t(ui.ch3_col_closed, lang)) + ': ' + esc(t(meta.closed, lang)) + '</p></div>';
     }).join('');
 
@@ -331,20 +362,21 @@
       + '<table class="matrix-table"><thead><tr><th>' + esc(t(ui.ch3_col_axis, lang)) + '</th><th>' + esc(t(ui.ch3_col_mistral, lang)) + '</th><th>' + esc(t(ui.ch3_col_closed, lang)) + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>'
       + '<div class="matrix-cards-mobile">' + mobileHtml + '</div></div>'
       + '<div class="two-col">'
-      + '<div class="surface-card" style="border-left:4px solid var(--accent-ku)"><h3 class="sub-heading" style="font-size:var(--text-lg)">' + esc(t(ch.korea_fit.heading, lang)) + '</h3><p style="margin:0;color:var(--ink-secondary)">' + escRich(t(ch.korea_fit.body, lang)) + '</p></div>'
-      + '<div class="surface-card" style="border-left:4px solid var(--accent-flame)"><h3 class="sub-heading" style="font-size:var(--text-lg)">' + esc(t(ch.signal_filter.heading, lang)) + '</h3><p style="margin:0;color:var(--ink-secondary)">' + escRich(t(ch.signal_filter.body, lang)) + '</p></div>'
+      + '<div class="surface-card" style="border-left:2px solid var(--accent-ku)"><h3 class="sub-heading" style="font-size:var(--text-lg)">' + esc(t(ch.korea_fit.heading, lang)) + '</h3><p style="margin:0;color:var(--ink-secondary)">' + escRich(t(ch.korea_fit.body, lang)) + '</p></div>'
+      + '<div class="surface-card" style="border-left:2px solid var(--accent-primary)"><h3 class="sub-heading" style="font-size:var(--text-lg)">' + esc(t(ch.signal_filter.heading, lang)) + '</h3><p style="margin:0;color:var(--ink-secondary)">' + escRich(t(ch.signal_filter.body, lang)) + '</p></div>'
       + '</div></div>';
   }
 
   function renderCh4(ch, state, data) {
     var lang = state.lang;
     var ui = data.ui;
-    var arcHtml = ch.career_arc.map(function (st, i) {
-      return '<div class="surface-card arc-stage-card">'
+    var arcHtml = ch.career_arc.map(function (st, i, arr) {
+      var cls = 'surface-card arc-stage-card' + (i === 0 ? ' is-ku-origin' : (i === arr.length - 1 ? ' is-mistral-now' : ''));
+      return '<div class="' + cls + '">'
         + '<span class="mono-badge">0' + (i + 1) + '</span>'
         + '<h3 style="margin:0;font-size:var(--text-lg)">' + esc(t(st.stage, lang)) + '</h3>'
-        + '<div><span class="arc-sub-label">' + esc(t(ui.ch4_changed_label, lang)) + '</span><span style="font-size:var(--text-sm);color:var(--ink-secondary)">' + esc(t(st.changed, lang)) + '</span></div>'
-        + '<div><span class="arc-sub-label" style="color:var(--accent-flame-text)">' + esc(t(ui.ch4_transferred_label, lang)) + '</span><span style="font-size:var(--text-sm)">' + esc(t(st.transferred, lang)) + '</span></div>'
+        + '<div><span class="arc-sub-label">' + esc(t(ui.ch4_changed_label, lang)) + '</span><span style="font-size:var(--text-sm);color:var(--ink-secondary)">' + escRich(t(st.changed, lang)) + '</span></div>'
+        + '<div><span class="arc-sub-label" style="color:var(--accent-text)">' + esc(t(ui.ch4_transferred_label, lang)) + '</span><span style="font-size:var(--text-sm)">' + escRich(t(st.transferred, lang)) + '</span></div>'
         + '</div>';
     }).join('');
 
@@ -361,35 +393,39 @@
     }).join('');
 
     return '<div class="section-stack">'
-      + '<div class="three-col">' + arcHtml + '</div>'
+      + '<div><h2 class="sub-heading">' + esc(t(ui.ch4_arc_title, lang)) + '</h2><div class="career-arc-grid">' + arcHtml + '</div></div>'
       + '<div class="surface-card"><h2 class="sub-heading" style="font-size:var(--text-lg)">' + esc(t(ch.tech_bar.heading, lang)) + '</h2><p style="margin:0;color:var(--ink-secondary)">' + escRich(t(ch.tech_bar.body, lang)) + '</p></div>'
       + '<div><span class="pill-tag is-flame">' + esc(t(ch.killer_project.badge, lang)) + '</span>'
       + '<h2 class="sub-heading" style="margin-top:10px">' + esc(t(ch.killer_project.headline, lang)) + '</h2>'
       + '<div class="two-col">'
-      + '<div class="surface-card" style="background:var(--bg-muted)"><h3 style="margin:0 0 10px;font-size:var(--text-lg);color:var(--ink-secondary)">' + esc(t(ui.ch4_wrapper_title, lang)) + '</h3><ul style="margin:0;padding-left:18px;color:var(--ink-secondary);font-size:var(--text-sm)">' + wrapperPts + '</ul></div>'
-      + '<div class="surface-card" style="border-color:var(--accent-flame)"><h3 style="margin:0;font-size:var(--text-lg)">' + esc(t(ui.ch4_eval_title, lang)) + '</h3><div class="killer-steps">' + stepsHtml + '</div></div>'
+      + '<div class="surface-card" style="background:var(--bg-subtle)"><h3 style="margin:0 0 10px;font-size:var(--text-lg);color:var(--ink-secondary)">' + esc(t(ui.ch4_wrapper_title, lang)) + '</h3><ul style="margin:0;padding-left:18px;color:var(--ink-secondary);font-size:var(--text-sm)">' + wrapperPts + '</ul></div>'
+      + '<div class="surface-card" style="border-top:2px solid var(--accent-primary)"><h3 style="margin:0;font-size:var(--text-lg)">' + esc(t(ui.ch4_eval_title, lang)) + '</h3><div class="killer-steps">' + stepsHtml + '</div></div>'
       + '</div></div>'
       + '<div class="two-col">' + extraHtml + '</div></div>';
   }
 
-  function renderCh5(ch, state, data) {
+  function renderCh5(ch, state, data, deepAnswers) {
     var lang = state.lang;
     var ui = data.ui;
     var gate = data.act3_reveal.spoiler_gate;
-    var tags = data.enrichment.ch5_theme_tags[lang] || [];
-    var allOpen = ch.cards.every(function (c) { return Boolean(state.openCards[c.id]); });
+    var cards = getDeepCards(data, deepAnswers);
+    var allOpen = cards.every(function (c) { return Boolean(state.openCards[c.id]); });
 
-    var cardsHtml = ch.cards.map(function (c, i) {
+    var cardsHtml = cards.map(function (c, i) {
       var open = Boolean(state.openCards[c.id]);
+      var bodyText = c.answer ? t(c.answer, lang) : t(c.detail, lang);
+      var isDraft = c.status === 'personal_draft';
+      var tagText = c.tag ? t(c.tag, lang) : '';
       return '<div class="accordion-item' + (open ? ' is-open' : '') + '">'
         + '<button type="button" class="accordion-trigger" data-action="toggle-card" data-id="' + esc(c.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
         + '<span class="mono-badge">Q' + (i + 1) + '</span>'
         + '<span><strong style="display:block">' + esc(t(c.question, lang)) + '</strong></span>'
-        + '<span class="pill-tag">' + esc(tags[i] || '') + ' ' + (open ? '&minus;' : '+') + '</span>'
+        + '<span class="pill-tag">' + esc(tagText) + ' ' + (open ? '&minus;' : '+') + '</span>'
         + '</button>'
         + '<div class="accordion-panel"><div class="accordion-inner"><div class="accordion-body">'
-        + '<p class="accordion-short">' + escRich(t(c.short_answer, lang)) + '</p>'
-        + '<p style="margin:0">' + escRich(t(c.detail, lang)) + '</p>'
+        + (isDraft ? '<span class="draft-pill">' + esc(t(ui.ch5_draft_badge, lang)) + '</span>' : '')
+        + (c.short_answer ? '<p class="accordion-short">' + escRich(t(c.short_answer, lang)) + '</p>' : '')
+        + renderParagraphs(bodyText)
         + '</div></div></div></div>';
     }).join('');
 
@@ -398,12 +434,12 @@
       + '<button type="button" class="util-btn" data-action="cards-toggle-all">' + esc(allOpen ? t(ui.ch5_collapse_all, lang) : t(ui.ch5_expand_all, lang)) + '</button></div>'
       + '<div class="accordion-list">' + cardsHtml + '</div>'
       + '<div class="curtain-gate">'
-      + '<div><span class="mono-badge" style="color:#FF8205">' + esc(t(gate.badge, lang)) + '</span><p>' + esc(t(gate.prompt, lang)) + '</p></div>'
+      + '<div><span class="mono-badge" style="color:var(--orange-300)">' + esc(t(gate.badge, lang)) + '</span><p>' + esc(t(gate.prompt, lang)) + '</p></div>'
       + '<button type="button" class="btn-primary" data-action="open-curtain">' + esc(t(gate.button, lang)) + '</button>'
       + '</div></div>';
   }
 
-  function renderAct2(state, data) {
+  function renderAct2(state, data, deepAnswers) {
     var lang = state.lang;
     var ui = data.ui;
     var idx = state.route.index;
@@ -423,7 +459,7 @@
     else if (idx === 1) body = renderCh2(ch, state, data);
     else if (idx === 2) body = renderCh3(ch, state, data);
     else if (idx === 3) body = renderCh4(ch, state, data);
-    else body = renderCh5(ch, state, data);
+    else body = renderCh5(ch, state, data, deepAnswers);
 
     return '<section>'
       + '<p class="eyebrow">' + esc(t(ui.act2_eyebrow, lang)) + ' &middot; ' + esc(ch.number) + ' / 05</p>'
@@ -433,7 +469,7 @@
       + '<h1 class="section-title">' + esc(t(ch.title, lang)) + '</h1>'
       + '<p class="lead-copy">' + escRich(t(ch.lead, lang)) + '</p>'
       + body
-      + '<div class="cta-row" style="justify-content:space-between;margin-top:36px">'
+      + '<div class="cta-row" style="justify-content:space-between;margin-top:32px">'
       + (idx > 0 ? '<button type="button" class="btn-secondary" data-nav="#act2/' + idx + '">' + esc(t(ui.prev_chapter, lang)) + '</button>' : '<span></span>')
       + (idx < 4 ? '<button type="button" class="btn-primary" data-nav="#act2/' + (idx + 2) + '">' + esc(t(ui.next_chapter, lang)) + '</button>' : '<span></span>')
       + '</div></div></section>';
@@ -462,12 +498,13 @@
     }).join('');
 
     return '<section class="section-stack">'
-      + '<div><p class="eyebrow">' + esc(t(ui.act3_eyebrow, lang)) + '</p>'
+      + '<div class="aura-frame">' + cornerDots()
+      + '<p class="eyebrow" style="margin:0">' + esc(t(ui.act3_eyebrow, lang)) + '</p>'
       + '<h1 class="display-title">' + esc(t(r.headline, lang)) + '</h1>'
-      + '<p class="lead-copy">' + escRich(t(r.subhead, lang)) + '</p></div>'
+      + '<p class="lead-copy" style="margin-bottom:0">' + escRich(t(r.subhead, lang)) + '</p></div>'
       + '<div class="two-col">'
-      + '<div class="surface-card" style="border-top:3px solid var(--accent-ku)"><span class="pill-tag is-ku">' + esc(t(r.split.human.badge, lang)) + '</span><ul style="margin:14px 0 0;padding-left:18px;color:var(--ink-secondary)">' + humanItems + '</ul></div>'
-      + '<div class="surface-card" style="border-top:3px solid var(--accent-amber)"><span class="pill-tag is-flame">' + esc(t(r.split.ai.badge, lang)) + '</span><ul style="margin:14px 0 0;padding-left:18px;color:var(--ink-secondary)">' + aiItems + '</ul></div>'
+      + '<div class="surface-card" style="border-top:2px solid var(--accent-ku)"><span class="pill-tag is-ku">' + esc(t(r.split.human.badge, lang)) + '</span><ul style="margin:14px 0 0;padding-left:18px;color:var(--ink-secondary)">' + humanItems + '</ul></div>'
+      + '<div class="surface-card" style="border-top:2px solid var(--accent-primary)"><span class="pill-tag is-flame">' + esc(t(r.split.ai.badge, lang)) + '</span><ul style="margin:14px 0 0;padding-left:18px;color:var(--ink-secondary)">' + aiItems + '</ul></div>'
       + '</div>'
       + '<div class="surface-card pipeline-flow">'
       + '<div><h2 class="sub-heading" style="margin-bottom:4px">' + esc(t(r.pipeline.title, lang)) + '</h2><p style="margin:0;font-size:var(--text-sm);color:var(--ink-secondary)">' + esc(t(ui.act3_pipeline_hint, lang)) + '</p></div>'
@@ -485,7 +522,7 @@
       + '<button type="button" class="util-btn" data-action="copy-prompt">' + esc(state.promptCopied ? t(ui.act3_prompt_copied, lang) : t(ui.act3_prompt_copy, lang)) + '</button>'
       + '</div></div>'
       + '<pre class="prompt-code">' + esc(t(r.sanitized_prompt.code, lang)) + '</pre></div>'
-      + '<div class="thesis-banner">'
+      + '<div class="aura-frame thesis-banner">' + cornerDots()
       + '<span class="mono-badge">' + esc(t(r.unifying_punchline.badge, lang)) + '</span>'
       + '<div class="two-col">' + pointsHtml + '</div>'
       + '<p class="final-statement">' + escRich(t(r.unifying_punchline.final_statement, lang)) + '</p>'
@@ -526,6 +563,7 @@
     esc: esc,
     escRich: escRich,
     t: t,
+    renderParagraphs: renderParagraphs,
     renderTopbar: renderTopbar,
     renderIntro: renderIntro,
     renderAct1: renderAct1,

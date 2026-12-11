@@ -1,7 +1,7 @@
 (function (root) {
   var FCC_DATA = {
   "meta": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "languages": [
       "ko",
       "en"
@@ -12,12 +12,12 @@
       "en": "Korea University Business School · Friday Career Chat · Mistral AI"
     },
     "title": {
-      "ko": "정답 없는 갈림길, 그리고 AI 시대의 진짜 실력",
-      "en": "Unscripted Forks, and What Still Matters in the AI Era"
+      "ko": "정답 없는 갈림길, 그리고 AI 시대의 실력",
+      "en": "Unscripted Forks and What Still Matters in the AI Era"
     },
     "subtitle": {
-      "ko": "Mistral AI Deployment Strategist가 직접 플레이하며 풀어내는 커리어·엔터프라이즈 AI·사고법 이야기",
-      "en": "A playable career session on blurry decisions, enterprise AI reality, and building your own edge"
+      "ko": "Mistral AI 서울 오피스 창립 멤버가 나누는 커리어 선택, 엔터프라이즈 AI 현장, 사고의 기준",
+      "en": "A candid session on career decisions, enterprise AI in practice, and how to build lasting judgment"
     },
     "nav_acts": {
       "ko": [
@@ -31,11 +31,11 @@
         },
         {
           "id": "act2",
-          "label": "ACT 2 · 현장의 진짜 질문들"
+          "label": "ACT 2 · 사전 질문 정리"
         },
         {
           "id": "act3",
-          "label": "ACT 3 · 마지막 반전"
+          "label": "ACT 3 · 마지막 이야기"
         }
       ],
       "en": [
@@ -53,7 +53,7 @@
         },
         {
           "id": "act3",
-          "label": "ACT 3 · The Reveal"
+          "label": "ACT 3 · One Last Note"
         }
       ]
     },
@@ -63,45 +63,49 @@
         "en": "Youngjin Bak"
       },
       "role": {
-        "ko": "Deployment Strategist · Mistral AI (Paris HQ / Seoul)",
-        "en": "Deployment Strategist · Mistral AI (Paris HQ / Based in Seoul)"
+        "ko": "Mistral AI 서울 오피스 창립 멤버 · Deployment Strategist",
+        "en": "Founding Member, Mistral AI Seoul Office · Deployment Strategist"
       },
       "arc": {
         "ko": [
-          "고려대 경영",
-          "쿠팡 Senior PM",
-          "스타트업 창업자",
+          "고려대",
+          "경영 컨설팅",
+          "스타트업",
+          "창업",
+          "쿠팡 PO",
           "Mistral AI"
         ],
         "en": [
-          "Korea Univ. Business",
-          "Coupang Senior PM",
-          "Startup Founder",
+          "Korea University",
+          "Management Consulting",
+          "Startups",
+          "Founder",
+          "PO at Coupang",
           "Mistral AI"
         ]
       },
       "icebreaker": {
-        "ko": "먼저 오해부터 풀고 가죠 — 예전에 스타트업 창업을 몇 번 했을 뿐, Mistral AI 공동창업자는 아닙니다. (그랬으면 지금쯤 파리에서 요트 보고 있었겠죠.)",
-        "en": "Quick clarification upfront — I founded startups before, not Mistral AI. (If I had, I'd probably be shopping for yachts in Paris right now.)"
+        "ko": "고려대학교를 졸업하고 경영 컨설팅, 스타트업, 창업, 쿠팡 PO를 거쳐 현재 Mistral AI 서울 오피스 초기 창립 멤버이자 Deployment Strategist로 일하고 있습니다.",
+        "en": "After graduating from Korea University, I worked across management consulting, startups, founding my own company, and serving as a PO at Coupang. Today I am a founding member of Mistral AI's Seoul office and a Deployment Strategist."
       }
     }
   },
   "intro": {
     "kicker": {
-      "ko": "왜 기업 소개 슬라이드부터 열지 않을까요?",
-      "en": "Why aren't we opening with a corporate slide deck?"
+      "ko": "회사 소개 장표 대신 이야기로 시작합니다",
+      "en": "Starting with decisions instead of a corporate deck"
     },
     "headline": {
-      "ko": "커리어에는 백테스트가 없습니다.",
-      "en": "You can't backtest your own life."
+      "ko": "삶과 커리어는 사전에 검증할 수 없습니다.",
+      "en": "You cannot backtest your own life."
     },
     "body": {
-      "ko": "미스트랄 AI 회사 소개나 깔끔하게 정리된 성공담부터 띄우면 재미없잖아요. 대신 제가 실제로 마주했던, 당시엔 전혀 정답이 보이지 않았던 3번의 갈림길부터 직접 골라보시죠. 여러분이 사전 질문으로 보내주신 치열한 고민들은 바로 그다음 Act 2에서 하나도 빠짐없이 털어놓겠습니다.",
-      "en": "Opening with a glossy corporate deck and a neatly reverse-engineered success story would miss the point. Instead, let's start by playing through 3 genuinely blurry forks from my own life — where nobody knew the right answer at the time. Right after that, Act 2 unpacks every single question you sent in beforehand."
+      "ko": "잘 정리된 회사 소개나 결과론적인 커리어 요약보다, 당시에는 답이 보이지 않았던 제 실제 선택 세 가지로 자리를 열려 합니다. 먼저 세 번의 갈림길을 함께 살펴본 뒤, Act 2에서 여러분이 보내주신 질문들에 차분히 답하겠습니다.",
+      "en": "Instead of opening with a standard company deck or a polished career summary, I want to start with three real decisions from my own life where the right answer was not clear at the time. After walking through those three forks, Act 2 addresses the questions you sent in advance."
     },
     "cta": {
-      "ko": "첫 번째 갈림길 시작하기 →",
-      "en": "Enter the First Fork →"
+      "ko": "첫 번째 갈림길 시작",
+      "en": "Start the First Fork"
     }
   },
   "act1_scenarios": [
@@ -117,24 +121,24 @@
         "en": "The Entrance Exam Fork"
       },
       "setup": {
-        "ko": "집안 형편은 넉넉하지 않습니다. 수능 성적표는 기대에 한참 못 미쳤습니다. 나는 한 해 더 공부해서(재수) 더 높은 대학을 노리고 싶고, 아버지는 고향 근처 작은 공단에 바로 취직해 안정적으로 돈을 벌라고 하십니다.",
-        "en": "Money is tight at home. Your CSAT (수능) score falls well short of what you hoped for. You want one more year to retake the exam and aim higher; your father wants you to take a steady job right away at the small industrial complex near your hometown."
+        "ko": "집안 형편이 넉넉하지 않습니다. 수능 점수는 기대에 못 미쳤습니다. 본인은 한 해 더 공부해 더 높은 대학에 도전하고 싶지만, 아버지는 고향 근처 작은 공단에 바로 취직해 안정적으로 돈을 벌기를 권하십니다.",
+        "en": "Family finances are tight, and your CSAT score falls short of your expectations. You want to spend one more year retaking the exam to aim higher, while your father wants you to take a steady job right away at an industrial complex near your hometown."
       },
       "prompt": {
-        "ko": "19살의 당신, 어떤 쪽으로 가시겠습니까?",
-        "en": "At 19, which path do you take?"
+        "ko": "19살의 입장에서 어느 쪽을 선택하시겠습니까?",
+        "en": "At 19, which path would you choose?"
       },
       "is_fourth_wall_break": false,
       "choices": [
         {
           "id": "A",
           "label": {
-            "ko": "한 해 더 도전한다 (재수)",
-            "en": "Take another year and retake the exam (재수)"
+            "ko": "한 해 더 공부해 재수합니다",
+            "en": "Take another year to retake the exam"
           },
           "short_tag": {
-            "ko": "간판과 가능성에 베팅",
-            "en": "Bet on prestige & upside"
+            "ko": "대학 진학에 다시 도전",
+            "en": "Re-apply for university"
           },
           "beats": [
             {
@@ -143,8 +147,8 @@
                 "en": "1 Year Later"
               },
               "text": {
-                "ko": "피를 토하는 재수 끝에 결국 고려대학교에 합격합니다. 부모님도 웃고, 세상이 열린 것 같은 기분이 듭니다.",
-                "en": "A brutal year of studying pays off — you get into Korea University. Your parents beam, and life feels wide open."
+                "ko": "고된 1년을 버틴 끝에 고려대학교에 합격합니다. 가족도 기뻐하고, 앞으로의 길이 밝아 보입니다.",
+                "en": "After a difficult year of studying, you get into Korea University. Your family is relieved, and the path ahead looks promising."
               }
             },
             {
@@ -153,8 +157,8 @@
                 "en": "15+ Years Later"
               },
               "text": {
-                "ko": "열심히 학점 챙겨 졸업하고, 생각보다 평범한 회사에 들어가 기대보다 적은 연봉을 받습니다. 답답한 조직 사다리 위에서 버티던 어느 날 — 15년쯤 지나자 AI가 내 밥줄을 걷어차기 시작합니다.",
-                "en": "You study hard, land a pretty average job, earn less than you pictured, and grind up a frustrating corporate ladder. Fifteen-plus years later, AI starts kicking your ass."
+                "ko": "성실히 공부해 졸업했지만 평범한 회사에 들어가 기대보다 낮은 급여를 받습니다. 답답한 조직 생활을 이어가던 중, 15년쯤 지나자 AI가 자신의 업무 영역을 빠르게 위협하기 시작합니다.",
+                "en": "You study hard and graduate, yet land an average job paying less than you hoped. You spend years in a slow corporate ladder, and fifteen years later AI starts replacing much of your work."
               }
             }
           ]
@@ -162,12 +166,12 @@
         {
           "id": "B",
           "label": {
-            "ko": "고향 공단에서 일하며 야간에 공부한다",
-            "en": "Work at the hometown industrial complex & study at night"
+            "ko": "고향 공단에서 일하며 야간에 공부합니다",
+            "en": "Work at the hometown industrial complex and study at night"
           },
           "short_tag": {
-            "ko": "현실적 타협처럼 보이는 길",
-            "en": "Looks like settling"
+            "ko": "취업과 야간 학위 병행",
+            "en": "Work shifts and study online"
           },
           "beats": [
             {
@@ -176,39 +180,39 @@
                 "en": "A Few Years Later"
               },
               "text": {
-                "ko": "화려한 캠퍼스 낭만은 건너뜁니다. 교대근무를 뛰면서도 성실함으로 빠르게 승진하고, 퇴근 후 야간 온라인 과정으로 학사 학위까지 따냅니다.",
-                "en": "You skip the prestigious campus life. You clock shifts, earn fast promotions by showing up sharp, and finish your bachelor's degree online at night."
+                "ko": "명문대 캠퍼스 생활은 건너뜁니다. 대신 성실하게 교대근무를 하며 빠르게 승진하고, 밤마다 온라인 과정으로 학사 학위를 마칩니다.",
+                "en": "You skip campus life. You work shifts reliably, earn steady promotions, and complete your bachelor's degree online at night."
               }
             },
             {
               "timing": {
                 "ko": "15~20년 뒤",
-                "en": "15–20 Years Later"
+                "en": "15 to 20 Years Later"
               },
               "text": {
-                "ko": "알고 보니 그 고향 공단의 회사는 SK하이닉스였습니다. 커리어와 우리사주·주식이 복리로 불어나 진짜 자산가가 됩니다. 일찍 현업에서 물러나 평소에 하고 싶던 작은 카페를 열고, 꽤 행복하게 살아갑니다.",
-                "en": "Turns out that industrial-complex employer was SK Hynix. Career growth plus stock compounding make you genuinely wealthy. You step back early, open a small cafe you actually love, and live a happy life."
+                "ko": "알고 보니 그 고향 공단의 회사는 SK하이닉스였습니다. 커리어 성장과 주식 자산이 복리로 쌓여 경제적 여유를 얻습니다. 일찍 현업에서 물러나 평소에 바랐던 작은 카페를 열고 만족스럽게 살아갑니다.",
+                "en": "It turns out that hometown employer was SK Hynix. Career progression and stock compounding build real wealth. You step back early, open a small cafe you genuinely wanted to run, and live happily."
               }
             }
           ]
         }
       ],
       "peek_other_cta": {
-        "ko": "다른 선택지의 15년 뒤도 훔쳐보기",
-        "en": "Peek at the alternate timeline"
+        "ko": "다른 선택의 15년 뒤 확인",
+        "en": "View the alternate timeline"
       },
       "synthesis": {
         "badge": {
-          "ko": "인사이트 01 · 거시 변수와 결과 편향",
-          "en": "Insight 01 · Macro Forces & Hindsight Bias"
+          "ko": "정리 01 · 거시 변수와 사후 편향",
+          "en": "Takeaway 01 · Macro Forces and Hindsight Bias"
         },
         "headline": {
-          "ko": "19살의 '안전한 명문'과 '타협'은 거시 파도 앞에서 완전히 뒤집힙니다.",
-          "en": "What looks 'safe & prestigious' vs. 'settling' at 19 can flip completely under macro forces."
+          "ko": "19살에 안전해 보인 길과 타협처럼 보인 길은 거시 환경 앞에서 뒤바뀔 수 있습니다.",
+          "en": "What looks safe or like a compromise at 19 can reverse under macro shifts."
         },
         "takeaway": {
-          "ko": "고려대를 깎아내리는 얘기가 아닙니다. 반도체 슈퍼사이클과 생성형 AI의 도래를 19살에 예측할 수 있는 사람은 아무도 없었습니다. 결과만 보고 과거의 의사결정을 '정답/오답'으로 채점하는 사후 편향(Hindsight Bias)은 경계해야 합니다.",
-          "en": "Nothing against Korea University — nobody at 19 could forecast an AI boom or a semiconductor supercycle. Hindsight bias tricks us into calling lucky forecasts 'smart decisions' and unlucky ones 'mistakes.'"
+          "ko": "고려대 진학을 부정하는 이야기가 아닙니다. 반도체 산업의 성장이나 생성형 AI의 등장은 19살에 누구도 예측할 수 없었습니다. 나중에 나온 결과만 보고 과거의 판단을 정답과 오답으로 나누는 사후 편향을 경계할 필요가 있습니다.",
+          "en": "This is not a critique of Korea University. Nobody at 19 could predict a semiconductor boom or the rise of generative AI. Judging a past decision solely by an unpredictable outcome is hindsight bias."
         }
       }
     },
@@ -224,24 +228,24 @@
         "en": "The Last-Semester Exchange"
       },
       "setup": {
-        "ko": "대학 4학년. 이제 졸업하고 취업해야 할 타이밍입니다. 그런데 교환학생에 지원할 수 있는 인생 마지막 창구가 열렸습니다. 해외에 나가본 적도 없고, 다녀온다고 취업에 도움이 될지 전혀 알 수 없습니다.",
-        "en": "You're a university senior. You're supposed to graduate and get a job. One final window opens to apply for an exchange semester abroad. You've never been overseas, and you have no clue whether it'll pay off."
+        "ko": "대학교 4학년입니다. 이제 졸업하고 취업 준비에 집중해야 할 시기입니다. 그런데 교환학생에 지원할 수 있는 마지막 기회가 열렸습니다. 해외에 나가본 경험이 없고, 다녀왔을 때 커리어에 도움이 될지도 알 수 없습니다.",
+        "en": "You are in your final year of university and need to graduate and find a job. One last window opens to apply for an exchange semester abroad. You have never been overseas, and you have no idea whether it will help your career."
       },
       "prompt": {
-        "ko": "졸업 직전의 당신, 비행기를 타시겠습니까?",
-        "en": "Right before graduation — do you get on the plane?"
+        "ko": "졸업을 앞둔 시점에서 어떤 결정을 내리시겠습니까?",
+        "en": "Right before graduation, what do you decide?"
       },
       "is_fourth_wall_break": false,
       "choices": [
         {
           "id": "A",
           "label": {
-            "ko": "간다 — 유럽으로",
-            "en": "Go — head to Europe"
+            "ko": "유럽으로 교환학생을 갑니다",
+            "en": "Go on exchange to Europe"
           },
           "short_tag": {
-            "ko": "졸업 1학기 지연 + 학자금 대출 추가",
-            "en": "Delayed graduation + extra debt"
+            "ko": "졸업 1학기 지연, 대출 증가",
+            "en": "One extra semester and more debt"
           },
           "beats": [
             {
@@ -250,8 +254,8 @@
                 "en": "Right After Returning"
               },
               "text": {
-                "ko": "별의별 사람들을 만나고, 실컷 부딪히며 독일어도 조금 배웠습니다. 돌아와 보니 졸업은 한 학기 밀렸고 학자금 대출만 늘었습니다. 솔직히 이런 생각이 듭니다. '이거 진짜 갈 만했나?'",
-                "en": "You meet all kinds of people, live fully, and pick up some German. Back in Korea, graduation is delayed a semester and student debt is heavier. Honestly, you wonder: 'Was that even worth it?'"
+                "ko": "다양한 사람들을 만나고 독일어도 조금 배웠습니다. 하지만 돌아와 보니 졸업은 한 학기 늦어졌고 학자금 대출만 늘었습니다. 솔직히 갈 만한 가치가 있었는지 의문이 남습니다.",
+                "en": "You meet many people and learn some German. When you return, graduation is delayed by a semester and student debt is higher. Honestly, you wonder if it was worth it."
               }
             },
             {
@@ -260,8 +264,8 @@
                 "en": "Years Later"
               },
               "text": {
-                "ko": "시간이 한참 흐른 뒤, 유럽 파리 본사의 프론티어 AI 기업(Mistral AI)에 합류하게 됩니다. 이미 몸에 밴 유럽의 맥락, 그리고 영어만 쓰는 회의실에서 주눅 들지 않고 말할 수 있는 배포가 결정적인 자산이 됩니다.",
-                "en": "Years later, you join a European frontier AI lab (Mistral AI). That lived European cultural context — and real confidence speaking up in English-only rooms — quietly pays off out of nowhere."
+                "ko": "시간이 흐른 뒤 유럽 본사의 AI 기업인 Mistral AI에 합류하게 됩니다. 그때 익힌 유럽의 문화적 맥락과 영어로만 진행되는 회의에서 의견을 말하는 자신감이 뜻밖의 밑바탕이 됩니다.",
+                "en": "Years later, you join Mistral AI, a European AI company. The European context you absorbed and your comfort speaking up in English-only meetings become real assets."
               }
             }
           ]
@@ -269,12 +273,12 @@
         {
           "id": "B",
           "label": {
-            "ko": "안 간다 — 제때 졸업하고 취업한다",
-            "en": "Skip it — graduate on time & work"
+            "ko": "가지 않고 제때 졸업해 취업합니다",
+            "en": "Skip it, graduate on time, and start working"
           },
           "short_tag": {
-            "ko": "대출 최소화 + 빠른 커리어 출발",
-            "en": "Less debt + faster start"
+            "ko": "대출 최소화, 빠른 취업",
+            "en": "Less debt and earlier start"
           },
           "beats": [
             {
@@ -283,8 +287,8 @@
                 "en": "First Few Years"
               },
               "text": {
-                "ko": "제때 졸업하고 취업에 성공합니다. 빚도 덜 졌습니다. 다만 마음 한구석에 '청춘 때만 해볼 수 있는 걸 놓친 건 아닐까' 하는 잔잔한 아쉬움이 오래 남습니다.",
-                "en": "You graduate on time, land a solid job, and carry less debt. Still, a quiet, persistent ache lingers — wondering if you missed something irreplaceable from your twenties."
+                "ko": "제때 졸업해 일자리를 구하고 빚도 덜 지게 됩니다. 다만 젊은 시절에만 해볼 수 있는 경험을 놓친 것 같은 잔잔한 아쉬움이 오래 남습니다.",
+                "en": "You graduate on time, find a job, and carry less debt. Still, a quiet sense lingers that you missed an experience unique to your twenties."
               }
             },
             {
@@ -293,29 +297,29 @@
                 "en": "Years Later on Vacation"
               },
               "text": {
-                "ko": "나중에 돈 모아 유럽으로 휴가를 가봅니다. 막상 와보니 생각보다 엄청 대단하진 않습니다. 속으로 이렇게 정리합니다. '음, 그때 안 가고 취업한 게 역시 현명했어.'",
-                "en": "Eventually you visit Europe on vacation. Turns out it's nice, not life-altering. You nod to yourself: 'Actually, I made the right call back then.'"
+                "ko": "나중에 시간을 내어 유럽으로 여행을 다녀옵니다. 막상 와보니 생각했던 것만큼 대단하지는 않습니다. 그때 안 가고 취업한 판단이 옳았다고 스스로 정리하게 됩니다.",
+                "en": "Eventually you visit Europe on vacation. It is pleasant, though not life-changing. You conclude that skipping exchange and starting work was the right call."
               }
             }
           ]
         }
       ],
       "peek_other_cta": {
-        "ko": "가지 않은 길의 결말도 확인하기",
-        "en": "See the path not taken"
+        "ko": "다른 선택의 결과 확인",
+        "en": "See the other path"
       },
       "synthesis": {
         "badge": {
-          "ko": "인사이트 02 · 지연된 보상과 완벽한 합리화",
-          "en": "Insight 02 · Delayed Payoffs & Rationalization"
+          "ko": "정리 02 · 지연된 보상과 합리화",
+          "en": "Takeaway 02 · Delayed Payoffs and Rationalization"
         },
         "headline": {
-          "ko": "진짜 보상은 10년 뒤에 오기도 하고, 우리 뇌는 어느 쪽을 골라도 '잘했다'고 설득합니다.",
-          "en": "Real payoffs can hide for a decade — and whichever branch you pick, your brain writes a great story for why you were right."
+          "ko": "선택의 가치는 5~10년 뒤에 드러나기도 하고, 사람은 어느 쪽을 골라도 자기 선택을 합리화합니다.",
+          "en": "Real payoffs can stay hidden for years, and either way our minds rationalize the path we took."
         },
         "takeaway": {
-          "ko": "교환학생이 무조건 옳다는 얘기가 아닙니다. 선택의 가치는 단기 손익계산서에 잡히지 않는 경우가 많고, 반대로 안 가도 사람은 자기 선택을 합리화하며 잘 삽니다. 결국 중요한 건 '정답 맞히기'가 아니라 내가 감당할 베팅을 고르는 일입니다.",
-          "en": "The point isn't that going abroad always wins. Value often shows up years after the short-term P&L looks bad — and either way, your brain will justify your choice. Stop hunting for a guaranteed right answer; pick bets you're willing to own."
+          "ko": "교환학생이 무조건 옳다는 뜻이 아닙니다. 단기 손익으로 계산되지 않는 가치가 나중에 돌아오기도 하고, 가지 않더라도 사람은 자기 선택에 납득할 이유를 찾아냅니다. 인생은 두 갈래를 동시에 시험해 볼 수 없습니다.",
+          "en": "This does not mean going abroad is always better. Value can arrive long after the short-term cost looks negative, and even if you stay, you will build a convincing reason why you chose well. You cannot run an A/B test on your own life."
         }
       }
     },
@@ -327,40 +331,40 @@
         "en": "Present Tense · Fork 03"
       },
       "title": {
-        "ko": "안정된 정상 vs. 불확실한 도약",
-        "en": "The Stable Peak vs. The Unknown Leap"
+        "ko": "안정된 자리 vs. 불확실한 도약",
+        "en": "A Stable Peak vs. an Uncertain Leap"
       },
       "setup": {
-        "ko": "연봉도 좋고 이름값도 있는 회사. 나를 승진시켜 주고 싶어 하는 훌륭한 매니저. 나를 믿고 진짜로 좋아해 주는 동료와 유관부서. 딸이 다니는 최고의 사내 어린이집까지 — 가족 모두가 행복하고 안정적입니다. 그때, 신흥 산업의 고속 성장 파괴자(Disruptor)가 나타납니다. 마침 내가 제일 잘하는 역량이 딱 필요한 자리. 하지만 리스크는 진짜고, 내겐 책임져야 할 가족이 있습니다.",
-        "en": "A well-paying, well-known company. A great manager pushing for your promotion. Colleagues and stakeholders who genuinely respect and like you. An incredible company daycare for your daughter; your family is happy and grounded. Then you spot a fast-rising disruptor in an emerging industry that needs *exactly* what you're best at. The risk is real — and you have a family to feed."
+        "ko": "급여도 좋고 잘 알려진 회사입니다. 승진을 적극적으로 밀어주는 좋은 매니저가 있고, 동료와 유관부서로부터 신뢰와 호감을 받고 있습니다. 딸이 다니는 훌륭한 사내 어린이집 덕분에 가족의 일상도 안정적입니다. 그때 빠르게 커지는 신흥 산업에서 본인의 강점이 정확히 필요한 회사를 발견합니다. 다만 리스크가 분명하고, 책임져야 할 가족이 있습니다.",
+        "en": "You work at a well-known company with strong compensation. A supportive manager wants to promote you, and colleagues and stakeholders genuinely respect you. Your daughter attends an excellent company daycare, and family life is stable. Then you see a fast-growing company in an emerging industry that needs exactly what you do best. The risk is real, and you have a family to support."
       },
       "prompt": {
-        "ko": "이 순간, 당신의 선택은?",
-        "en": "Right here — what do you choose?"
+        "ko": "이 상황에서 어떤 선택을 하시겠습니까?",
+        "en": "In this position, which path would you take?"
       },
       "is_fourth_wall_break": true,
       "choices": [
         {
           "id": "A",
           "label": {
-            "ko": "남는다 — 지금의 안정을 지킨다",
-            "en": "Stay — protect what you've built"
+            "ko": "남아서 지금의 안정을 지킵니다",
+            "en": "Stay and protect your current stability"
           },
           "short_tag": {
-            "ko": "검증된 궤도와 가족의 평온",
-            "en": "Proven trajectory & stability"
+            "ko": "검증된 환경과 가족의 안정",
+            "en": "Proven ground and family stability"
           },
           "beats": []
         },
         {
           "id": "B",
           "label": {
-            "ko": "간다 — 불확실성 속으로 뛰어든다",
-            "en": "Leap — jump into the unknown"
+            "ko": "불확실한 새 자리로 뛰어듭니다",
+            "en": "Take the leap into uncertainty"
           },
           "short_tag": {
-            "ko": "새 판에서 내 역량을 걸어보기",
-            "en": "Bet your edge on a new frontier"
+            "ko": "새로운 산업에서의 도전",
+            "en": "Step into a new industry"
           },
           "beats": []
         }
@@ -370,50 +374,50 @@
           {
             "id": "line-1",
             "style": "pause",
-            "text": "어떻게 끝날지, 나도 아직 모른다."
+            "text": "어떻게 끝날지 저도 아직 모릅니다."
           },
           {
             "id": "line-2",
             "style": "calm",
-            "text": "그래도 괜찮다."
+            "text": "그래도 괜찮습니다."
           },
           {
             "id": "line-3",
             "style": "manifesto",
-            "text": "이건 이미 결말이 정해진 분기 스토리가 아니다. 내가 직접 결말을 만들어 가는 통로다 — 내 노력, 내 추진력, 내 믿음으로."
+            "text": "정해진 결말이 있는 이야기가 아닙니다. 제 노력과 추진력, 믿음으로 제가 써 내려가는 길입니다."
           },
           {
             "id": "line-4",
             "style": "punchline",
-            "text": "그리고 여러분의 이야기도 마찬가지다."
+            "text": "여러분의 이야기도 같습니다."
           }
         ],
         "en": [
           {
             "id": "line-1",
             "style": "pause",
-            "text": "I don't know how this one ends."
+            "text": "I do not know how this one ends yet."
           },
           {
             "id": "line-2",
             "style": "calm",
-            "text": "And that's okay."
+            "text": "And that is fine."
           },
           {
             "id": "line-3",
             "style": "manifesto",
-            "text": "This isn't a preset branching story. It's a passage whose ending I write myself — through my effort, my drive, and my belief."
+            "text": "This is not a story with a fixed ending. It is a path I write through my own effort, drive, and conviction."
           },
           {
             "id": "line-4",
             "style": "punchline",
-            "text": "And the same is true for you."
+            "text": "The same is true for your story."
           }
         ]
       },
       "transition_cta": {
-        "ko": "이제 여러분이 보내주신 진짜 질문들로 들어가 볼까요 →",
-        "en": "Now let's tackle the real questions you sent in →"
+        "ko": "Act 2: 사전 질문 정리로 이동",
+        "en": "Continue to Act 2: Field Q&A"
       }
     }
   ],
@@ -425,26 +429,26 @@
         "ko": [
           "Deployment Strategist 직무",
           "Mistral 필드 팀 구조",
-          "비개발·개발 협업"
+          "비즈니스와 기술 협업"
         ],
         "en": [
           "Deployment Strategist Role",
           "Mistral Field Team",
-          "Biz × Eng Interface"
+          "Business and Engineering"
         ]
       },
       "title": {
-        "ko": "Deployment Strategist는 실제로 무슨 일을 하는가",
+        "ko": "Deployment Strategist는 실제로 무슨 일을 합니까",
         "en": "What a Deployment Strategist Actually Does"
       },
       "lead": {
-        "ko": "기술을 '팔고 끝내는' 역할도, 혼자 코드를 짜는 역할도 아닙니다. 고객사의 모호한 비즈니스 문제를 프로덕션 AI 시스템의 요구사항으로 번역하고, 실제로 배포되어 성과가 날 때까지 끝까지 책임지는 자리입니다.",
-        "en": "You're neither pitching slides and walking away nor coding in isolation. You translate a customer's messy business problem into production AI requirements — and own the landing until it actually works in the real world."
+        "ko": "단순히 제품을 소개하고 물러나는 영업도, 혼자 코드를 짜는 개발자도 아닙니다. 고객사의 모호한 비즈니스 과제를 실제 운영 가능한 AI 시스템 요구사항으로 정리하고, 배포되어 성과가 날 때까지 끝까지 책임지는 역할입니다.",
+        "en": "You are neither pitching slides and walking away nor writing backend code in isolation. You turn a customer's messy business problem into production AI requirements and stay accountable until the system works in production."
       },
       "role_map": {
         "title": {
-          "ko": "Mistral AI 필드 팀 한눈에 보기 (DS vs. FDE)",
-          "en": "Mistral AI Field Team at a Glance (DS vs. FDE)"
+          "ko": "Mistral AI 필드 팀 역할 구분 (DS vs. FDE)",
+          "en": "Mistral AI Field Team Structure (DS vs. FDE)"
         },
         "roles": [
           {
@@ -453,19 +457,19 @@
               "en": "AE / Customer Director"
             },
             "focus": {
-              "ko": "상업적 관계, 계약 구조, 경영진 스폰서십",
-              "en": "Commercial relationship, deal structure, executive sponsorship"
+              "ko": "고객 관계 관리, 상업적 계약 구조, 경영진 스폰서십 확보",
+              "en": "Commercial relationship, deal structure, and executive sponsorship"
             },
             "highlight": false
           },
           {
             "name": {
-              "ko": "Deployment Strategist (나)",
-              "en": "Deployment Strategist (Me)"
+              "ko": "Deployment Strategist (담당 역할)",
+              "en": "Deployment Strategist (My Role)"
             },
             "focus": {
-              "ko": "유스케이스 스코핑, ROI·비즈니스 문제 정의, 평가 기준 수립, 고객↔엔지니어링 조율 및 배포 완수",
-              "en": "Use-case scoping, business problem & ROI framing, evaluation criteria, aligning customer & engineering through production"
+              "ko": "유스케이스 범위 설정, 비즈니스 문제와 ROI 정의, 평가 기준 수립, 고객과 엔지니어링 조율 및 배포 완수",
+              "en": "Use-case scoping, business problem and ROI framing, evaluation criteria, aligning customer and engineering through launch"
             },
             "highlight": true
           },
@@ -475,8 +479,8 @@
               "en": "Applied AI Engineer / FDE"
             },
             "focus": {
-              "ko": "에이전트·RAG·워크플로우 직접 구현, 고객 시스템 연동 및 프로덕션 코드 배포",
-              "en": "Hands-on building of agents, RAG, workflows, system integration & shipping production code"
+              "ko": "에이전트, RAG, 워크플로우 직접 구현 및 고객 시스템 연동",
+              "en": "Building agents, RAG, and workflows and integrating with customer systems"
             },
             "highlight": false
           },
@@ -486,8 +490,8 @@
               "en": "Applied AI Scientist"
             },
             "focus": {
-              "ko": "도메인 특화 파인튜닝, 포스트 트레이닝, 모델 품질·평가 실험 설계",
-              "en": "Domain fine-tuning, post-training, model quality & evaluation research"
+              "ko": "도메인 특화 파인튜닝, 포스트 트레이닝, 모델 품질 및 평가 실험",
+              "en": "Domain fine-tuning, post-training, and model quality experiments"
             },
             "highlight": false
           },
@@ -497,8 +501,8 @@
               "en": "Deployment Engineer / Enterprise Architect"
             },
             "focus": {
-              "ko": "온프레미스·프라이빗 클라우드 인프라, 보안·네트워크 아키텍처, 서빙 최적화",
-              "en": "On-prem & private cloud infra, security/network architecture, inference scaling"
+              "ko": "온프레미스 및 프라이빗 클라우드 인프라, 보안과 네트워크 설계, 추론 최적화",
+              "en": "On-prem and private cloud infrastructure, security and network design, and inference scaling"
             },
             "highlight": false
           }
@@ -507,22 +511,22 @@
       "key_points": [
         {
           "heading": {
-            "ko": "비즈니스 감각 vs. 기술 이해도 비율",
+            "ko": "비즈니스 이해와 기술 문해력의 균형",
             "en": "Business Framing vs. Technical Fluency"
           },
           "body": {
-            "ko": "프로덕션 백엔드 코드를 매일 직접 짜지는 않습니다. 하지만 API 스펙, 에이전트 툴 스키마, 평가셋(Eval) 설계, 레이턴시·토큰 단가 트레이드오프를 엔지니어와 같은 언어로 논쟁할 수 있어야 합니다. '비즈니스 60 : 기술 문해력 40'이 아니라, 둘의 경계선에서 번역 손실을 0으로 만드는 역할입니다.",
-            "en": "You don't need to ship core backend infra every day. You *do* need to debate API contracts, tool schemas, eval harnesses, and latency/cost trade-offs with engineers in their own language. The job is reducing translation loss between business and engineering to zero."
+            "ko": "매일 프로덕션 코드를 직접 작성할 필요는 없습니다. 대신 API 구조, 에이전트 툴 스키마, 평가셋 설계, 응답 속도와 비용 트레이드오프를 엔지니어와 같은 언어로 논의할 수 있어야 합니다. 비즈니스와 기술 사이에서 번역 손실을 줄이는 일이 핵심입니다.",
+            "en": "You do not need to write production backend code every day. You do need to discuss API contracts, tool schemas, evaluation design, and latency or cost trade-offs directly with engineers. The core job is minimizing translation loss between business and engineering."
           }
         },
         {
           "heading": {
-            "ko": "왜 파리 본사의 Mistral AI였는가",
+            "ko": "파리 본사의 Mistral AI를 선택한 이유",
             "en": "Why a French Frontier AI Lab (Mistral AI)"
           },
           "body": {
-            "ko": "① 조직이 군살 없이 빠르고 개인의 주도권(High Agency)이 압도적입니다. ② 단순 API 판매가 아니라 고객 맞춤형 모델·워크플로우를 깊이 공동 설계합니다. ③ 미국 빅테크 일변도가 아닌, 유럽식 데이터 주권·개방성 관점에서 글로벌 엔터프라이즈를 봅니다.",
-            "en": "1) Lean, high-agency culture with zero bureaucracy drag. 2) Real customization depth — co-engineering models and workflows instead of tossing API keys over a wall. 3) A sharp European/sovereign perspective outside the US Big Tech monoculture."
+            "ko": "첫째, 조직이 가볍고 개인에게 주어지는 주도권이 큽니다. 둘째, 단순 API 공급을 넘어 고객 환경에 맞춘 모델과 시스템을 깊게 공동 구축합니다. 셋째, 미국 빅테크 중심 시각을 넘어 데이터 주권과 개방성을 중시하는 유럽적 관점을 배울 수 있습니다.",
+            "en": "First, the organization is lean with high individual ownership. Second, we co-build tailored models and workflows rather than simply handing over an API key. Third, it offers a distinct European perspective centered on data sovereignty and openness."
           }
         }
       ]
@@ -533,102 +537,102 @@
       "audience_tags": {
         "ko": [
           "엔터프라이즈 AI 현실",
-          "PoC → 프로덕션 장벽",
-          "가드레일 & 평가"
+          "데모와 프로덕션의 차이",
+          "가드레일과 평가"
         ],
         "en": [
           "Enterprise AI Reality",
           "Demo vs. Production",
-          "Guardrails & Evals"
+          "Guardrails and Evals"
         ]
       },
       "title": {
-        "ko": "왜 데모는 다 성공하고, 프로덕션은 실패하는가",
-        "en": "Enterprise AI Reality — Why Demos Succeed & Production Fails"
+        "ko": "왜 데모는 성공하고 프로덕션은 실패합니까",
+        "en": "Why Demos Succeed and Production Fails"
       },
       "lead": {
-        "ko": "요즘 반짝이는 데모 하나 만드는 건 주말이면 충분합니다. 규제가 엄격한 국내 대형 금융·엔터프라이즈 환경에서 진짜 승부는 프롬프트 바깥에서 갈립니다.",
-        "en": "Anyone can build a shiny demo over a weekend now. Inside heavily regulated Korean financial and enterprise environments, the real battle happens outside the prompt."
+        "ko": "요즘 그럴듯한 데모를 만드는 일은 주말이면 충분합니다. 규제가 엄격한 국내 대형 금융 및 엔터프라이즈 환경에서는 프롬프트 바깥의 제약이 실제 성패를 가릅니다.",
+        "en": "Building a convincing demo now takes a single weekend. In heavily regulated Korean financial and enterprise environments, the real challenges sit outside the prompt."
       },
       "bottlenecks": [
         {
           "num": "01",
           "title": {
-            "ko": "프롬프트보다 먼저 부딪히는 인프라·보안·망분리",
-            "en": "Infra, Security & Network Walls Hit First"
+            "ko": "프롬프트보다 먼저 만나는 인프라, 보안, 망분리",
+            "en": "Infrastructure, Security, and Network Constraints Come First"
           },
           "body": {
-            "ko": "모델 정확도를 논하기 전에 '데이터가 사내망을 나갈 수 있는가', '내부 시스템 권한을 어떻게 위임할 것인가', '감사 로그가 남는가'에서 프로젝트의 절반이 멈춥니다.",
-            "en": "Before prompt quality even matters, half of enterprise projects stall on air-gapped networks, data residency, IAM permissions, and audit trails."
+            "ko": "모델 성능을 따지기 전에 데이터가 사내망을 나갈 수 있는지, 내부 시스템 권한을 어떻게 제어할지, 감사 로그를 어떻게 남길지에서 상당수 프로젝트가 멈춥니다.",
+            "en": "Before prompt quality even comes up, many projects stall on air-gapped networks, data residency, access permissions, and audit logging."
           }
         },
         {
           "num": "02",
           "title": {
-            "ko": "정책 동결 없는 스코프 팽창 & 평가 오너 부재",
-            "en": "Scope Creep Without Frozen Policies or an Eval Owner"
+            "ko": "정책 정리 없는 범위 확장과 평가 책임자 부재",
+            "en": "Scope Expansion Without Frozen Policies or an Eval Owner"
           },
           "body": {
-            "ko": "'이것도 되고 저것도 되게 해주세요'로 흐르면서 정작 업무 정책, 깔끔한 툴 스키마, 그리고 '이 정도면 합격'을 판정할 내부 오너가 없으면 PoC는 영원히 끝나지 않습니다.",
-            "en": "Without frozen business policies, clean tool schemas, and one internal owner accountable for 'what good looks like,' a PoC bloats forever and never ships."
+            "ko": "업무 정책이 확정되지 않았고 툴 스키마도 정리되지 않은 상태에서 요구사항만 늘어나면, 합격 기준을 판정할 내부 책임자 없이 PoC가 끝나지 않고 늘어집니다.",
+            "en": "When requirements keep expanding without clear policies, clean tool schemas, or one internal owner to sign off on quality, PoCs drag on indefinitely."
           }
         },
         {
           "num": "03",
           "title": {
-            "ko": "'느낌(Vibes)'이 아니라 결정론적 가드레일과 골든 평가셋",
-            "en": "'Vibes' vs. Deterministic Guardrails & Golden Evals"
+            "ko": "직감이 아닌 결정론적 가드레일과 고정 평가셋",
+            "en": "Deterministic Guardrails and Golden Evals Over Gut Feel"
           },
           "body": {
-            "ko": "핵심 원칙은 단순합니다: '모델은 제안하고, 결정론적 시스템이 승인한다(The model proposes, deterministic systems authorize).' 여기에 고정된 골든 평가셋과 실패 유형 분류표(Failure Taxonomy)가 있어야 비로소 신뢰할 수 있는 시스템이 됩니다.",
-            "en": "One golden rule: 'The model proposes; deterministic systems authorize.' Pair that with a frozen golden eval set and a real failure taxonomy — vibes don't pass compliance."
+            "ko": "핵심 원칙은 명확합니다. 모델은 제안하고, 결정론적 시스템이 승인합니다. 여기에 고정된 골든 평가셋과 실패 유형 분류표가 있어야 현업이 신뢰하고 운영할 수 있습니다.",
+            "en": "The core rule is simple: the model proposes, and deterministic systems authorize. Pair that with a fixed golden evaluation set and a clear failure taxonomy so operations teams can trust the system."
           }
         }
       ],
       "rubric": {
         "title": {
-          "ko": "실전 PoC Go / No-Go 판정 기준 4가지",
+          "ko": "실무 PoC 진행 여부(Go / No-Go) 판단 기준 4가지",
           "en": "4-Point PoC Go / No-Go Rubric"
         },
         "items": [
           {
             "label": {
-              "ko": "1. 측정 가능한 베이스라인",
+              "ko": "1. 측정 가능한 기준선",
               "en": "1. Measurable Baseline"
             },
             "detail": {
-              "ko": "현재 사람이 쓰는 시간·오류율·비용이 숫자로 정의되어 있는가?",
-              "en": "Is current human time, error rate, or cost actually measured?"
+              "ko": "현재 사람이 들이는 시간, 오류율, 비용이 숫자로 파악되어 있습니까?",
+              "en": "Are current human effort, error rates, or costs actually measured?"
             }
           },
           {
             "label": {
-              "ko": "2. 데이터·시스템 접근 경로",
-              "en": "2. Real Data & Tool Access"
+              "ko": "2. 실제 데이터와 시스템 접근",
+              "en": "2. Real Data and Tool Access"
             },
             "detail": {
-              "ko": "더미 데이터가 아니라 실제 업무 데이터와 API/권한 경로가 열려 있는가?",
-              "en": "Do you have real workflow data and authorized tool interfaces, not toy mocks?"
+              "ko": "예시 데이터가 아니라 실제 업무 데이터와 승인된 API 경로가 확보되어 있습니까?",
+              "en": "Do you have real workflow data and authorized tool interfaces instead of toy samples?"
             }
           },
           {
             "label": {
-              "ko": "3. 내부 평가 오너 & 합격선",
-              "en": "3. Named Eval Owner & Bar"
+              "ko": "3. 내부 평가 책임자와 합격선",
+              "en": "3. Named Eval Owner and Bar"
             },
             "detail": {
-              "ko": "합격/불합격을 사인오프할 현업 책임자와 최소 20~50개 검증 케이스가 있는가?",
-              "en": "Is there one business owner + a concrete golden test set to sign off?"
+              "ko": "통과 여부를 결정할 현업 책임자와 20~50개 수준의 검증 케이스가 있습니까?",
+              "en": "Is there a business owner and a concrete golden test set to sign off?"
             }
           },
           {
             "label": {
-              "ko": "4. 배포 경로와 예산 오너",
-              "en": "4. Path to Prod & Budget"
+              "ko": "4. 운영 전환 경로와 예산",
+              "en": "4. Production Path and Budget"
             },
             "detail": {
-              "ko": "PoC가 통과하면 바로 프로덕션으로 넘길 인프라·보안·예산 주체가 합의됐는가?",
-              "en": "If the PoC passes, is there already an agreed infra, security, and budget path to production?"
+              "ko": "PoC를 통과했을 때 실제 운영으로 넘길 인프라, 보안, 예산 주체가 정해져 있습니까?",
+              "en": "If the PoC succeeds, is there already an agreed infrastructure, security, and budget owner?"
             }
           }
         ]
@@ -639,58 +643,58 @@
       "number": "03",
       "audience_tags": {
         "ko": [
-          "오픈웨이트 vs. 폐쇄형 API",
-          "데이터 주권",
+          "오픈웨이트와 데이터 주권",
+          "Mistral 선택 이유",
           "AI 트렌드 필터링"
         ],
         "en": [
-          "Open-Weights vs. Closed API",
-          "Data Sovereignty",
-          "Signal vs. Hype"
+          "Open-Weights and Sovereignty",
+          "Why Mistral",
+          "Filtering AI News"
         ]
       },
       "title": {
-        "ko": "오픈웨이트, 주권, 그리고 기업이 Mistral을 고르는 이유",
-        "en": "Open-Weights, Sovereignty & Why Enterprises Pick Mistral"
+        "ko": "오픈웨이트, 주권, 그리고 기업이 Mistral을 선택하는 이유",
+        "en": "Open-Weights, Sovereignty, and Why Enterprises Choose Mistral"
       },
       "lead": {
-        "ko": "엔터프라이즈 의사결정자들은 벤치마크 리더보드 1~2점 차이만으로 모델을 고르지 않습니다. 통제권, 단가, 보안, 그리고 함께 만들어 줄 파트너인지 봅니다.",
-        "en": "Enterprise buyers rarely pick a model over a 1–2 point benchmark lead. They optimize for control, economics at scale, compliance, and co-engineering depth."
+        "ko": "기업 의사결정자들은 벤치마크 점수 1~2점 차이만으로 모델을 고르지 않습니다. 데이터 통제권, 자산 소유, 규모별 비용, 공동 구축 역량을 함께 따집니다.",
+        "en": "Enterprise buyers rarely choose a model over a small benchmark lead. They weigh control, ownership, unit economics at scale, and engineering partnership."
       },
       "comparison": {
         "title": {
-          "ko": "기업이 실제로 비교하는 4가지 축 (Mistral vs. 블랙박스 API)",
-          "en": "4 Axes Enterprises Actually Compare (Mistral vs. Black-Box APIs)"
+          "ko": "기업이 실제로 비교하는 4가지 축 (Mistral vs. 폐쇄형 API)",
+          "en": "4 Dimensions Enterprises Compare (Mistral vs. Closed APIs)"
         },
         "rows": [
           {
             "axis": {
-              "ko": "데이터 주권 & 온프레미스",
-              "en": "Sovereignty & On-Prem"
+              "ko": "데이터 주권과 온프레미스",
+              "en": "Data Sovereignty and On-Prem"
             },
             "detail": {
-              "ko": "민감 데이터가 외부 클라우드로 나가지 않고 사내 VPC·온프레미스에서 완전 통제 가능",
-              "en": "Run inside your own VPC or air-gapped on-prem — sensitive data never leaves your perimeter"
+              "ko": "민감한 데이터가 외부로 나가지 않고 사내 VPC나 온프레미스 환경에서 완전히 통제됩니다.",
+              "en": "Sensitive data stays inside the customer's VPC or on-prem environment under full control."
             }
           },
           {
             "axis": {
-              "ko": "자산 소유 vs. 단순 렌탈",
-              "en": "Own the Weights vs. Rent an API"
+              "ko": "가중치 소유 vs. API 임차",
+              "en": "Owning Weights vs. Renting an API"
             },
             "detail": {
-              "ko": "블랙박스 API를 빌려 쓰다 모델 버전이 바뀌어 서비스가 깨지는 리스크 없이, 우리만의 커스텀 가중치·레시피를 자산으로 소유",
-              "en": "Own your fine-tuned weights and recipes instead of renting a black-box API that silently shifts underneath you"
+              "ko": "외부 블랙박스 모델 변경에 휘둘리지 않고, 자사 도메인에 맞춘 가중치와 레시피를 내부 자산으로 보유할 수 있습니다.",
+              "en": "Instead of renting a black-box API that can change without notice, enterprises can own customized weights and recipes."
             }
           },
           {
             "axis": {
-              "ko": "대규모 레이턴시·비용 통제",
-              "en": "Latency & Cost Control at Scale"
+              "ko": "대규모 환경의 속도와 비용",
+              "en": "Latency and Cost at Scale"
             },
             "detail": {
-              "ko": "업무에 딱 맞는 크기의 특화 모델로 속도·추론 비용을 예측 가능하게 최적화",
-              "en": "Right-sized specialized models give predictable latency and unit economics at high volume"
+              "ko": "업무 목적에 맞는 크기의 특화 모델을 적용해 응답 속도와 추론 비용을 예측 가능하게 관리합니다.",
+              "en": "Right-sized specialized models provide predictable latency and lower cost at high volume."
             }
           },
           {
@@ -699,30 +703,30 @@
               "en": "Co-Engineering Depth"
             },
             "detail": {
-              "ko": "티켓 지원이 아니라 프론티어 연구·엔지니어링 팀이 현장에 들어와 함께 튜닝하고 배포",
-              "en": "Hands-on frontier engineers and scientists co-building with your team, not generic ticket support"
+              "ko": "일반 고객 지원이 아니라 연구 및 엔지니어링 팀이 현장으로 들어가 고객과 함께 튜닝하고 배포합니다.",
+              "en": "Frontier engineers and scientists work directly with customer teams to tune and ship production systems."
             }
           }
         ]
       },
       "korea_fit": {
         "heading": {
-          "ko": "왜 특히 한국 규제 산업에서 강하게 통하는가",
-          "en": "Why This Resonates Sharply in Korea"
+          "ko": "한국 규제 산업에서 특히 중요해지는 배경",
+          "en": "Why This Fits Regulated Industries in Korea"
         },
         "body": {
-          "ko": "금융·통신·공공·대규모 제조업 비중이 높은 한국은 망분리, 개인정보 규제, 기술 자립 니즈가 세계에서 가장 뚜렷한 시장 중 하나입니다. '외부 API에 핵심 업무를 통째로 맡길 수 없는' 기업일수록 소버린·커스텀 AI의 가치가 선명해집니다.",
-          "en": "Korea's economy leans heavily on regulated finance, telecom, public sector, and advanced manufacturing — where strict network separation and IP protection are non-negotiable. The stricter the stakes, the clearer the case for sovereign, customizable AI."
+          "ko": "금융, 통신, 공공, 제조 비중이 높은 한국은 망분리와 개인정보 규제, 핵심 기술 보호 요구가 매우 높습니다. 핵심 업무를 외부 클라우드 API에 그대로 맡기기 어려운 기업일수록 소버린 환경과 커스텀 모델의 가치가 분명해집니다.",
+          "en": "Korea has a large concentration of regulated finance, telecom, public sector, and advanced manufacturing. Where network separation and IP protection are mandatory, sovereign and customizable AI has a clear advantage."
         }
       },
       "signal_filter": {
         "heading": {
-          "ko": "매일 쏟아지는 AI 소식, 휩쓸리지 않고 따라가는 법",
-          "en": "Following AI Trends Without Drowning in Hype"
+          "ko": "빠르게 바뀌는 AI 트렌드를 차분히 따라가는 방법",
+          "en": "Following AI Trends Without Getting Overwhelmed"
         },
         "body": {
-          "ko": "SNS의 '세계 최초·충격' 스레드 95%는 건너뛰세요. 대신 딱 3가지만 봅니다: ① 모델·도구의 단가나 속도가 10배 바뀐 지점, ② 프로덕션 배포 패턴(평가·가드레일·툴 호출)의 변화, ③ 직접 써봤을 때 내 실제 업무 시간을 줄여주는가.",
-          "en": "Ignore 95% of breathless 'THIS CHANGES EVERYTHING' threads. Track only three things: 1) 10× shifts in cost/latency/capability, 2) real production patterns (evals, tool use, guardrails), and 3) whether trying it yourself actually saves hours on real work."
+          "ko": "과장된 SNS 소식의 대부분은 건너뛰어도 괜찮습니다. 대신 세 가지에 집중합니다. 첫째, 모델의 비용이나 속도가 한 단계 바뀐 지점입니다. 둘째, 평가와 가드레일 같은 실제 운영 패턴의 변화입니다. 셋째, 직접 써보았을 때 내 실제 업무 시간을 줄여주는지 여부입니다.",
+          "en": "You can safely skip most hype threads on social media. Focus on three signals: meaningful shifts in cost or speed, changes in production patterns like evals and guardrails, and whether trying a tool yourself saves real time on your own work."
         }
       }
     },
@@ -731,114 +735,156 @@
       "number": "04",
       "audience_tags": {
         "ko": [
-          "경영/경제 비개발 전공자",
-          "전기전자공학 → PM/DS",
-          "유럽 석사 & 영어 커리어"
+          "6단계 커리어 전환",
+          "경영/경제 및 공학 전공자",
+          "유럽 커리어와 영어"
         ],
         "en": [
-          "Biz/Econ Non-CS Majors",
-          "EE/Eng → PM/DS",
-          "Europe & Global Careers"
+          "6-Step Career Arc",
+          "Business and Engineering Majors",
+          "Europe and English"
         ]
       },
       "title": {
-        "ko": "커리어 전환과 비개발·공학 학생을 위한 실전 플레이북",
-        "en": "Career Transitions & The Student Playbook"
+        "ko": "커리어 전환과 학생을 위한 현실적인 준비 방법",
+        "en": "Career Transitions and a Practical Student Playbook"
       },
       "lead": {
-        "ko": "이커머스 PM에서 스타트업 창업, 그리고 글로벌 AI 랩까지. 산업은 매번 바뀌었지만, 나를 다음 단계로 데려다준 무기는 놀라울 만큼 똑같았습니다.",
-        "en": "From e-commerce Senior PM to startup founder to a frontier AI lab. The industry changed every time — the transferable core barely changed at all."
+        "ko": "대학 이후 다섯 번 넘게 환경이 바뀌었습니다. 산업과 역할은 매번 달라졌지만, 다음 단계로 넘어갈 때 실제로 도움이 된 역량은 일관되었습니다.",
+        "en": "My environment changed six times since university. The industry and title shifted every time, yet the core habits that carried over remained remarkably consistent."
       },
       "career_arc": [
         {
           "stage": {
-            "ko": "쿠팡 Senior PM",
-            "en": "Coupang Senior PM"
+            "ko": "1. 고려대학교",
+            "en": "1. Korea University"
           },
           "changed": {
-            "ko": "물류·커머스 도메인, 대규모 조직 내 지표 최적화",
-            "en": "E-commerce & ops scale, metrics-driven execution inside a giant org"
+            "ko": "경영학 기초와 다양한 사람들을 만난 출발점입니다.",
+            "en": "Foundations in business and meeting peers with different perspectives."
           },
           "transferred": {
-            "ko": "모호한 문제를 숫자와 구조로 쪼개는 힘, 엔지니어·운영팀 정렬",
-            "en": "Framing ambiguous problems with rigor, aligning eng & ops"
+            "ko": "교환학생을 포함해 익숙하지 않은 환경에 직접 들어가 보는 습관이 남았습니다.",
+            "en": "Willingness to step into unfamiliar environments, including exchange abroad."
           }
         },
         {
           "stage": {
-            "ko": "스타트업 창업자",
-            "en": "Startup Founder"
+            "ko": "2. 경영 컨설팅",
+            "en": "2. Management Consulting"
           },
           "changed": {
-            "ko": "완전한 제로 베이스, 생존·영업·채용·제품을 동시에",
-            "en": "Zero-to-one survival: selling, building, hiring all at once"
+            "ko": "짧은 기간 안에 낯선 산업의 핵심 과제를 파악하고 보고하는 훈련을 했습니다.",
+            "en": "Learning to dissect unfamiliar industries under tight timelines."
           },
           "transferred": {
-            "ko": "정답 없는 상태에서 빠르게 가설 검증하고 오너십 끝까지 쥐기",
-            "en": "Extreme ownership, rapid reality-testing with zero safety net"
+            "ko": "복잡한 문제를 구조화하고 의사결정자 언어로 정리하는 힘이 생겼습니다.",
+            "en": "Structuring ambiguous problems and communicating clearly with executives."
           }
         },
         {
           "stage": {
-            "ko": "Mistral AI DS",
-            "en": "Mistral AI DS"
+            "ko": "3. 스타트업",
+            "en": "3. Startups"
           },
           "changed": {
-            "ko": "프론티어 AI 기술, 글로벌·엔터프라이즈 B2B 배포",
-            "en": "Frontier AI stack, global regulated enterprise deployments"
+            "ko": "제안서에서 벗어나 실제 제품이 만들어지고 고객에게 닿는 현장을 경험했습니다.",
+            "en": "Moving from recommendations to shipping real products for real users."
           },
           "transferred": {
-            "ko": "고객의 진짜 병목 정의 ↔ 기술 팀과 공동 해법 설계 ↔ 실제 성과 견인",
-            "en": "Pinpointing true bottlenecks ↔ co-designing with engineers ↔ driving real outcomes"
+            "ko": "불완전한 정보 속에서도 빠르게 실행하고 결과를 확인하는 속도를 익혔습니다.",
+            "en": "Operating at speed with incomplete information and tight feedback loops."
+          }
+        },
+        {
+          "stage": {
+            "ko": "4. 창업",
+            "en": "4. Founder"
+          },
+          "changed": {
+            "ko": "제품, 영업, 채용, 자금까지 모든 책임을 직접 지는 자리였습니다.",
+            "en": "Carrying end-to-end responsibility across product, sales, hiring, and survival."
+          },
+          "transferred": {
+            "ko": "누구도 대신 답을 주지 않는 상황에서 끝까지 문제를 해결하는 오너십이 몸에 배었습니다.",
+            "en": "Deep ownership when no one else is coming to solve the problem for you."
+          }
+        },
+        {
+          "stage": {
+            "ko": "5. 쿠팡 PO",
+            "en": "5. PO at Coupang"
+          },
+          "changed": {
+            "ko": "대규모 조직과 복잡한 운영 시스템 안에서 지표 기반으로 제품을 키웠습니다.",
+            "en": "Scaling products through rigorous metrics inside a large operational organization."
+          },
+          "transferred": {
+            "ko": "엔지니어, 운영, 이해관계자를 한 방향으로 정렬하고 집요하게 실행하는 법을 배웠습니다.",
+            "en": "Aligning engineering, operations, and stakeholders around measurable execution."
+          }
+        },
+        {
+          "stage": {
+            "ko": "6. Mistral AI",
+            "en": "6. Mistral AI"
+          },
+          "changed": {
+            "ko": "서울 오피스 창립 멤버이자 Deployment Strategist로 프론티어 AI 배포를 맡고 있습니다.",
+            "en": "Founding member of the Seoul office and Deployment Strategist for frontier AI."
+          },
+          "transferred": {
+            "ko": "앞선 다섯 단계의 문제 정의, 실행, 협업 경험이 엔터프라이즈 AI 현장에서 하나로 모였습니다.",
+            "en": "Problem framing, founder ownership, and operational rigor all come together in enterprise AI."
           }
         }
       ],
       "tech_bar": {
         "heading": {
-          "ko": "경영·경제 비개발 전공자의 현실적인 기술 커트라인",
-          "en": "Exact Technical Bar for Business / Economics Majors"
+          "ko": "경영 및 경제 비개발 전공자의 현실적인 기술 기준",
+          "en": "Practical Technical Bar for Business and Economics Majors"
         },
         "body": {
-          "ko": "트랜스포머를 밑바닥부터 학습시킬 필요는 없습니다. 대신 이것만은 직접 만져보세요: ① API 호출과 JSON 툴 스키마 이해, ② 데이터 정제와 평가(Eval) 지표 설계, ③ 바이브 코딩이나 노코드·코드 도구로 작은 에이전트를 끝까지 띄워본 경험.",
-          "en": "You don't need to train transformers from scratch. Do get hands-on with: 1) APIs & structured JSON tool schemas, 2) data hygiene & eval metrics, and 3) shipping a small working agent end-to-end using modern coding/API tools."
+          "ko": "모델을 처음부터 학습시킬 필요는 없습니다. 대신 세 가지는 직접 다뤄보시기를 권합니다. 첫째, API 호출과 JSON 기반 툴 스키마 이해입니다. 둘째, 데이터 정제와 평가 지표 설계입니다. 셋째, 코딩 도구나 API를 활용해 작은 에이전트를 끝까지 동작시켜 본 경험입니다.",
+          "en": "You do not need to train models from scratch. Focus on three hands-on skills: understanding APIs and JSON tool schemas, designing data hygiene and evaluation metrics, and shipping a small working agent end to end."
         }
       },
       "killer_project": {
         "badge": {
-          "ko": "실무자가 진짜 감탄하는 학생 포트폴리오",
-          "en": "The Student Project That Actually Impresses Practitioners"
+          "ko": "실무자가 눈여겨보는 학생 프로젝트",
+          "en": "A Student Project That Actually Stands Out"
         },
         "headline": {
-          "ko": "화려한 챗봇 래퍼(Wrapper) 하나 더 만들지 마세요.",
-          "en": "Stop building another flashy chatbot wrapper."
+          "ko": "겉만 그럴듯한 챗봇 래퍼보다 실제 업무 한 개를 끝까지 다뤄보시기 바랍니다.",
+          "en": "Skip another chatbot wrapper and solve one real workflow properly."
         },
         "steps": [
           {
             "step": "01",
             "text": {
-              "ko": "지저분한 실제 업무 워크플로우 1개를 고른다 (예: 동아리 회계 정산, 학회 리서치 분류, 고객 문의 트리아지).",
-              "en": "Pick ONE messy real workflow (e.g., club accounting triage, research intake, support routing)."
+              "ko": "실제로 번거로운 업무 한 가지를 고릅니다. 예: 동아리 회계 정리, 학회 자료 분류, 반복 문의 응답 분류.",
+              "en": "Choose one messy real workflow, such as club accounting, research sorting, or repetitive inquiry triage."
             }
           },
           {
             "step": "02",
             "text": {
-              "ko": "작더라도 실제로 돌아가는 프로토타입을 API·바이브 코딩으로 빠르게 띄운다.",
-              "en": "Ship a tiny working prototype quickly using APIs / vibe-coding."
+              "ko": "작더라도 실제로 작동하는 프로토타입을 API나 코딩 에이전트로 빠르게 만듭니다.",
+              "en": "Build a small working prototype quickly using APIs or coding tools."
             }
           },
           {
             "step": "03",
             "text": {
-              "ko": "20~30개짜리 '골든 평가셋'과 명확한 채점 루브릭을 직접 만든다.",
-              "en": "Build a 20–30 case golden eval set with an explicit scoring rubric."
+              "ko": "20~30개 사례로 구성된 고정 평가셋과 명확한 채점 기준표를 직접 만듭니다.",
+              "en": "Create a 20 to 30 case golden evaluation set with a clear scoring rubric."
             }
           },
           {
             "step": "04",
             "text": {
-              "ko": "실제로 어디서 깨지는지 실패 유형(Failure Modes)을 기록하고, 체계적으로 개선한 1사이클의 전/후 숫자를 보여준다.",
-              "en": "Log real failure modes and show ONE systematic before/after improvement cycle."
+              "ko": "어디서 실패하는지 유형을 기록하고, 개선 전후의 수치 변화를 한 사이클 보여줍니다.",
+              "en": "Document real failure modes and demonstrate one systematic before-and-after improvement cycle."
             }
           }
         ]
@@ -846,22 +892,22 @@
       "extra_tracks": [
         {
           "audience": {
-            "ko": "전기전자·공학 전공자 → PM / DS 전환",
-            "en": "EE / Engineering Majors → PM / DS"
+            "ko": "전기전자 및 공학 전공자 -> PM / DS 전환",
+            "en": "EE and Engineering Majors -> PM / DS"
           },
           "advice": {
-            "ko": "기술은 이미 충분한 무기입니다. 부족한 건 '스코프가 안 정해진 비즈니스 문제'를 떠안아 본 경험입니다. 스펙·정확도 언어를 '리스크·비용·일정'의 언어로 바꿔 말하는 연습을 시작하세요.",
-            "en": "Your technical floor is already an asset. What's missing is owning unscoped business ambiguity. Practice translating specs and accuracy into risk, cost, and timeline."
+            "ko": "기술 이해도는 이미 좋은 기반입니다. 추가로 채우면 좋은 부분은 범위가 정해지지 않은 비즈니스 문제를 스스로 정의해 보는 경험입니다. 기술 스펙과 정확도를 리스크, 비용, 일정의 언어로 옮겨 설명하는 연습이 큰 도움이 됩니다.",
+            "en": "Your technical foundation is already valuable. The next step is practicing with unscoped business problems and translating technical specs or accuracy into risk, cost, and timeline."
           }
         },
         {
           "audience": {
-            "ko": "유럽 석사·글로벌 커리어 & 영어 실력",
-            "en": "European Master's, Global Careers & English"
+            "ko": "유럽 석사, 글로벌 커리어, 그리고 영어",
+            "en": "European Master's, Global Careers, and English"
           },
           "advice": {
-            "ko": "유럽 석사는 '비자·네트워크·현지 진입 티켓'으로는 훌륭하지만, 학위 자체가 커리어를 보장하진 않습니다. 영어는 학원보다 '영어로 밥벌이하거나 설득해야 하는 환경(Stakes)'에 몸을 던졌을 때 가장 빨리 늡니다. 틀려도 회의실에서 먼저 입을 여세요.",
-            "en": "A European master's is a great entry ticket for visa & network, not a magic career guarantee. And English grows fastest under real stakes, not passive study — put yourself in rooms where you have to persuade in English, imperfect grammar and all."
+            "ko": "유럽 석사는 비자와 현지 네트워크를 얻는 현실적인 통로가 될 수 있지만, 학위만으로 커리어가 해결되지는 않습니다. 영어는 수동적인 공부보다 영어로 업무를 처리하거나 설득해야 하는 환경에 들어갔을 때 가장 빨리 늡니다. 완벽하지 않아도 회의에서 먼저 발언하는 습관이 중요합니다.",
+            "en": "A European master's can be a practical entry path for visas and local networks, though the degree alone does not guarantee outcomes. English improves fastest when real work depends on it, so speak up early in meetings even if your phrasing is imperfect."
           }
         }
       ]
@@ -871,113 +917,172 @@
       "number": "05",
       "audience_tags": {
         "ko": [
-          "깊은 사고·성장 질문",
-          "암묵지·전략·불확실성",
-          "잘 사는 법"
+          "사고와 학습",
+          "전략과 불확실성",
+          "삶의 기준"
         ],
         "en": [
-          "Deep Thinking & Growth",
+          "Thinking & Learning",
           "Strategy & Unknowns",
           "Living Well"
         ]
       },
       "title": {
-        "ko": "생각하고, 배우고, 잘 살아가는 법 (솔직 Q&A 카드)",
-        "en": "Thinking, Learning & Living Well (Candid Q&A Cards)"
+        "ko": "생각하고, 배우고, 살아가는 기준",
+        "en": "Thinking, Learning, and Living Well"
       },
       "lead": {
-        "ko": "사전 질문 중에는 커리어 스킬을 넘어 '어떻게 사고하고 성장할 것인가'를 묻는 묵직한 질문들이 있었습니다. 각 카드를 눌러 솔직한 제 답을 확인해 보세요.",
-        "en": "Several of your pre-questions went deeper than career tactics — asking how to think, learn, and live well. Tap any card for my unvarnished take."
+        "ko": "커리어 전략을 넘어 사고방식과 삶의 태도를 묻는 여섯 가지 질문입니다. 이 질문들은 기계적인 요약보다 제 개인적인 고민이 담겨야 한다고 생각하여, GitHub에서 제가 직접 답을 다듬어 올리는 공간으로 분리했습니다.",
+        "en": "Six questions that go beyond career tactics into how we think, learn, and live. Because these deserve my own direct reflection rather than polished filler, I keep this file separate on GitHub to write and refine my answers directly."
+      },
+      "source_file": "deep-answers.json",
+      "editable_notice": {
+        "ko": "이 파일은 GitHub에서 직접 수정할 수 있도록 분리한 깊은 질문 답변 초안입니다. 각 질문의 short_answer와 detail을 본인의 언어로 자유롭게 고쳐 쓰실 수 있습니다.",
+        "en": "This standalone file holds the 6 deep reflection questions so Youngjin can edit his personal answers directly on GitHub."
       },
       "cards": [
         {
           "id": "q-tacit",
+          "tag": {
+            "ko": "암묵지와 문제 해결",
+            "en": "Tacit Knowledge"
+          },
           "question": {
-            "ko": "암묵지를 어떻게 정리하고 구조적으로 문제를 푸나요?",
-            "en": "How do you manage tacit knowledge & structured problem-solving?"
+            "ko": "암묵지를 어떻게 정리하고 구조적으로 문제를 푸십니까?",
+            "en": "How do you manage tacit knowledge and approach structured problem-solving?"
+          },
+          "status": "personal_draft",
+          "author_note": {
+            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
+            "en": "Author note: Personal draft to be expanded directly on GitHub."
           },
           "short_answer": {
-            "ko": "모든 걸 노션에 정리하려다 지치지 마세요. '결정'과 '재사용할 원칙'만 남기세요.",
-            "en": "Don't try to document everything — anchor on decisions and reusable heuristics."
+            "ko": "모든 것을 기록하려 하기보다, 중요한 의사결정과 다시 쓸 원칙만 남깁니다.",
+            "en": "Instead of documenting everything, I record key decisions and reusable principles."
           },
           "detail": {
-            "ko": "완벽한 지식 아카이브를 만들려다 보면 정리 자체가 일이 됩니다. 저는 중요한 의사결정을 내릴 때 딱 3줄만 적습니다: ① 어떤 가설로 골랐는가, ② 무엇이 틀리면 바꿀 것인가, ③ 다음에 비슷한 상황이 오면 쓸 1줄 원칙. 이게 쌓이면 진짜 자기만의 무기(암묵지)가 됩니다.",
-            "en": "Trying to archive everything turns note-taking into procrastination. Whenever I make a real call, I log three lines: 1) the hypothesis, 2) what would make me reverse it, and 3) one heuristic to reuse next time. That's how tacit knowledge compounds."
+            "ko": "모든 경험을 문서로 정리하면 기록 자체가 부담이 됩니다. 중요한 결정을 내릴 때 세 가지만 짧게 적습니다. 어떤 가정으로 선택했는지, 무엇이 달라지면 판단을 바꿀지, 다음에 비슷한 상황이 오면 적용할 한 줄 원칙이 무엇인지입니다. 이 메모가 쌓이면 실무에서 꺼내 쓸 수 있는 기준이 됩니다.",
+            "en": "Trying to archive every experience turns note-taking into overhead. When I make an important call, I write down three things: the assumption behind it, what would make me change course, and one principle to reuse next time. Over time, those short notes become working judgment."
           }
         },
         {
           "id": "q-overload",
+          "tag": {
+            "ko": "정보 과부하",
+            "en": "Attention Filter"
+          },
           "question": {
-            "ko": "정보와 자극이 너무 많습니다. 인지 과부하를 어떻게 다루나요?",
-            "en": "How do you handle cognitive & attention overload?"
+            "ko": "정보와 자극이 너무 많은 시대에 인지 과부하를 어떻게 다루십니까?",
+            "en": "How do you handle cognitive and information overload?"
+          },
+          "status": "personal_draft",
+          "author_note": {
+            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
+            "en": "Author note: Personal draft to be expanded directly on GitHub."
           },
           "short_answer": {
-            "ko": "필터는 하나면 충분합니다: '이번 달 내 행동을 바꾸는 정보인가?'",
-            "en": "One filter beats twenty apps: 'Does this change an action I'll take this month?'"
+            "ko": "이번 달 제 행동을 바꿀 정보인지 하나로만 거릅니다.",
+            "en": "I use one filter: whether this changes an action I will take this month."
           },
           "detail": {
-            "ko": "뉴스레터 20개 구독해 놓고 불안만 키우는 건 최악입니다. 당장 이번 달 내 일이나 선택을 바꾸지 않는 정보는 과감히 놓쳐도 괜찮습니다. FOMO를 줄이는 가장 좋은 방법은 더 빨리 읽는 게 아니라, 읽을 대상을 80% 잘라내는 겁니다.",
-            "en": "Subscribing to 20 newsletters just manufactures anxiety. If a piece of information won't change anything you do this month, let yourself miss it. You beat FOMO by cutting 80% of your inputs, not reading faster."
+            "ko": "구독 채널을 늘릴수록 이해도가 높아지기보다 불안이 커집니다. 당장 이번 달의 업무나 선택에 영향을 주지 않는 소식은 놓쳐도 괜찮다고 받아들입니다. 더 빨리 읽는 것보다 읽을 대상을 줄이는 편이 훨씬 효과적입니다.",
+            "en": "Adding more feeds usually increases anxiety rather than clarity. If an update will not change my work or decisions this month, I am fine missing it. Cutting inputs works better than trying to read faster."
           }
         },
         {
           "id": "q-strategy",
+          "tag": {
+            "ko": "전략적 사고",
+            "en": "Strategic Thinking"
+          },
           "question": {
-            "ko": "전략적 사고는 어디서 나오나요? 역사와 트렌드의 관계는?",
-            "en": "Where does strategic thinking come from? (History + Current Trends)"
+            "ko": "전략적 사고는 어디서 나오며, 역사와 현재 트렌드는 어떻게 연결됩니까?",
+            "en": "Where does strategic thinking come from, and how do history and current trends connect?"
+          },
+          "status": "personal_draft",
+          "author_note": {
+            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
+            "en": "Author note: Personal draft to be expanded directly on GitHub."
           },
           "short_answer": {
-            "ko": "전략 = 역사(안 바뀌는 것) + 현재 트렌드(지금 바뀌는 속도).",
-            "en": "Strategy = History (what doesn't change) + Current Trends (rate of change today)."
+            "ko": "전략은 역사에서 보는 변하지 않는 구조와, 현재에서 보는 변화의 속도를 합친 것입니다.",
+            "en": "Strategy combines what rarely changes from history with the current pace of change."
           },
           "detail": {
-            "ko": "역사를 읽으면 인간의 욕망, 조직의 인센티브, 권력 이동 같은 '절대 잘 안 바뀌는 구조'가 보입니다. 현재 트렌드를 보면 기술 역량과 비용 곡선이 '얼마나 빠르게 꺾이는지'가 보입니다. 이 두 렌즈를 겹쳐야 거품에 속지 않고 진짜 기회를 잡습니다.",
-            "en": "History teaches what barely changes: human nature, institutional incentives, power dynamics. Current trends tell you the exact slope of today's capability and cost curves. Overlap both lenses and you stop getting fooled by hype."
+            "ko": "역사는 인간의 동기, 조직의 이해관계, 시장의 구조처럼 쉽게 바뀌지 않는 요소를 보여줍니다. 현재의 트렌드는 기술 역량과 비용 구조가 얼마나 빠르게 달라지고 있는지를 보여줍니다. 두 시선을 함께 보아야 과장에 흔들리지 않고 실질적인 방향을 잡을 수 있습니다.",
+            "en": "History shows what stays constant: human incentives, organizational behavior, and market structure. Current trends show how fast capabilities and costs are shifting today. Looking through both lenses keeps you grounded."
           }
         },
         {
           "id": "q-unknowns",
+          "tag": {
+            "ko": "불확실성 대응",
+            "en": "Unknown-Unknowns"
+          },
           "question": {
-            "ko": "내가 뭘 모르는지도 모르는 상태(Unknown-unknowns)가 두렵습니다.",
-            "en": "How do you face 'unknown-unknowns'?"
+            "ko": "무엇을 모르는지조차 모르는 상태(Unknown-unknowns)를 어떻게 마주하십니까?",
+            "en": "How do you deal with unknown-unknowns?"
+          },
+          "status": "personal_draft",
+          "author_note": {
+            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
+            "en": "Author note: Personal draft to be expanded directly on GitHub."
           },
           "short_answer": {
-            "ko": "어둠 속에서 머리로만 고민하지 말고, 가장 작은 실험으로 현실의 피드백을 꺼내세요.",
-            "en": "Stop overthinking in the dark — run the smallest concrete test to get reality's feedback."
+            "ko": "혼자 오래 고민하기보다, 가장 작은 실험으로 현실의 반응을 먼저 확인합니다.",
+            "en": "Instead of overthinking alone, I run the smallest real test to get feedback from reality."
           },
           "detail": {
-            "ko": "책상 앞에서 아무리 시뮬레이션을 돌려도 '내가 모르는 변수'는 절대 안 보입니다. 고객에게 10분짜리 프로토타입을 던져보거나, 현업자 한 명에게 초안을 보여주며 부딪혀야 숨어 있던 진짜 문제가 튀어나옵니다. 불확실성을 줄이는 유일한 방법은 접촉 면적을 늘리는 겁니다.",
-            "en": "No amount of whiteboard brooding reveals variables you don't know exist. Put a 10-minute prototype in front of a user or show a rough draft to a practitioner — reality immediately exposes what you missed. Contact beats speculation."
+            "ko": "책상 앞에서 생각만 거듭해서는 내가 놓치고 있는 변수를 찾기 어렵습니다. 초안이 거칠더라도 작은 프로토타입을 만들거나 현업 사람에게 바로 보여주면, 미처 예상하지 못한 제약과 질문이 금방 드러납니다. 현실과 부딪히는 횟수를 늘리는 것이 가장 빠릅니다.",
+            "en": "Sitting at a desk rarely uncovers variables you do not know exist. Putting a rough prototype or draft in front of a real user or colleague surfaces hidden constraints right away. Direct contact beats extended speculation."
           }
         },
         {
           "id": "q-reflection",
+          "tag": {
+            "ko": "성장과 회고",
+            "en": "Reflection Loops"
+          },
           "question": {
-            "ko": "성장 기록과 회고(Reflection)는 어떻게 하시나요?",
-            "en": "How do you run growth logs and reflection loops?"
+            "ko": "성장을 기록하고 회고하는 본인만의 방법이 있습니까?",
+            "en": "How do you keep growth logs and run reflection loops?"
+          },
+          "status": "personal_draft",
+          "author_note": {
+            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
+            "en": "Author note: Personal draft to be expanded directly on GitHub."
           },
           "short_answer": {
-            "ko": "결과가 아니라 '의사결정 과정'을 회고하세요 (Act 1을 기억하시죠!).",
-            "en": "Post-mortem your decisions, not just your outcomes (remember Act 1!)."
+            "ko": "결과가 아니라 당시의 의사결정 과정을 복기합니다.",
+            "en": "I review the decision process itself, not only the outcome."
           },
           "detail": {
-            "ko": "운이 좋아서 맞은 걸 실력으로 착각하면 다음 판에서 크게 다칩니다. 분기마다 '내가 잘한 결과'보다 '당시 어떤 정보로, 어떤 가정을 믿고, 왜 그 결정을 내렸는가'를 복기합니다. Act 1의 1번·2번 시나리오처럼 결과와 판단의 질을 분리해야 진짜 성장합니다.",
-            "en": "Mistaking luck for skill will wreck you on the next bet. Every quarter, I review *why* I made a decision with the info I had then — separating decision quality from outcome luck, just like Scenarios 1 and 2."
+            "ko": "운이 좋아서 얻은 결과를 실력으로 착각하면 다음 선택에서 크게 흔들립니다. 주기적으로 멈춰서 당시 어떤 정보를 가지고 있었고, 어떤 가설로 결정했는지를 돌아봅니다. Act 1의 이야기처럼 결과의 운과 판단의 질을 분리해서 보려 합니다.",
+            "en": "Confusing a lucky outcome with good judgment creates blind spots later. Periodically, I look back at what information I had and why I made the call at the time. As in Act 1, separating decision quality from luck helps real learning."
           }
         },
         {
           "id": "q-living",
+          "tag": {
+            "ko": "삶의 균형",
+            "en": "Living Well"
+          },
           "question": {
-            "ko": "문득 '나 지금 잘 살고 있나?' 싶을 때는 어떻게 답하시나요?",
-            "en": "How do you answer 'Am I living well?'"
+            "ko": "스스로 잘 살고 있는지 의문이 들 때는 어떤 기준으로 돌아보십니까?",
+            "en": "When you ask yourself whether you are living well, what do you look at?"
+          },
+          "status": "personal_draft",
+          "author_note": {
+            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
+            "en": "Author note: Personal draft to be expanded directly on GitHub."
           },
           "short_answer": {
-            "ko": "인생은 실시간 KPI 대시보드가 아닙니다. 일·관계·호기심의 정렬만 가끔 확인하세요.",
-            "en": "Life isn't a KPI dashboard. Just check alignment on work, relationships, and curiosity."
+            "ko": "삶을 점수표로 관리하기보다 일, 관계, 호기심 세 가지만 가끔 점검합니다.",
+            "en": "Rather than treating life as a scorecard, I periodically check work, relationships, and curiosity."
           },
           "detail": {
-            "ko": "매일 최적화하고 남과 비교하면 아무리 올라가도 불안합니다. 저는 가끔 멈춰서 세 가지만 봅니다. ① 지금 하는 일이 나를 조금이라도 성장시키고 있는가, ② 사랑하는 사람들과 충분히 시간을 보내고 있는가, ③ 여전히 세상 어딘가에 호기심이 남아 있는가. 셋 중 둘만 켜져 있어도 꽤 잘 살고 있는 겁니다.",
-            "en": "Constant optimization against other people's scoreboards guarantees misery. Every so often I check three lights: 1) Is my work stretching me? 2) Am I showing up for the people I love? 3) Am I still curious? If two of three are green, you're doing fine."
+            "ko": "매일 최적화하고 남과 비교하면 성취가 쌓여도 마음이 편하지 않습니다. 가끔 세 가지를 묻습니다. 지금 하는 일이 저를 조금이라도 자라게 하는지, 소중한 사람들과 충분한 시간을 보내고 있는지, 여전히 알고 싶은 것이 남아 있는지입니다. 이 세 가지가 크게 어긋나지 않으면 괜찮다고 생각합니다.",
+            "en": "Constant optimization and comparison leave little room for peace. Every so often I check three things: whether my work still helps me grow, whether I am present for the people I care about, and whether I still feel curious. If those are mostly aligned, I consider that enough."
           }
         }
       ]
@@ -986,76 +1091,76 @@
   "act3_reveal": {
     "spoiler_gate": {
       "badge": {
-        "ko": "ACT 3 · 마지막 커튼콜 (스포일러 주의)",
-        "en": "ACT 3 · Final Curtain Call (Spoiler Protected)"
+        "ko": "ACT 3 · 마지막 이야기",
+        "en": "ACT 3 · One Last Note"
       },
       "prompt": {
-        "ko": "Act 1과 Act 2를 모두 보신 뒤에 열어주세요.",
-        "en": "Open this once we've walked through Act 1 & Act 2."
+        "ko": "Act 1과 Act 2를 모두 살펴본 뒤 열어보시기 바랍니다.",
+        "en": "Please open this after walking through Act 1 and Act 2."
       },
       "button": {
-        "ko": "마지막 반전 열기 →",
-        "en": "Reveal the Curtain Call →"
+        "ko": "마지막 이야기 열기",
+        "en": "Open the Final Note"
       }
     },
     "headline": {
-      "ko": "마지막 이야기 하나 — 이 웹앱의 코드는 내가 한 줄도 쓰지 않았다.",
-      "en": "One last thing — I didn't write a single line of code for this app."
+      "ko": "마지막으로 한 가지만 말씀드리면, 이 웹앱의 코드는 제가 한 줄도 쓰지 않았습니다.",
+      "en": "One last thing: I did not write a single line of code for this web app."
     },
     "subhead": {
-      "ko": "지금 여러분이 클릭하며 보고 있는 이 인터랙티브 발표 웹앱은, 저의 판단과 AI 에이전트 팀의 실행이 합쳐져 만들어졌습니다.",
-      "en": "This entire bilingual playable web app you've been clicking through was built by combining my human judgment with an AI agent team's execution."
+      "ko": "지금 보고 계신 이 인터랙티브 발표 페이지는 저의 판단과 방향 설정, 그리고 AI 에이전트 팀의 실행을 결합해 만들었습니다.",
+      "en": "This interactive bilingual presentation was built by combining my judgment and direction with execution by an AI agent team."
     },
     "split": {
       "human": {
         "badge": {
-          "ko": "오직 나만 할 수 있었던 것 (Human Judgment)",
-          "en": "What Only I Could Bring (Human Judgment)"
+          "ko": "제가 직접 한 일 (Human Judgment)",
+          "en": "What I Brought (Human Judgment)"
         },
         "items": {
           "ko": [
-            "여러분이 보내준 사전 질문을 하나하나 읽고 숨은 불안과 핵심을 짚어내기",
-            "포장된 성공담 대신 실제 내 인생의 날것 같은 3번의 갈림길 고르기",
-            "학생 개인정보 보호와 고객사 기밀(NDA)의 명확한 경계선 긋기",
-            "현장 경험에 비춰 '진짜 실무'와 'AI 거품(Hype)'을 가려내고 톤 조율하기"
+            "학생 여러분의 사전 질문을 직접 읽고 핵심 맥락과 고민을 정리했습니다.",
+            "포장된 성공담 대신 실제로 겪은 세 번의 갈림길을 골랐습니다.",
+            "학생 개인정보 보호와 고객사 기밀 유지 기준을 명확히 정했습니다.",
+            "현장 경험에 맞지 않는 과장된 표현을 걷어내고 톤과 내용을 직접 검수했습니다."
           ],
           "en": [
-            "Reading every single pre-question carefully to spot the real anxieties beneath",
-            "Choosing 3 unvarnished turning points from my own life instead of corporate fluff",
-            "Setting hard privacy & confidentiality boundaries (zero PII, zero NDA leaks)",
-            "Separating real enterprise truth from AI hype and steering voice, pacing & taste"
+            "Read every pre-question carefully to understand what students were really asking.",
+            "Chose three real turning points from my own life rather than generic career advice.",
+            "Set strict boundaries for student privacy and client confidentiality.",
+            "Reviewed claims against real field experience and cut inflated language."
           ]
         }
       },
       "ai": {
         "badge": {
-          "ko": "내 AI 에이전트 팀이 해낸 것 (AI Execution)",
-          "en": "What My AI Agent Team Built (AI Execution)"
+          "ko": "AI 에이전트 팀이 한 일 (AI Execution)",
+          "en": "What the AI Agent Team Built (AI Execution)"
         },
         "items": {
           "ko": [
-            "오케스트레이터 + 5명의 특화 서브 에이전트가 병렬로 협업",
-            "시나리오 구조화, 이중언어(KR/EN) 카피 정제, 디자인 시스템 설계",
-            "반응형 인터랙티브 프론트엔드 코드 작성, QA 검증, GitHub 라이브 배포까지 완주",
-            "내가 슬라이드 폰트 맞추고 코딩할 시간에, 정작 '무슨 얘기를 할지'에 100% 집중하게 해줌"
+            "오케스트레이터와 5개의 역할별 서브 에이전트가 병렬로 작업했습니다.",
+            "시나리오 구조화, 한영 콘텐츠 정리, 화면 디자인 시스템을 구현했습니다.",
+            "반응형 웹 프론트엔드 작성, QA 검증, GitHub 라이브 배포까지 마무리했습니다.",
+            "슬라이드 편집과 코딩에 들 시간을 줄여, 제가 전하고 싶은 본질에 집중하게 해주었습니다."
           ],
           "en": [
-            "1 Orchestrator coordinating 5 specialized sub-agents in parallel",
-            "Narrative structuring, bilingual (KR/EN) spec writing, and visual design system",
-            "Interactive frontend engineering, automated QA verification, and live GitHub publishing",
-            "Freeing 100% of my energy to focus on *what is actually worth saying*"
+            "One orchestrator coordinated five specialized sub-agents in parallel.",
+            "Structured the bilingual specification and built the visual design system.",
+            "Implemented the interactive frontend, ran QA checks, and published to GitHub.",
+            "Freed my time from slide formatting and coding so I could focus on the substance."
           ]
         }
       }
     },
     "pipeline": {
       "title": {
-        "ko": "이 발표를 만든 5-에이전트 파이프라인",
-        "en": "The 5-Agent Pipeline Behind This Talk"
+        "ko": "이 페이지를 만든 5-에이전트 작업 구조",
+        "en": "The 5-Agent Workflow Behind This Page"
       },
       "orchestrator": {
-        "ko": "Orchestrator (방향 조율 · 품질 게이트 · 통합)",
-        "en": "Orchestrator (Direction · Quality Gates · Integration)"
+        "ko": "Orchestrator (방향 조율, 품질 확인, 통합)",
+        "en": "Orchestrator (Direction, Quality Gates, Integration)"
       },
       "agents": [
         {
@@ -1065,8 +1170,8 @@
             "en": "Scenario Architect"
           },
           "role": {
-            "ko": "3-Act 서사·분기 시나리오·한/영 콘텐츠 스펙 설계",
-            "en": "3-Act narrative, branching scenarios & bilingual content spec"
+            "ko": "3-Act 구성, 분기 시나리오, 한영 텍스트 스펙 작성",
+            "en": "3-Act structure, branching scenarios, and bilingual content spec"
           }
         },
         {
@@ -1076,8 +1181,8 @@
             "en": "Design Director"
           },
           "role": {
-            "ko": "Mistral 감성의 비주얼 시스템·타이포·인터랙션 설계",
-            "en": "Mistral-inspired visual system, typography & interaction craft"
+            "ko": "시각 시스템, 타이포그래피, 인터랙션 흐름 설계",
+            "en": "Visual system, typography, and interaction layout"
           }
         },
         {
@@ -1087,8 +1192,8 @@
             "en": "Frontend Engineer"
           },
           "role": {
-            "ko": "단일 페이지 플레이어블 웹앱 전체 구현",
-            "en": "Full interactive playable web app engineering"
+            "ko": "인터랙티브 단일 페이지 웹앱 구현",
+            "en": "Interactive single-page web application engineering"
           }
         },
         {
@@ -1098,8 +1203,8 @@
             "en": "QA & Privacy Auditor"
           },
           "role": {
-            "ko": "인터랙션 테스트, 한/영 검수, 개인정보·기밀 누수 제로 검증",
-            "en": "Interaction QA, bilingual audit & zero-PII / zero-NDA verification"
+            "ko": "동작 테스트, 문체 확인, 개인정보 및 기밀 누수 점검",
+            "en": "Functional QA, copy review, and privacy/NDA verification"
           }
         },
         {
@@ -1109,56 +1214,56 @@
             "en": "Release & Deploy"
           },
           "role": {
-            "ko": "GitHub 정적 호스팅 빌드 및 라이브 URL 퍼블리싱",
-            "en": "Static build & live web publishing via GitHub"
+            "ko": "GitHub 정적 페이지 빌드 및 라이브 배포",
+            "en": "Static build and live publishing via GitHub"
           }
         }
       ]
     },
     "sanitized_prompt": {
       "title": {
-        "ko": "실제 브리프 요약 (민감정보 제거 버전)",
-        "en": "Sanitized Core Brief (Privacy & NDA Redacted)"
+        "ko": "실제 작업 요청 요약 (민감정보 제외)",
+        "en": "Sanitized Working Brief (Privacy and NDA Redacted)"
       },
       "code": {
-        "ko": "목표: 고려대 경영대 F.C.C. Mistral AI 세션을 뻔한 PPT 대신 '직접 플레이하는 웹 발표'로 만들어줘.\n\n1. Act 1 — 내 실제 갈림길 3개 (수능 재수 vs 고향 공단 / 4학년 교환학생 / 안정된 회사 vs 불확실한 도약). 3번은 정답을 주지 말고 제4의 벽을 깨며 '결말은 내가 직접 쓴다'로 마무리해줘.\n2. Act 2 — 학생들이 사전에 보낸 질문 주제(DS 직무, 엔터프라이즈 프로덕션 실패 이유, 오픈웨이트·주권, 비개발/공학 커리어, 깊은 사고법)를 전부 담되, 학생 이름·연락처와 고객사 기밀은 절대 넣지 마.\n3. Act 3 — 스포일러 가드 뒤에 '이 웹앱 코드는 한 줄도 안 썼다'는 반전과 인간 판단 vs AI 실행의 차이를 솔직하게 보여줘.\n4. 톤: 진정성 있고 담백하게, 약간의 유머, 설교 금지, 한/영 완벽 지원.",
-        "en": "Goal: Turn my Korea Univ. Business School F.C.C. Mistral AI session into a playable web presentation instead of another corporate PPT.\n\n1. Act 1 — My 3 real life forks (CSAT retake vs hometown industrial job / senior-year exchange / stable peak vs unknown leap). On Fork 3, break the 4th wall: no preset ending — we write it ourselves.\n2. Act 2 — Answer every student pre-question theme (DS role, why enterprise AI fails in prod, open-weights & sovereignty, non-CS/EE playbooks, deep thinking) with ZERO student PII and ZERO confidential client details.\n3. Act 3 — Behind a spoiler gate, reveal I didn't write a single line of code, showing the honest split between human judgment and AI execution.\n4. Voice: Candid, sharp, slightly wry, zero preaching, full KR + EN."
+        "ko": "목표: 고려대 경영대 F.C.C. 세션을 일반 PPT 대신 직접 눌러볼 수 있는 웹 발표로 구성합니다.\n\n1. Act 1: 실제 겪은 세 번의 갈림길(수능 재수 vs 고향 공단 / 4학년 교환학생 / 안정된 자리 vs 불확실한 도약)을 담습니다. 세 번째 갈림길은 정해진 결말 없이 스스로 써 내려가는 이야기로 마무리합니다.\n2. Act 2: 사전 질문 주제(DS 직무, 엔터프라이즈 프로덕션 과제, 오픈웨이트와 주권, 6단계 커리어와 학생 준비 방법)를 정리하되, 학생 개인정보와 고객사 기밀은 포함하지 않습니다. 깊은 질문 6개는 제가 GitHub에서 직접 다듬을 수 있게 별도 파일로 분리합니다.\n3. Act 3: 코드는 직접 쓰지 않았다는 사실과 인간의 판단 대 AI 실행의 역할을 담백하게 보여줍니다.\n4. 문체: 과장 없이 차분한 합쇼체(~습니다), 한영 지원.",
+        "en": "Goal: Build a playable web presentation for the Korea University Business School F.C.C. session instead of a standard slide deck.\n\n1. Act 1: Include three real life forks (CSAT retake vs hometown job, senior-year exchange, stable peak vs uncertain leap). End the third fork with no preset outcome because we write the ending ourselves.\n2. Act 2: Cover all pre-question themes (DS role, enterprise production reality, open-weights and sovereignty, 6-step career arc and student playbook) with zero student PII and zero confidential client details. Keep the 6 deep reflection questions in a separate file so I can edit my answers directly on GitHub.\n3. Act 3: Share honestly that I wrote no code for the app and show the split between human judgment and AI execution.\n4. Voice: Calm, direct, understated, full Korean and English."
       }
     },
     "unifying_punchline": {
       "badge": {
-        "ko": "Act 1 + Act 2 + Act 3를 관통하는 단 하나의 결론",
-        "en": "The One Thread Tying Act 1, Act 2 & Act 3 Together"
+        "ko": "Act 1, Act 2, Act 3를 잇는 하나의 생각",
+        "en": "The Thread Connecting Act 1, Act 2, and Act 3"
       },
       "points": [
         {
           "title": {
-            "ko": "평균 수준의 BAU 실행은 이미 상품화(Commoditized)되었습니다.",
-            "en": "Average BAU execution is already commoditized."
+            "ko": "평균적인 반복 실행은 이미 빠르게 상품화되었습니다.",
+            "en": "Average routine execution is already commoditized."
           },
           "body": {
-            "ko": "깔끔한 슬라이드 만들기, 평범한 코드 짜기, 요약 정리 — 이제 에이전트가 몇 분 만에 합니다.",
-            "en": "Pretty slides, boilerplate code, routine summaries — agents already do them in minutes."
+            "ko": "깔끔한 장표 작성, 기본 코드 구현, 자료 요약은 이제 에이전트가 몇 분 만에 처리합니다.",
+            "en": "Clean slides, standard boilerplate code, and routine summaries are now handled by agents in minutes."
           }
         },
         {
           "title": {
-            "ko": "그래서 '데모'의 가치는 0에 수렴하고, 프로덕션 AI는 더 어려워졌습니다.",
-            "en": "That's also why a demo is now worth nearly zero — and production AI is hard."
+            "ko": "그래서 데모의 가치는 낮아지고, 프로덕션 AI의 난도는 높아졌습니다.",
+            "en": "That is also why demos are cheap and production AI remains hard."
           },
           "body": {
-            "ko": "누구나 그럴듯한 데모를 띄우는 시대에, 진짜 가치는 현장의 제약·정책·평가 기준을 꿰뚫어 '실제로 돌아가게 만드는 힘'에 있습니다.",
-            "en": "When anyone can spin up a slick demo, real value moves to navigating constraints, policies, and evals to make systems actually work."
+            "ko": "누구나 데모를 만들 수 있는 시대에는 현장의 제약, 정책, 평가 기준을 정리해 실제로 작동하게 만드는 역량이 진짜 가치가 됩니다.",
+            "en": "When anyone can assemble a demo, real value shifts to framing constraints, policies, and evaluations so systems actually work."
           }
         }
       ],
       "final_statement": {
-        "ko": "이제 여러분의 진짜 경쟁력은 문법 암기나 예쁜 장표가 아닙니다. 나만의 서사를 만들고, 엉킨 문제를 정의하고, 무엇이 진짜인지 가려내는 안목과 검증력을 기르며 — AI를 레버리지 삼아 끝까지 세상에 내놓는 힘입니다.",
-        "en": "Your real edge isn't memorizing syntax or polishing slides. It's building your own narrative, framing messy problems, sharpening taste and verification judgment — and shipping real things with AI as leverage."
+        "ko": "앞으로의 경쟁력은 문법 암기나 예쁜 슬라이드 제작에 있지 않습니다. 나만의 서사를 쌓고, 복잡한 문제를 정의하고, 결과물을 검증하는 안목을 기르며, AI를 도구 삼아 끝까지 세상에 내놓는 힘에 있습니다.",
+        "en": "Your edge will not come from memorizing syntax or polishing slides. It comes from building your own narrative, framing messy problems, sharpening judgment and verification, and shipping real work with AI as leverage."
       },
       "closing_signoff": {
-        "ko": "이제 마이크를 넘깁니다. 편하게 무엇이든 물어보세요. — 박영진",
-        "en": "Floor is yours. Ask me anything. — Youngjin"
+        "ko": "이제 편하게 질문해 주시면 좋겠습니다. 감사합니다. 박영진 드림",
+        "en": "Thank you for listening. I am happy to take any questions. Youngjin"
       }
     }
   },
@@ -1168,7 +1273,7 @@
       "en": "F.C.C. · Mistral AI"
     },
     "skip_to_content": {
-      "ko": "본문으로 건너뛰기",
+      "ko": "본문으로 바로 가기",
       "en": "Skip to main content"
     },
     "lang_toggle_label": {
@@ -1204,8 +1309,8 @@
       "en": "Jump to Act 2 · Field Guide Q&A"
     },
     "speaker_icebreaker_label": {
-      "ko": "시작 전 짧은 해명",
-      "en": "Quick Disclaimer"
+      "ko": "발표자 소개",
+      "en": "Speaker Profile"
     },
     "scenario_prefix": {
       "ko": "SCENARIO",
@@ -1224,16 +1329,20 @@
       "en": "Reset"
     },
     "vote_hint": {
-      "ko": "선택지를 누르기 전에 손을 들어 실시간으로 집계해 보세요.",
+      "ko": "선택지를 누르기 전에 현장 투표를 집계할 수 있습니다.",
       "en": "Tally hands in the room before locking in a choice."
     },
     "choice_prefix": {
       "ko": "CHOICE",
       "en": "CHOICE"
     },
+    "choice_selected": {
+      "ko": "선택됨",
+      "en": "Selected"
+    },
     "beat_connector": {
-      "ko": "그리고 시간이 흐른 뒤",
-      "en": "THEN, OVER TIME"
+      "ko": "시간이 흐른 뒤",
+      "en": "OVER TIME"
     },
     "peek_close_cta": {
       "ko": "선택한 경로만 다시 보기",
@@ -1248,11 +1357,11 @@
       "en": "Alternate Path"
     },
     "next_scenario_cta": {
-      "ko": "다음 갈림길로 →",
+      "ko": "다음 갈림길로 이동 →",
       "en": "Next Fork →"
     },
     "fourth_wall_hint": {
-      "ko": "클릭 · Space · → 키로 다음 문장",
+      "ko": "클릭 · Space · → 키로 다음 문장을 확인할 수 있습니다.",
       "en": "Click · Space · → for next line"
     },
     "fourth_wall_show_all": {
@@ -1264,7 +1373,7 @@
       "en": "Replay Fork 03"
     },
     "fourth_wall_chosen_note": {
-      "ko": "어느 쪽을 골라도, 이 장면에는 정해진 결말이 없습니다.",
+      "ko": "어느 쪽을 선택하시더라도 정해진 결말은 없습니다.",
       "en": "Whichever option you picked, there is no preset ending here."
     },
     "act2_eyebrow": {
@@ -1274,14 +1383,14 @@
     "chapter_short_labels": {
       "ko": [
         "01 역할 지도",
-        "02 데모→프로덕션",
-        "03 오픈·소버린",
-        "04 커리어 플레이북",
+        "02 데모에서 프로덕션으로",
+        "03 오픈·소버린 AI",
+        "04 커리어·플레이북",
         "05 깊은 질문들"
       ],
       "en": [
         "01 Role Map",
-        "02 Demo → Prod",
+        "02 Demo to Prod",
         "03 Open & Sovereign",
         "04 Career Playbook",
         "05 Reflections"
@@ -1300,8 +1409,8 @@
       "en": "Current Seat"
     },
     "ch1_balance_title": {
-      "ko": "비즈니스 전략 ↔ 기술 깊이 균형",
-      "en": "Business Framing ↔ Technical Depth"
+      "ko": "비즈니스 전략 / 기술 깊이 비중",
+      "en": "Business Framing / Technical Depth"
     },
     "ch1_biz_label": {
       "ko": "비즈니스·고객",
@@ -1312,7 +1421,7 @@
       "en": "Technical & Engineering"
     },
     "ch1_partners_label": {
-      "ko": "매일 협업하는 파트너",
+      "ko": "주요 협업 파트너",
       "en": "Daily Collaborators"
     },
     "ch1_stage_label": {
@@ -1320,7 +1429,7 @@
       "en": "Field Lifecycle"
     },
     "ch2_matrix_title": {
-      "ko": "1일 데모 vs. 실전 프로덕션 한눈에 비교",
+      "ko": "주말 데모와 엔터프라이즈 프로덕션 비교",
       "en": "Weekend Demo vs. Production Reality"
     },
     "ch2_demo_col": {
@@ -1350,7 +1459,7 @@
           "en": "No-Go · Demo Trap Risk"
         },
         "desc": {
-          "ko": "지금 시작하면 멋진 시연만 남고 프로덕션 전환 없이 끝날 가능성이 높습니다.",
+          "ko": "지금 착수하면 시연에만 머물고 프로덕션 전환 없이 종료될 가능성이 높습니다.",
           "en": "Starting now risks a flashy demo that stalls before production."
         }
       },
@@ -1360,7 +1469,7 @@
           "en": "Conditional · Narrow Scope First"
         },
         "desc": {
-          "ko": "핵심 조건이 일부 비어 있습니다. 빠진 게이트를 먼저 닫고 착수하세요.",
+          "ko": "핵심 조건이 일부 비어 있습니다. 빠진 게이트를 먼저 확인하신 뒤 착수하는 편이 안전합니다.",
           "en": "Some gates are open. Lock down the missing prerequisites before kickoff."
         }
       },
@@ -1370,7 +1479,7 @@
           "en": "Go · Production-Ready PoC"
         },
         "desc": {
-          "ko": "베이스라인·데이터·평가 오너·배포 경로가 모두 정렬되었습니다.",
+          "ko": "베이스라인, 실제 데이터, 평가 오너, 배포 경로가 모두 정렬되었습니다.",
           "en": "Baseline, real data, eval owner, and path to production are aligned."
         }
       }
@@ -1421,17 +1530,17 @@
       "ko": "일반 블랙박스 API",
       "en": "Closed Black-Box API"
     },
+    "ch4_arc_title": {
+      "ko": "여섯 단계 커리어 경로",
+      "en": "Six-Step Career Arc"
+    },
     "ch4_changed_label": {
-      "ko": "바뀐 것",
-      "en": "What Changed"
+      "ko": "달라진 환경",
+      "en": "Context & Shift"
     },
     "ch4_transferred_label": {
-      "ko": "그대로 통했던 핵심 무기",
+      "ko": "다음 단계로 이어진 역량",
       "en": "What Transferred"
-    },
-    "ch4_compare_title": {
-      "ko": "채용 담당자가 보는 포트폴리오 차이",
-      "en": "Portfolio Contrast: What Stands Out"
     },
     "ch4_wrapper_title": {
       "ko": "흔한 챗봇 래퍼 데모",
@@ -1449,12 +1558,16 @@
       "ko": "모두 접기",
       "en": "Collapse All"
     },
+    "ch5_draft_badge": {
+      "ko": "개인 초안 · GitHub 편집 가능",
+      "en": "Personal Draft · Editable on GitHub"
+    },
     "act3_eyebrow": {
       "ko": "BEHIND THE CURTAIN · CURTAIN CALL",
       "en": "BEHIND THE CURTAIN · CURTAIN CALL"
     },
     "act3_pipeline_hint": {
-      "ko": "각 에이전트 노드를 클릭해 역할과 연결 흐름을 확인하세요.",
+      "ko": "각 에이전트 노드를 클릭하시면 역할과 분리 이유를 확인하실 수 있습니다.",
       "en": "Click any agent node to inspect its role in the workflow."
     },
     "act3_orchestrator_badge": {
@@ -1528,7 +1641,7 @@
       {
         "key": "Space / Enter",
         "desc": {
-          "ko": "시나리오 3 문장 한 줄씩 넘기기",
+          "ko": "시나리오 3 문장 한 줄씩 표시",
           "en": "Advance Fork 03 lines one by one"
         }
       },
@@ -1542,14 +1655,14 @@
       {
         "key": "P",
         "desc": {
-          "ko": "발표(Zoom) 모드 켜기 / 끄기",
+          "ko": "발표(Zoom) 모드 전환",
           "en": "Toggle Presenter (Zoom) Mode"
         }
       },
       {
         "key": "R",
         "desc": {
-          "ko": "마지막 커튼콜로 바로 이동",
+          "ko": "마지막 커튼콜로 이동",
           "en": "Jump straight to Curtain Call"
         }
       },
@@ -1643,11 +1756,11 @@
           "en": "Data"
         },
         "demo": {
-          "ko": "깔끔하게 고른 샘플 5개",
+          "ko": "깔끔하게 고른 샘플 5건",
           "en": "5 hand-picked clean samples"
         },
         "prod": {
-          "ko": "누락·예외·권한이 얽힌 실제 사내 데이터",
+          "ko": "누락, 예외, 권한이 얽힌 실제 사내 데이터",
           "en": "Messy, permissioned enterprise records"
         }
       },
@@ -1661,8 +1774,8 @@
           "en": "Looks cool in a live meeting (vibes)"
         },
         "prod": {
-          "ko": "골든 평가셋 + 실패 유형별 허용 한계선",
-          "en": "Golden eval set + failure taxonomy"
+          "ko": "골든 평가셋과 실패 유형별 허용 한계선",
+          "en": "Golden eval set and failure taxonomy"
         }
       },
       {
@@ -1671,7 +1784,7 @@
           "en": "Authorization"
         },
         "demo": {
-          "ko": "모델이 바로 답을 내고 끝",
+          "ko": "모델이 바로 답을 내고 종료",
           "en": "Model answers directly with no stakes"
         },
         "prod": {
@@ -1690,7 +1803,7 @@
         },
         "prod": {
           "ko": "망분리, 데이터 주권, IAM, 감사 로그 필수",
-          "en": "Air-gapped VPC, residency, IAM & audit logs"
+          "en": "Air-gapped VPC, residency, IAM, and audit logs"
         }
       }
     ],
@@ -1711,7 +1824,7 @@
           "security"
         ],
         "closed": {
-          "ko": "모델 업그레이드·정책 변경 시 동작 변화 위험, 영구 종속",
+          "ko": "모델 업그레이드 및 정책 변경 시 동작 변화 위험과 벤더 종속",
           "en": "Silent upstream model drift and ongoing vendor lock-in"
         }
       },
@@ -1721,7 +1834,7 @@
           "korea"
         ],
         "closed": {
-          "ko": "범용 대형 모델 고정 과금으로 대규모 트래픽 시 단가 급증",
+          "ko": "범용 대형 모델 고정 과금으로 대규모 트래픽 시 단가 상승",
           "en": "One-size-fits-all token pricing spikes at enterprise volume"
         }
       },
@@ -1731,52 +1844,34 @@
           "security"
         ],
         "closed": {
-          "ko": "표준 문서와 티켓 중심 지원, 깊은 현장 공동 설계 한계",
+          "ko": "표준 문서와 티켓 중심 지원으로 깊은 현장 공동 설계에 한계",
           "en": "Standard docs and ticket queues with limited co-engineering"
         }
       }
     ],
     "ch4_wrapper_points": {
       "ko": [
-        "프롬프트 한 장에 UI만 입힌 일회성 시연",
-        "성공한 스크린샷 2장만 첨부, 실패 사례 기록 없음",
-        "비용·지연시간·정확도 개선 전후 비교 데이터 부재"
+        "프롬프트 한 장에 UI만 입힌 일회성 시연입니다.",
+        "성공한 스크린샷만 첨부하고 실패 사례 기록이 없습니다.",
+        "비용, 지연시간, 정확도 개선 전후 비교 데이터가 없습니다."
       ],
       "en": [
-        "One-prompt UI wrapper with no real workflow constraints",
-        "Cherry-picked happy-path screenshots, zero failure logs",
-        "No baseline, no rubric, no measurable before/after lift"
-      ]
-    },
-    "ch5_theme_tags": {
-      "ko": [
-        "암묵지",
-        "인지 부하",
-        "전략 사고",
-        "불확실성",
-        "회고 루프",
-        "삶의 정렬"
-      ],
-      "en": [
-        "Tacit",
-        "Focus",
-        "Strategy",
-        "Unknowns",
-        "Reflection",
-        "Alignment"
+        "One-prompt UI wrapper with no real workflow constraints.",
+        "Cherry-picked happy-path screenshots with zero failure logs.",
+        "No baseline, no rubric, and no measurable before/after lift."
       ]
     },
     "act3_agent_why": {
       "ko": [
-        "발표의 서사·감정선·이중언어 톤을 코드 구현과 분리해 문장의 밀도를 먼저 고정했습니다.",
-        "색상·타이포·모바일/Zoom 발표 가독성 규칙을 별도 명세로 분리해 흔한 템플릿 느낌을 차단했습니다.",
-        "완성된 콘텐츠와 디자인 명세만 보고 구현에 집중해 제로 의존성 정적 웹앱을 깔끔하게 조립했습니다.",
-        "만든 에이전트가 스스로 검수하지 않고 독립 QA가 개인정보·기밀·스포일러 누수를 교차 검증했습니다.",
-        "검증이 끝난 산출물만 정적 호스팅 경로로 분리 배포해 발표 직전까지 안정성을 확보했습니다."
+        "발표의 서사, 톤, 이중언어 문장을 코드 구현과 분리해 문장의 정확도를 먼저 고정했습니다.",
+        "Mistral Aura 토큰, 타이포, 모바일 및 Zoom 발표 가독성 규칙을 별도 명세로 분리했습니다.",
+        "확정된 콘텐츠와 디자인 명세를 기준으로 제로 의존성 정적 웹앱을 구현했습니다.",
+        "독립 QA 에이전트가 개인정보, 기밀, 스포일러, 인터랙션을 교차 검증했습니다.",
+        "검증이 끝난 산출물만 정적 호스팅 경로로 분리 배포해 발표 안정성을 확보했습니다."
       ],
       "en": [
         "Separating narrative craft and bilingual copy from coding kept every sentence crisp and authentic.",
-        "Defining typography, contrast, dark transitions, and Zoom/mobile ergonomics upfront prevented generic UI.",
+        "Defining Aura tokens, typography, dark transitions, and Zoom/mobile ergonomics upfront prevented generic UI.",
         "Implementing directly against frozen content and design specs produced clean, zero-dependency static code.",
         "An independent auditor verified privacy, confidentiality, bilingual parity, and spoiler guards.",
         "Isolating static release packaging kept deployment repeatable and ready for live sharing."
