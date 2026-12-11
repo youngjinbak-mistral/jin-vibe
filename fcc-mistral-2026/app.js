@@ -71,8 +71,8 @@
 
   function getDocumentTitle(lang) {
     return lang === 'en'
-      ? 'F.C.C. · Mistral AI — Decisions in the Blur'
-      : 'F.C.C. · Mistral AI — 정답 없는 갈림길';
+      ? 'F.C.C. · Mistral AI | Decisions in the Blur'
+      : 'F.C.C. · Mistral AI | 정답 없는 갈림길';
   }
 
   function resolveKeyAction(state, key, tagName) {
@@ -205,7 +205,9 @@
       return next;
     }
     if (type === 'CARDS_TOGGLE_ALL') {
-      var cards = (data && data.act2_chapters && data.act2_chapters[4] && data.act2_chapters[4].cards) || [];
+      var cards = (root && Array.isArray(root.FCC_DEEP_ANSWERS) && root.FCC_DEEP_ANSWERS.length > 0)
+        ? root.FCC_DEEP_ANSWERS
+        : ((data && data.act2_chapters && data.act2_chapters[4] && data.act2_chapters[4].cards) || []);
       var allOpen = cards.every(function (c) { return Boolean(next.openCards[c.id]); });
       cards.forEach(function (c) { next.openCards[c.id] = !allOpen; });
       return next;
@@ -361,7 +363,7 @@
       if (main) {
         if (state.route.act === 'intro') main.innerHTML = comp.renderIntro(state, data);
         else if (state.route.act === 'act1') main.innerHTML = comp.renderAct1(state, data);
-        else if (state.route.act === 'act2') main.innerHTML = comp.renderAct2(state, data);
+        else if (state.route.act === 'act2') main.innerHTML = comp.renderAct2(state, data, root.FCC_DEEP_ANSWERS);
         else main.innerHTML = comp.renderAct3(state, data);
       }
 
