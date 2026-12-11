@@ -63,7 +63,7 @@
         "en": "Youngjin Bak"
       },
       "role": {
-        "ko": "Mistral AI 서울 오피스 창립 멤버 · Deployment Strategist",
+        "ko": "Mistral AI · Deployment Strategist",
         "en": "Founding Member, Mistral AI Seoul Office · Deployment Strategist"
       },
       "arc": {
@@ -100,7 +100,7 @@
       "en": "You cannot backtest your own life."
     },
     "body": {
-      "ko": "잘 정리된 회사 소개나 결과론적인 커리어 요약보다, 당시에는 답이 보이지 않았던 제 실제 선택 세 가지로 자리를 열려 합니다. 먼저 세 번의 갈림길을 함께 살펴본 뒤, Act 2에서 여러분이 보내주신 질문들에 차분히 답하겠습니다.",
+      "ko": "잘 정리된 회사 소개나 결과론적인 커리어 요약보다, 당시에는 답이 보이지 않았던 제 실제 선택 세 가지로 자리를 열려 합니다. 먼저 세 번의 갈림길을 함께 살펴본 뒤, Act 2에서 여러분이 보내주신 질문들에 답하겠습니다.",
       "en": "Instead of opening with a standard company deck or a polished career summary, I want to start with three real decisions from my own life where the right answer was not clear at the time. After walking through those three forks, Act 2 addresses the questions you sent in advance."
     },
     "cta": {
@@ -211,7 +211,7 @@
           "en": "What looks safe or like a compromise at 19 can reverse under macro shifts."
         },
         "takeaway": {
-          "ko": "고려대 진학을 부정하는 이야기가 아닙니다. 반도체 산업의 성장이나 생성형 AI의 등장은 19살에 누구도 예측할 수 없었습니다. 나중에 나온 결과만 보고 과거의 판단을 정답과 오답으로 나누는 사후 편향을 경계할 필요가 있습니다.",
+          "ko": "대학 진학을 부정하는 이야기가 아닙니다. 반도체 산업의 성장이나 생성형 AI의 등장은 19살에 누구도 예측할 수 없었습니다. 나중에 나온 결과만 보고 과거의 판단을 정답과 오답으로 나누는 사후 편향을 경계할 필요가 있습니다.",
           "en": "This is not a critique of Korea University. Nobody at 19 could predict a semiconductor boom or the rise of generative AI. Judging a past decision solely by an unpredictable outcome is hindsight bias."
         }
       }
