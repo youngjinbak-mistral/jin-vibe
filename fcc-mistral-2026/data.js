@@ -1131,13 +1131,13 @@
         },
         "items": {
           "ko": [
-            "오케스트레이터와 5개의 역할별 서브 에이전트가 병렬로 작업했습니다.",
+            "오케스트레이터와 5개 모델별 서브 에이전트(서사 Opus, 디자인 Astra, 코드 Sol, 리뷰 ML4, QA·배포 GLM)가 역할별로 작업했습니다.",
             "시나리오 구조화, 한영 콘텐츠 정리, 화면 디자인 시스템을 구현했습니다.",
             "반응형 웹 프론트엔드 작성, QA 검증, GitHub 라이브 배포까지 마무리했습니다.",
             "슬라이드 편집과 코딩에 들 시간을 줄여, 제가 전하고 싶은 본질에 집중하게 해주었습니다."
           ],
           "en": [
-            "One orchestrator coordinated five specialized sub-agents in parallel.",
+            "One orchestrator coordinated five model-specialized sub-agents: Scenario (Opus), Design (Astra), Code (Sol), Review (ML4), and QA & Deploy (GLM).",
             "Structured the bilingual specification and built the visual design system.",
             "Implemented the interactive frontend, ran QA checks, and published to GitHub.",
             "Freed my time from slide formatting and coding so I could focus on the substance."
@@ -1147,8 +1147,8 @@
     },
     "pipeline": {
       "title": {
-        "ko": "이 페이지를 만든 5-에이전트 작업 구조",
-        "en": "The 5-Agent Workflow Behind This Page"
+        "ko": "이 페이지를 만든 5-모델 에이전트 작업 구조",
+        "en": "The 5-Model Agent Workflow Behind This Page"
       },
       "orchestrator": {
         "ko": "Orchestrator (방향 조율, 품질 확인, 통합)",
@@ -1158,8 +1158,8 @@
         {
           "step": "01",
           "name": {
-            "ko": "Scenario Architect",
-            "en": "Scenario Architect"
+            "ko": "서사 · Opus",
+            "en": "Scenario · Opus"
           },
           "role": {
             "ko": "3-Act 구성, 분기 시나리오, 한영 텍스트 스펙 작성",
@@ -1169,45 +1169,45 @@
         {
           "step": "02",
           "name": {
-            "ko": "Design Director",
-            "en": "Design Director"
+            "ko": "디자인 · Astra",
+            "en": "Design · Astra"
           },
           "role": {
-            "ko": "시각 시스템, 타이포그래피, 인터랙션 흐름 설계",
-            "en": "Visual system, typography, and interaction layout"
+            "ko": "Mistral Aura 기반 시각 시스템, 타이포그래피, 인터랙션 흐름 설계",
+            "en": "Mistral Aura visual system, typography, and interaction flow"
           }
         },
         {
           "step": "03",
           "name": {
-            "ko": "Frontend Engineer",
-            "en": "Frontend Engineer"
+            "ko": "코드 · Sol",
+            "en": "Code · Sol"
           },
           "role": {
-            "ko": "인터랙티브 단일 페이지 웹앱 구현",
-            "en": "Interactive single-page web application engineering"
+            "ko": "인터랙티브 단일 페이지 정적 웹앱 구현",
+            "en": "Interactive single-page static web application engineering"
           }
         },
         {
           "step": "04",
           "name": {
-            "ko": "QA & Privacy Auditor",
-            "en": "QA & Privacy Auditor"
+            "ko": "리뷰 · ML4",
+            "en": "Review · ML4"
           },
           "role": {
-            "ko": "동작 테스트, 문체 확인, 개인정보 및 기밀 누수 점검",
-            "en": "Functional QA, copy review, and privacy/NDA verification"
+            "ko": "문체 검수, 개인정보 및 기밀 누수 점검, 구조적 코드 리뷰",
+            "en": "Copy review, privacy/NDA audit, and structural code review"
           }
         },
         {
           "step": "05",
           "name": {
-            "ko": "Release & Deploy",
-            "en": "Release & Deploy"
+            "ko": "QA·배포 · GLM",
+            "en": "QA & Deploy · GLM"
           },
           "role": {
-            "ko": "GitHub 정적 페이지 빌드 및 라이브 배포",
-            "en": "Static build and live publishing via GitHub"
+            "ko": "기능 테스트 검증과 GitHub Pages 정적 배포",
+            "en": "Functional QA verification and GitHub Pages static deployment"
           }
         }
       ]
@@ -1218,8 +1218,8 @@
         "en": "Sanitized Working Brief (Privacy and NDA Redacted)"
       },
       "code": {
-        "ko": "고려대 경영대학 F.C.C.(2026년 12월)용 인터랙티브 웹페이지를 만들어줘.\n\n1.학부생 8명이 미리 보낸 질문지를 첨부할게. 학생 이름이나 연락처는 절대 넣지 마.\n\n1.구성:\n\n1. 1) 내 인생의 갈림길 세 개. 학생들이 직접 고르고, 고른 길의 결과를 보게 해줘.\n\n1.2) 학생 질문을 주제별로 묶은 Q&A.\n\n1.3) 마지막 숨은 반전: 이 페이지 자체를 AI 에이전트가 만들었다는 것.\n\n1.\n\n1.시나리오 원본:\n\n1.[1] 열아홉. 집이 넉넉하지 않고 수능을 망쳤다. 재수하고 싶은데 아버지는 동네에서 취직하라고 한다.\n\n1.  A) 재수 → 고려대 → 평범한 회사, 답답한 승진. 15년 뒤 AI가 내 일을 흔든다.\n\n1.  B) 공단 취업, 밤에 공부 → 빠른 승진, 온라인 학위. 그 회사가 하이닉스. 20년 뒤 부자가 돼서 하고 싶던 가게를 차리고 행복하다.\n\n1.[2] 4학년. 졸업하고 취업해야 하는데 교환학생 마지막 기회가 있다.\n\n1.  A) 독일 교환 → 졸업 유예, 대출. 당장은 손해 같지만, 나중에 유럽 회사에서 문화적 맥락과 영어 자신감이 된다.\n\n1.  B) 제때 졸업 → 부담은 적지만 20대에 뭘 놓쳤나 싶다. 나중에 간 유럽 여행은 별로였고, 잘한 선택이라고 생각한다.\n\n1.[3] 30대. 좋은 회사, 좋은 매니저, 승진 예정, 딸의 어린이집, 행복한 가족. 그때 빠르게 크는 업계의 무명 스타트업이 나를 원한다.\n\n1.  남을까, 떠날까? → 결말을 보여주지 마.\n\n1.  "어떻게 끝날지 나도 모른다. 괜찮다. 정해진 이야기가 아니니까.\n\n1.   결말은 내 노력과 추진력과 믿음으로 내가 만드는 통로다. 여러분도 마찬가지다."\n\n1.조건: 회사명은 추상화. 한/영 토글. 줌 화면공유와 모바일 모두 지원. GitHub Pages에 정적 배포.\n\n1.모델 5개로 나눠서 진행 — 서사(Opus), 디자인(Astra), 코드(Sol), 리뷰(ML4), QA·배포(GLM).\n\n1.",
-        "en": "Goal: Build a playable web presentation for the Korea University Business School F.C.C. session instead of a standard slide deck.\n\n1. Act 1: Include three real life forks (CSAT retake vs hometown job, senior-year exchange, stable peak vs uncertain leap). End the third fork with no preset outcome because we write the ending ourselves.\n2. Act 2: Cover all pre-question themes (DS role, enterprise production reality, open-weights and sovereignty, 6-step career arc and student playbook) with zero student PII and zero confidential client details. Keep the 6 deep reflection questions in a separate file so I can edit my answers directly on GitHub.\n3. Act 3: Share honestly that I wrote no code for the app and show the split between human judgment and AI execution.\n4. Voice: Calm, direct, understated, full Korean and English."
+        "ko": "고려대 경영대학 F.C.C.(2026년 12월)용 인터랙티브 웹페이지를 만들어줘.\n학부생 8명이 미리 보낸 질문지를 첨부할게. 학생 이름이나 연락처는 절대 넣지 마.\n\n구성:\n  1) 내 인생의 갈림길 세 개. 학생들이 직접 고르고, 고른 길의 결과를 보게 해줘.\n  2) 학생 질문을 주제별로 묶은 Q&A.\n  3) 마지막 숨은 반전: 이 페이지 자체를 AI 에이전트가 만들었다는 것.\n\n시나리오 원본:\n[1] 열아홉. 집이 넉넉하지 않고 수능을 망쳤다. 재수하고 싶은데 아버지는 동네에서 취직하라고 한다.\n  A) 재수 → 고려대 → 평범한 회사, 답답한 승진. 15년 뒤 AI가 내 일을 흔든다.\n  B) 공단 취업, 밤에 공부 → 빠른 승진, 온라인 학위. 그 회사가 하이닉스. 20년 뒤 부자가 돼서 하고 싶던 가게를 차리고 행복하다.\n\n[2] 4학년. 졸업하고 취업해야 하는데 교환학생 마지막 기회가 있다.\n  A) 독일 교환 → 졸업 유예, 대출. 당장은 손해 같지만, 나중에 유럽 회사에서 문화적 맥락과 영어 자신감이 된다.\n  B) 제때 졸업 → 부담은 적지만 20대에 뭘 놓쳤나 싶다. 나중에 간 유럽 여행은 별로였고, 잘한 선택이라고 생각한다.\n\n[3] 30대. 좋은 회사, 좋은 매니저, 승진 예정, 딸의 어린이집, 행복한 가족. 그때 빠르게 크는 업계의 무명 스타트업이 나를 원한다.\n  남을까, 떠날까? → 결말을 보여주지 마.\n  \"어떻게 끝날지 나도 모른다. 괜찮다. 정해진 이야기가 아니니까.\n   결말은 내 노력과 추진력과 믿음으로 내가 만드는 통로다. 여러분도 마찬가지다.\"\n\n조건: 회사명은 추상화. 한/영 토글. 줌 화면공유와 모바일 모두 지원. GitHub Pages에 정적 배포.\n모델 5개로 나눠서 진행: 서사(Opus), 디자인(Astra), 코드(Sol), 리뷰(ML4), QA·배포(GLM).",
+        "en": "Build an interactive webpage for Korea University Business School F.C.C. (December 2026).\nI am attaching the pre-session questionnaire from 8 undergrads. Never include any student names or contact info.\n\nStructure:\n  1) Three real forks from my life. Let students pick directly and see how each path plays out.\n  2) Q&A grouping the students' questions by theme.\n  3) Final hidden twist: this page itself was built by AI agents.\n\nRaw scenarios:\n[1] Age 19. Family is not wealthy and I bombed the CSAT. I want to retake it; my father tells me to get a job in our hometown.\n  A) Retake → Korea University → mediocre company, frustrating promotion ladder. 15 years later AI shakes up my job.\n  B) Industrial complex job, study at night → fast promotions, online degree. That company turns out to be Hynix. 20 years later I am wealthy, run a shop I love, and feel happy.\n\n[2] Senior year. Need to graduate and get a job, and this is my last chance to apply for an exchange semester.\n  A) Exchange in Germany → delayed graduation, extra loan. Feels like a loss at first, then years later gives me cultural context and English confidence at a European company.\n  B) Graduate on time → lighter burden, lingering wonder about what I missed in my 20s. A later vacation to Europe is underwhelming, so I feel I made the right call.\n\n[3] 30s. Good company, good manager, promotion lined up, great daycare for my daughter, happy family. Then an unknown startup in a fast-growing industry wants what I am good at.\n  Stay or leave? → Do not show an ending.\n  \"I do not know how it will end. And that is okay. It is not a preset story.\n   It is a passage whose ending I write myself through effort, drive, and belief. Same for you too.\"\n\nRequirements: abstract company names. KR/EN toggle. Work cleanly on both Zoom screenshare and mobile. Static deploy to GitHub Pages.\nSplit across 5 models: Scenario (Opus), Design (Astra), Code (Sol), Review (ML4), QA & Deploy (GLM)."
       }
     },
     "unifying_punchline": {
@@ -1890,18 +1890,18 @@
     },
     "act3_agent_why": {
       "ko": [
-        "발표의 서사, 톤, 이중언어 문장을 코드 구현과 분리해 문장의 정확도를 먼저 고정했습니다.",
-        "Mistral Aura 토큰, 타이포, 모바일 및 Zoom 발표 가독성 규칙을 별도 명세로 분리했습니다.",
-        "확정된 콘텐츠와 디자인 명세를 기준으로 제로 의존성 정적 웹앱을 구현했습니다.",
-        "독립 QA 에이전트가 개인정보, 기밀, 스포일러, 인터랙션을 교차 검증했습니다.",
-        "검증이 끝난 산출물만 정적 호스팅 경로로 분리 배포해 발표 안정성을 확보했습니다."
+        "Opus가 발표의 서사, 톤, 이중언어 문장을 코드 구현과 분리해 문장의 밀도를 먼저 고정했습니다.",
+        "Astra가 Mistral Aura 토큰, 타이포, 모바일 및 Zoom 발표 가독성 규칙을 별도 명세로 설계했습니다.",
+        "Sol이 확정된 콘텐츠와 디자인 명세를 기준으로 제로 의존성 정적 웹앱을 구현했습니다.",
+        "ML4가 문체 일관성, 개인정보 및 기밀 누수, 스포일러 차단 여부를 교차 리뷰했습니다.",
+        "GLM이 자동화 QA 검증을 거쳐 검증된 산출물만 GitHub Pages로 정적 배포했습니다."
       ],
       "en": [
-        "Separating narrative craft and bilingual copy from coding kept every sentence crisp and authentic.",
-        "Defining Aura tokens, typography, dark transitions, and Zoom/mobile ergonomics upfront prevented generic UI.",
-        "Implementing directly against frozen content and design specs produced clean, zero-dependency static code.",
-        "An independent auditor verified privacy, confidentiality, bilingual parity, and spoiler guards.",
-        "Isolating static release packaging kept deployment repeatable and ready for live sharing."
+        "Opus separated narrative craft and bilingual copy from coding to keep every sentence crisp and authentic.",
+        "Astra defined Aura tokens, typography, dark transitions, and Zoom/mobile ergonomics upfront.",
+        "Sol implemented the zero-dependency static web app directly against the frozen content and design specs.",
+        "ML4 cross-reviewed copy consistency, privacy/NDA hygiene, and spoiler guards.",
+        "GLM verified functional QA checks and packaged the validated static output for GitHub Pages."
       ]
     }
   }
