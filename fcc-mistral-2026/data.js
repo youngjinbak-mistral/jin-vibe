@@ -64,7 +64,7 @@
       },
       "role": {
         "ko": "Mistral AI · Deployment Strategist",
-        "en": "Founding Member, Mistral AI Seoul Office · Deployment Strategist"
+        "en": "Mistral AI · Deployment Strategist"
       },
       "arc": {
         "ko": [
@@ -161,7 +161,11 @@
                 "en": "You study hard and graduate, yet land an average job paying less than you hoped. You spend years in a slow corporate ladder, and fifteen years later AI starts replacing much of your work."
               }
             }
-          ]
+          ],
+          "verdict": {
+            "ko": "시험은 맞혔는데, 과목이 바뀌었습니다.",
+            "en": "You aced the test. Then they changed the subject."
+          }
         },
         {
           "id": "B",
@@ -194,7 +198,11 @@
                 "en": "It turns out that hometown employer was SK Hynix. Career progression and stock compounding build real wealth. You step back early, open a small cafe you genuinely wanted to run, and live happily."
               }
             }
-          ]
+          ],
+          "verdict": {
+            "ko": "가장 안전해 보이던 길과 가장 평범해 보이던 길이 15년 뒤 뒤바뀌었습니다.",
+            "en": "The safest bet and the quiet compromise traded places fifteen years later."
+          }
         }
       ],
       "peek_other_cta": {
@@ -212,7 +220,7 @@
         },
         "takeaway": {
           "ko": "대학 진학을 부정하는 이야기가 아닙니다. 반도체 산업의 성장이나 생성형 AI의 등장은 19살에 누구도 예측할 수 없었습니다. 나중에 나온 결과만 보고 과거의 판단을 정답과 오답으로 나누는 사후 편향을 경계할 필요가 있습니다.",
-          "en": "This is not a critique of Korea University. Nobody at 19 could predict a semiconductor boom or the rise of generative AI. Judging a past decision solely by an unpredictable outcome is hindsight bias."
+          "en": "This is not a critique of going to university. Nobody at 19 could predict a semiconductor boom or the rise of generative AI. Judging a past decision solely by an unpredictable outcome is hindsight bias."
         }
       }
     },
@@ -268,7 +276,11 @@
                 "en": "Years later, you join Mistral AI, a European AI company. The European context you absorbed and your comfort speaking up in English-only meetings become real assets."
               }
             }
-          ]
+          ],
+          "verdict": {
+            "ko": "그때는 손해처럼 보였던 선택이, 10년 뒤 다른 방의 문을 열었습니다.",
+            "en": "What looked like a costly detour opened a different room a decade later."
+          }
         },
         {
           "id": "B",
@@ -301,7 +313,11 @@
                 "en": "Eventually you visit Europe on vacation. It is pleasant, though not life-changing. You conclude that skipping exchange and starting work was the right call."
               }
             }
-          ]
+          ],
+          "verdict": {
+            "ko": "어느 길을 가든, 우리 머리는 내가 옳았다는 이야기를 기막히게 써냅니다.",
+            "en": "Whichever road you take, your mind writes a convincing story that you chose right."
+          }
         }
       ],
       "peek_other_cta": {
@@ -389,7 +405,7 @@
           {
             "id": "line-4",
             "style": "punchline",
-            "text": "여러분의 이야기도 같습니다."
+            "text": "여러분도 마찬가지입니다."
           }
         ],
         "en": [
@@ -411,7 +427,7 @@
           {
             "id": "line-4",
             "style": "punchline",
-            "text": "The same is true for your story."
+            "text": "Same for you too."
           }
         ]
       },
@@ -932,13 +948,13 @@
         "en": "Thinking, Learning, and Living Well"
       },
       "lead": {
-        "ko": "커리어 전략을 넘어 사고방식과 삶의 태도를 묻는 여섯 가지 질문입니다. 이 질문들은 기계적인 요약보다 제 개인적인 고민이 담겨야 한다고 생각하여, GitHub에서 제가 직접 답을 다듬어 올리는 공간으로 분리했습니다.",
-        "en": "Six questions that go beyond career tactics into how we think, learn, and live. Because these deserve my own direct reflection rather than polished filler, I keep this file separate on GitHub to write and refine my answers directly."
+        "ko": "커리어 전략을 넘어 사고방식과 삶의 태도를 묻는 여섯 가지 질문입니다. 원하시는 질문 카드를 골라 바로 들어가실 수 있습니다.",
+        "en": "Six questions that go beyond career tactics into how we think, learn, and live. Pick any card below to jump straight into that topic."
       },
       "source_file": "deep-answers.json",
       "editable_notice": {
-        "ko": "이 파일은 GitHub에서 직접 수정할 수 있도록 분리한 깊은 질문 답변 초안입니다. 각 질문의 short_answer와 detail을 본인의 언어로 자유롭게 고쳐 쓰실 수 있습니다.",
-        "en": "This standalone file holds the 6 deep reflection questions so Youngjin can edit his personal answers directly on GitHub."
+        "ko": "이 파일은 GitHub에서 직접 수정할 수 있도록 분리한 깊은 질문 답변 모음입니다.",
+        "en": "This standalone file holds the 6 deep reflection questions for direct editing on GitHub."
       },
       "cards": [
         {
@@ -951,18 +967,14 @@
             "ko": "암묵지를 어떻게 정리하고 구조적으로 문제를 푸십니까?",
             "en": "How do you manage tacit knowledge and approach structured problem-solving?"
           },
-          "status": "personal_draft",
-          "author_note": {
-            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-            "en": "Author note: Personal draft to be expanded directly on GitHub."
-          },
+          "status": "final",
           "short_answer": {
-            "ko": "모든 것을 기록하려 하기보다, 중요한 의사결정과 다시 쓸 원칙만 남깁니다.",
-            "en": "Instead of documenting everything, I record key decisions and reusable principles."
+            "ko": "이해가 처음, 구조화는 귀납적으로, 반복적 리뷰.",
+            "en": "Understand first, structure inductively, iterate and review."
           },
           "detail": {
-            "ko": "모든 경험을 문서로 정리하면 기록 자체가 부담이 됩니다. 중요한 결정을 내릴 때 세 가지만 짧게 적습니다. 어떤 가정으로 선택했는지, 무엇이 달라지면 판단을 바꿀지, 다음에 비슷한 상황이 오면 적용할 한 줄 원칙이 무엇인지입니다. 이 메모가 쌓이면 실무에서 꺼내 쓸 수 있는 기준이 됩니다.",
-            "en": "Trying to archive every experience turns note-taking into overhead. When I make an important call, I write down three things: the assumption behind it, what would make me change course, and one principle to reuse next time. Over time, those short notes become working judgment."
+            "ko": "충분한 이해가 선행돼야만 제대로 진짜 정보를 찾아낼 수 있습니다. 전체 구조를 처음부터 만들려고 하면 놓치거나 틀리는 부분이 생기기 쉽습니다. 일단 모으고, 그 다음 정리해야 합니다. 가능하면 전문가와 반복적으로 리뷰하고 개선해야 합니다.",
+            "en": "Deep understanding has to come first before you can spot what actually matters. Trying to build the whole structure upfront makes it easy to miss things or get them wrong. Gather first, then organize inductively. Whenever possible, review and refine it repeatedly with domain experts."
           }
         },
         {
@@ -975,11 +987,7 @@
             "ko": "정보와 자극이 너무 많은 시대에 인지 과부하를 어떻게 다루십니까?",
             "en": "How do you handle cognitive and information overload?"
           },
-          "status": "personal_draft",
-          "author_note": {
-            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-            "en": "Author note: Personal draft to be expanded directly on GitHub."
-          },
+          "status": "final",
           "short_answer": {
             "ko": "이번 달 제 행동을 바꿀 정보인지 하나로만 거릅니다.",
             "en": "I use one filter: whether this changes an action I will take this month."
@@ -999,11 +1007,7 @@
             "ko": "전략적 사고는 어디서 나오며, 역사와 현재 트렌드는 어떻게 연결됩니까?",
             "en": "Where does strategic thinking come from, and how do history and current trends connect?"
           },
-          "status": "personal_draft",
-          "author_note": {
-            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-            "en": "Author note: Personal draft to be expanded directly on GitHub."
-          },
+          "status": "final",
           "short_answer": {
             "ko": "전략은 역사에서 보는 변하지 않는 구조와, 현재에서 보는 변화의 속도를 합친 것입니다.",
             "en": "Strategy combines what rarely changes from history with the current pace of change."
@@ -1023,18 +1027,14 @@
             "ko": "무엇을 모르는지조차 모르는 상태(Unknown-unknowns)를 어떻게 마주하십니까?",
             "en": "How do you deal with unknown-unknowns?"
           },
-          "status": "personal_draft",
-          "author_note": {
-            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-            "en": "Author note: Personal draft to be expanded directly on GitHub."
-          },
+          "status": "final",
           "short_answer": {
             "ko": "혼자 오래 고민하기보다, 가장 작은 실험으로 현실의 반응을 먼저 확인합니다.",
             "en": "Instead of overthinking alone, I run the smallest real test to get feedback from reality."
           },
           "detail": {
-            "ko": "책상 앞에서 생각만 거듭해서는 내가 놓치고 있는 변수를 찾기 어렵습니다. 초안이 거칠더라도 작은 프로토타입을 만들거나 현업 사람에게 바로 보여주면, 미처 예상하지 못한 제약과 질문이 금방 드러납니다. 현실과 부딪히는 횟수를 늘리는 것이 가장 빠릅니다.",
-            "en": "Sitting at a desk rarely uncovers variables you do not know exist. Putting a rough prototype or draft in front of a real user or colleague surfaces hidden constraints right away. Direct contact beats extended speculation."
+            "ko": "책상 앞에서 생각만 거듭해서는 내가 놓치고 있는 변수를 찾기 어렵습니다. 초안이 거칠더라도 작은 프로토타입을 만들거나 현업 사람에게 바로 보여주면, 미처 예상하지 못한 제약과 질문이 금방 드러납니다. 현실과 부딪히는 횟수를 늘리는 것이 가장 빠릅니다. 근데, 뭘 알고 싶은 건가요?",
+            "en": "Sitting at a desk rarely uncovers variables you do not know exist. Putting a rough prototype or draft in front of a real user or colleague surfaces hidden constraints right away. Direct contact beats extended speculation. But first, what is it that you actually want to know?"
           }
         },
         {
@@ -1047,11 +1047,7 @@
             "ko": "성장을 기록하고 회고하는 본인만의 방법이 있습니까?",
             "en": "How do you keep growth logs and run reflection loops?"
           },
-          "status": "personal_draft",
-          "author_note": {
-            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-            "en": "Author note: Personal draft to be expanded directly on GitHub."
-          },
+          "status": "final",
           "short_answer": {
             "ko": "결과가 아니라 당시의 의사결정 과정을 복기합니다.",
             "en": "I review the decision process itself, not only the outcome."
@@ -1071,18 +1067,14 @@
             "ko": "스스로 잘 살고 있는지 의문이 들 때는 어떤 기준으로 돌아보십니까?",
             "en": "When you ask yourself whether you are living well, what do you look at?"
           },
-          "status": "personal_draft",
-          "author_note": {
-            "ko": "작성자 메모: GitHub에서 직접 보강 예정인 초안입니다.",
-            "en": "Author note: Personal draft to be expanded directly on GitHub."
-          },
+          "status": "final",
           "short_answer": {
-            "ko": "삶을 점수표로 관리하기보다 일, 관계, 호기심 세 가지만 가끔 점검합니다.",
-            "en": "Rather than treating life as a scorecard, I periodically check work, relationships, and curiosity."
+            "ko": "기준이 스스로에게 있지 않은 한은 답이 없습니다.",
+            "en": "Unless the standard comes from yourself, there is no real answer."
           },
           "detail": {
-            "ko": "매일 최적화하고 남과 비교하면 성취가 쌓여도 마음이 편하지 않습니다. 가끔 세 가지를 묻습니다. 지금 하는 일이 저를 조금이라도 자라게 하는지, 소중한 사람들과 충분한 시간을 보내고 있는지, 여전히 알고 싶은 것이 남아 있는지입니다. 이 세 가지가 크게 어긋나지 않으면 괜찮다고 생각합니다.",
-            "en": "Constant optimization and comparison leave little room for peace. Every so often I check three things: whether my work still helps me grow, whether I am present for the people I care about, and whether I still feel curious. If those are mostly aligned, I consider that enough."
+            "ko": "잘 사는 게 뭘까요? 저도 모르겠습니다. 왜냐면 그때그때 다르거든요. 잘 산다는 개념을 어떻게 정의할지, 정의된 개념을 어떻게 측정해서 평가할지를 정하는 것만이 대답일 것 같습니다.",
+            "en": "What does it even mean to live well? I do not know either, because it changes depending on the season of life. The only real answer may be deciding for yourself how to define living well, and how you choose to measure and evaluate it."
           }
         }
       ]
@@ -1104,12 +1096,12 @@
       }
     },
     "headline": {
-      "ko": "마지막으로 한 가지만 말씀드리면, 이 웹앱의 코드는 제가 한 줄도 쓰지 않았습니다.",
-      "en": "One last thing: I did not write a single line of code for this web app."
+      "ko": "평범한 실행은 이제 끝났습니다. 자기 서사를 만들고 AI를 지휘하는 힘이 새로운 해자입니다.",
+      "en": "Business-as-usual execution is dead. Your narrative and directing AI are the new moat."
     },
     "subhead": {
-      "ko": "지금 보고 계신 이 인터랙티브 발표 페이지는 저의 판단과 방향 설정, 그리고 AI 에이전트 팀의 실행을 결합해 만들었습니다.",
-      "en": "This interactive bilingual presentation was built by combining my judgment and direction with execution by an AI agent team."
+      "ko": "방금 함께 보신 이 웹페이지의 코드 역시 직접 한 줄도 작성하지 않았습니다.",
+      "en": "Not a single line of code behind what you just experienced was written by hand."
     },
     "split": {
       "human": {
@@ -1559,8 +1551,8 @@
       "en": "Collapse All"
     },
     "ch5_draft_badge": {
-      "ko": "개인 초안 · GitHub 편집 가능",
-      "en": "Personal Draft · Editable on GitHub"
+      "ko": "편집 중",
+      "en": "Draft"
     },
     "act3_eyebrow": {
       "ko": "BEHIND THE CURTAIN · CURTAIN CALL",
@@ -1632,10 +1624,17 @@
     },
     "shortcuts_list": [
       {
+        "key": "1 / 2",
+        "desc": {
+          "ko": "Act 1 선택지 A / B 바로 선택",
+          "en": "Select Choice A / B in Act 1"
+        }
+      },
+      {
         "key": "← / →",
         "desc": {
-          "ko": "이전 / 다음 시나리오 또는 챕터 이동",
-          "en": "Previous / next fork or chapter"
+          "ko": "이전 / 다음 시나리오, 챕터, 질문 카드 이동",
+          "en": "Previous / next fork, chapter, or question card"
         }
       },
       {
@@ -1680,7 +1679,35 @@
           "en": "Close modal or exit Presenter Mode"
         }
       }
-    ]
+    ],
+    "ch5_view_grid": {
+      "ko": "카드 그리드",
+      "en": "Card Grid"
+    },
+    "ch5_view_inline": {
+      "ko": "전체 펼침",
+      "en": "Inline View"
+    },
+    "ch5_visited": {
+      "ko": "확인함",
+      "en": "Visited"
+    },
+    "ch5_open_card": {
+      "ko": "답변 열기",
+      "en": "Open"
+    },
+    "ch5_prev_q": {
+      "ko": "← 이전 질문",
+      "en": "← Previous"
+    },
+    "ch5_next_q": {
+      "ko": "다음 질문 →",
+      "en": "Next →"
+    },
+    "verdict_label": {
+      "ko": "한 줄 정리",
+      "en": "Verdict"
+    }
   },
   "enrichment": {
     "ch1_role_meta": [

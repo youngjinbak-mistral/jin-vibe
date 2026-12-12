@@ -149,6 +149,14 @@
       + '</div></div>';
   }
 
+  function renderVerdict(choice, lang, ui) {
+    if (!choice || !choice.verdict) return '';
+    return '<div class="verdict-quote">'
+      + '<span class="mono-badge">' + esc(t(ui.verdict_label, lang)) + '</span>'
+      + '<p class="verdict-quote-text">' + escRich(t(choice.verdict, lang)) + '</p>'
+      + '</div>';
+  }
+
   function renderBeatsList(choice, lang, ui) {
     return choice.beats.map(function (beat, bi) {
       return (bi === 1 ? '<div class="beat-connector">&darr; ' + esc(t(ui.beat_connector, lang)) + ' &darr;</div>' : '')
@@ -169,6 +177,7 @@
     if (sc.is_fourth_wall_break && pickedId) {
       var seq = sc.fourth_wall_sequence[lang] || [];
       var revealed = state.fourthWallStep;
+      var isPaused = revealed === 0;
       var allShown = revealed >= seq.length;
       var linesHtml = seq.map(function (item, li) {
         var vis = li < revealed;
@@ -177,8 +186,7 @@
       }).join('');
 
       return '<section class="reading-col">'
-        + '<div class="aura-frame fourth-wall-stage" data-action="fw-advance" aria-live="polite">' + cornerDots()
-        + '<div class="fw-note">' + esc(t(sc.age_tag, lang)) + ' &middot; ' + esc(t(ui.fourth_wall_chosen_note, lang)) + '</div>'
+        + '<div class="aura-frame fourth-wall-stage' + (isPaused ? ' is-paused' : '') + '" data-action="fw-advance" aria-live="polite">' + cornerDots()
         + '<div class="fw-lines">' + linesHtml + '</div>'
         + '<div class="fw-controls">'
         + (allShown
@@ -194,12 +202,12 @@
       return '<button type="button" class="' + cls + '" data-nav="#act1/' + (si + 1) + '">' + esc(item.number) + '</button>';
     }).join('');
 
-    var choicesHtml = sc.choices.map(function (ch) {
+    var choicesHtml = sc.choices.map(function (ch, ci) {
       var sel = pickedId === ch.id;
       var muted = Boolean(pickedId) && !sel;
       var vCount = votes[ch.id] || 0;
       return '<button type="button" class="choice-card' + (sel ? ' is-selected' : '') + (muted ? ' is-muted' : '') + '" data-action="pick-choice" data-scenario="' + idx + '" data-choice="' + esc(ch.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">'
-        + '<div class="choice-card-top"><span class="mono-badge">' + esc(t(ui.choice_prefix, lang)) + ' ' + esc(ch.id) + '</span>'
+        + '<div class="choice-card-top"><span class="choice-meta-left"><span class="choice-keycap" aria-hidden="true">' + (ci + 1) + '</span><span class="mono-badge">' + esc(t(ui.choice_prefix, lang)) + ' ' + esc(ch.id) + '</span></span>'
         + (sel ? '<span class="pill-tag is-flame">' + esc(t(ui.choice_selected, lang)) + '</span>' : (vCount > 0 ? '<span class="pill-tag is-flame">' + vCount + ' ' + esc(t(ui.vote_total, lang)) + '</span>' : '')) + '</div>'
         + '<span class="choice-headline">' + esc(t(ch.label, lang)) + '</span>'
         + '<span class="choice-sub">' + esc(t(ch.short_tag, lang)) + '</span>'
@@ -217,9 +225,10 @@
               + '<div class="choice-card-top"><span class="mono-badge">' + esc(t(ui.choice_prefix, lang)) + ' ' + esc(c.id) + '</span>'
               + '<span class="pill-tag' + (isPicked ? ' is-flame' : '') + '">' + esc(isPicked ? t(ui.your_pick_badge, lang) : t(ui.alternate_path_badge, lang)) + '</span></div>'
               + '<strong>' + esc(t(c.label, lang)) + '</strong>'
+              + renderVerdict(c, lang, ui)
               + renderBeatsList(c, lang, ui) + '</div>';
           }).join('') + '</div>'
-        : '<div class="beats-flow">' + renderBeatsList(pickedObj, lang, ui) + '</div>';
+        : renderVerdict(pickedObj, lang, ui) + '<div class="beats-flow">' + renderBeatsList(pickedObj, lang, ui) + '</div>';
 
       outcomeHtml = '<div class="outcome-panel" aria-live="polite">'
         + timelineHtml
@@ -409,30 +418,58 @@
     var ui = data.ui;
     var gate = data.act3_reveal.spoiler_gate;
     var cards = getDeepCards(data, deepAnswers);
+    var visitedMap = state.visitedDeepCards || {};
+    var inlineMode = Boolean(state.ch5InlineMode);
     var allOpen = cards.every(function (c) { return Boolean(state.openCards[c.id]); });
 
-    var cardsHtml = cards.map(function (c, i) {
-      var open = Boolean(state.openCards[c.id]);
-      var bodyText = c.answer ? t(c.answer, lang) : t(c.detail, lang);
-      var isDraft = c.status === 'personal_draft';
-      var tagText = c.tag ? t(c.tag, lang) : '';
-      return '<div class="accordion-item' + (open ? ' is-open' : '') + '">'
-        + '<button type="button" class="accordion-trigger" data-action="toggle-card" data-id="' + esc(c.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
-        + '<span class="mono-badge">Q' + (i + 1) + '</span>'
-        + '<span><strong style="display:block">' + esc(t(c.question, lang)) + '</strong></span>'
-        + '<span class="pill-tag">' + esc(tagText) + ' ' + (open ? '&minus;' : '+') + '</span>'
-        + '</button>'
-        + '<div class="accordion-panel"><div class="accordion-inner"><div class="accordion-body">'
-        + (isDraft ? '<span class="draft-pill">' + esc(t(ui.ch5_draft_badge, lang)) + '</span>' : '')
-        + (c.short_answer ? '<p class="accordion-short">' + escRich(t(c.short_answer, lang)) + '</p>' : '')
-        + renderParagraphs(bodyText)
-        + '</div></div></div></div>';
-    }).join('');
+    var viewControls = '<div class="cta-row" style="margin-top:0;justify-content:space-between">'
+      + '<div class="cta-row" style="margin-top:0">'
+      + '<button type="button" class="util-btn" data-action="set-ch5-mode" data-mode="grid" aria-pressed="' + (!inlineMode ? 'true' : 'false') + '">' + esc(t(ui.ch5_view_grid, lang)) + '</button>'
+      + '<button type="button" class="util-btn" data-action="set-ch5-mode" data-mode="inline" aria-pressed="' + (inlineMode ? 'true' : 'false') + '">' + esc(t(ui.ch5_view_inline, lang)) + '</button>'
+      + '</div>'
+      + (inlineMode ? '<button type="button" class="util-btn" data-action="cards-toggle-all">' + esc(allOpen ? t(ui.ch5_collapse_all, lang) : t(ui.ch5_expand_all, lang)) + '</button>' : '')
+      + '</div>';
+
+    var contentHtml = '';
+    if (inlineMode) {
+      contentHtml = '<div class="accordion-list">' + cards.map(function (c, i) {
+        var open = Boolean(state.openCards[c.id]);
+        var visited = Boolean(visitedMap[c.id]);
+        var bodyText = c.answer ? t(c.answer, lang) : t(c.detail, lang);
+        var isDraft = c.status === 'personal_draft';
+        var tagText = c.tag ? t(c.tag, lang) : '';
+        return '<div class="accordion-item' + (open ? ' is-open' : '') + '">'
+          + '<button type="button" class="accordion-trigger" data-action="toggle-card" data-id="' + esc(c.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+          + '<span class="mono-badge"><span class="visited-dot' + (visited ? '' : ' is-unvisited') + '" aria-hidden="true"></span>Q' + (i + 1) + '</span>'
+          + '<span><strong style="display:block">' + esc(t(c.question, lang)) + '</strong></span>'
+          + '<span class="pill-tag">' + esc(tagText) + ' ' + (open ? '&minus;' : '+') + '</span>'
+          + '</button>'
+          + '<div class="accordion-panel"><div class="accordion-inner"><div class="accordion-body">'
+          + (isDraft ? '<span class="draft-pill">' + esc(t(ui.ch5_draft_badge, lang)) + '</span>' : '')
+          + (c.short_answer ? '<p class="accordion-short">' + escRich(t(c.short_answer, lang)) + '</p>' : '')
+          + renderParagraphs(bodyText)
+          + '</div></div></div></div>';
+      }).join('') + '</div>';
+    } else {
+      contentHtml = '<div class="deep-grid">' + cards.map(function (c, i) {
+        var visited = Boolean(visitedMap[c.id]);
+        var tagText = c.tag ? t(c.tag, lang) : '';
+        return '<button type="button" class="deep-card' + (visited ? ' is-visited' : '') + '" data-action="open-deep-modal" data-id="' + esc(c.id) + '">'
+          + '<div class="deep-card-head">'
+          + '<span class="mono-badge">Q' + (i + 1) + '</span>'
+          + '<span class="pill-tag">' + esc(tagText) + '</span>'
+          + '</div>'
+          + '<p class="deep-card-title">' + esc(t(c.question, lang)) + '</p>'
+          + '<div class="deep-card-foot">'
+          + '<span>' + esc(visited ? t(ui.ch5_visited, lang) : t(ui.ch5_open_card, lang)) + '</span>'
+          + '<span class="visited-dot' + (visited ? '' : ' is-unvisited') + '" aria-label="' + esc(visited ? t(ui.ch5_visited, lang) : t(ui.ch5_open_card, lang)) + '"></span>'
+          + '</div></button>';
+      }).join('') + '</div>';
+    }
 
     return '<div class="section-stack">'
-      + '<div class="cta-row" style="margin-top:0;justify-content:flex-end">'
-      + '<button type="button" class="util-btn" data-action="cards-toggle-all">' + esc(allOpen ? t(ui.ch5_collapse_all, lang) : t(ui.ch5_expand_all, lang)) + '</button></div>'
-      + '<div class="accordion-list">' + cardsHtml + '</div>'
+      + viewControls
+      + contentHtml
       + '<div class="curtain-gate">'
       + '<div><span class="mono-badge" style="color:var(--orange-300)">' + esc(t(gate.badge, lang)) + '</span><p>' + esc(t(gate.prompt, lang)) + '</p></div>'
       + '<button type="button" class="btn-primary" data-action="open-curtain">' + esc(t(gate.button, lang)) + '</button>'
@@ -445,9 +482,13 @@
     var idx = state.route.index;
     var ch = data.act2_chapters[idx];
     var shortLabels = ui.chapter_short_labels[lang] || [];
+    var visitedCh = state.visitedChapters || {};
 
     var tabsHtml = data.act2_chapters.map(function (c, ci) {
-      return '<button type="button" role="tab" class="chapter-tab" aria-selected="' + (ci === idx ? 'true' : 'false') + '" data-nav="#act2/' + (ci + 1) + '">' + esc(shortLabels[ci] || c.number) + '</button>';
+      var isVisited = Boolean(visitedCh[ci]);
+      return '<button type="button" role="tab" class="chapter-tab" aria-selected="' + (ci === idx ? 'true' : 'false') + '" data-nav="#act2/' + (ci + 1) + '">'
+        + (isVisited ? '<span class="visited-dot" aria-hidden="true"></span>' : '')
+        + esc(shortLabels[ci] || c.number) + '</button>';
     }).join('');
 
     var tagsHtml = (ch.audience_tags[lang] || []).map(function (tg) {
@@ -541,8 +582,36 @@
       + '<span>' + esc(t(ui.footer_org, lang)) + '</span>'
       + '<div class="footer-actions">'
       + '<button type="button" class="footer-link-btn" data-action="toggle-shortcuts">' + esc(t(ui.footer_shortcuts, lang)) + '</button>'
-      + '<button type="button" class="footer-link-btn" data-action="open-curtain" aria-label="' + esc(t(ui.footer_curtain_btn, lang)) + '">&#127917; ' + esc(t(ui.footer_curtain_btn, lang)) + '</button>'
+      + '<button type="button" class="footer-curtain-dot" data-action="open-curtain" aria-label="' + esc(t(ui.footer_curtain_btn, lang)) + '">&middot;</button>'
       + '</div></div>';
+  }
+
+  function renderDeepModal(state, data, deepAnswers) {
+    if (!state.activeDeepCardId) return '';
+    var lang = state.lang;
+    var ui = data.ui;
+    var cards = getDeepCards(data, deepAnswers);
+    var idx = cards.findIndex(function (c) { return c.id === state.activeDeepCardId; });
+    if (idx === -1) return '';
+    var c = cards[idx];
+    var bodyText = c.answer ? t(c.answer, lang) : t(c.detail, lang);
+    var isDraft = c.status === 'personal_draft';
+    var tagText = c.tag ? t(c.tag, lang) : '';
+
+    return '<div class="modal-backdrop" data-action="close-deep-modal" role="dialog" aria-modal="true" aria-label="' + esc(t(c.question, lang)) + '">'
+      + '<div class="deep-modal-card" data-stop-prop="true">'
+      + '<div class="modal-head" style="margin-bottom:0">'
+      + '<div class="tag-row" style="margin-bottom:0"><span class="mono-badge">Q' + (idx + 1) + ' / ' + cards.length + '</span><span class="pill-tag is-ku">' + esc(tagText) + '</span></div>'
+      + '<button type="button" class="util-btn" data-action="close-deep-modal">' + esc(t(ui.modal_close, lang)) + '</button>'
+      + '</div>'
+      + '<h2 class="deep-modal-title">' + esc(t(c.question, lang)) + '</h2>'
+      + (isDraft ? '<span class="draft-pill">' + esc(t(ui.ch5_draft_badge, lang)) + '</span>' : '')
+      + (c.short_answer ? '<p class="accordion-short">' + escRich(t(c.short_answer, lang)) + '</p>' : '')
+      + '<div class="deep-modal-body">' + renderParagraphs(bodyText) + '</div>'
+      + '<div class="deep-modal-foot">'
+      + '<button type="button" class="btn-secondary" data-action="deep-modal-step" data-delta="-1">' + esc(t(ui.ch5_prev_q, lang)) + '</button>'
+      + '<button type="button" class="btn-secondary" data-action="deep-modal-step" data-delta="1">' + esc(t(ui.ch5_next_q, lang)) + '</button>'
+      + '</div></div></div>';
   }
 
   function renderShortcutsModal(state, data) {
@@ -570,6 +639,7 @@
     renderAct2: renderAct2,
     renderAct3: renderAct3,
     renderFooter: renderFooter,
+    renderDeepModal: renderDeepModal,
     renderShortcutsModal: renderShortcutsModal
   };
 

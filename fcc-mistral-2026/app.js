@@ -7,6 +7,37 @@
     reflections: 4
   };
 
+  function readStorage(storage, key, fallback) {
+    try {
+      if (!storage || typeof storage.getItem !== 'function') return fallback;
+      var val = storage.getItem(key);
+      return val == null ? fallback : val;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(storage, key, value) {
+    try {
+      if (!storage || typeof storage.setItem !== 'function') return false;
+      storage.setItem(key, String(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readJsonMap(storage, key) {
+    var raw = readStorage(storage, key, '');
+    if (!raw) return {};
+    try {
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
   function createInitialState(defaultLang) {
     return {
       lang: defaultLang === 'en' ? 'en' : 'ko',
@@ -23,6 +54,10 @@
       pocChecks: [false, false, false, false],
       ch3Lens: 'all',
       openCards: {},
+      visitedChapters: {},
+      visitedDeepCards: {},
+      activeDeepCardId: null,
+      ch5InlineMode: false,
       curtainUnlocked: false,
       selectedAgent: 0,
       promptExpanded: false,
@@ -83,6 +118,16 @@
       if (key === '?') return { type: 'TOGGLE_SHORTCUTS' };
       return null;
     }
+    if (state.activeDeepCardId) {
+      if (key === 'Escape') return { type: 'CLOSE_DEEP_MODAL' };
+      if (key === 'ArrowLeft') return { type: 'DEEP_MODAL_STEP', delta: -1 };
+      if (key === 'ArrowRight') return { type: 'DEEP_MODAL_STEP', delta: 1 };
+      return null;
+    }
+    if (state.route.act === 'act1' && !(state.route.index === 2 && state.act1Choices[2])) {
+      if (key === '1') return { type: 'PICK_CHOICE', scenario: state.route.index, choice: 'A' };
+      if (key === '2') return { type: 'PICK_CHOICE', scenario: state.route.index, choice: 'B' };
+    }
     if (key === 'ArrowRight') return { type: 'STEP_NEXT' };
     if (key === 'ArrowLeft') return { type: 'STEP_PREV' };
     if (key === 'l' || key === 'L') return { type: 'TOGGLE_LANG' };
@@ -94,6 +139,12 @@
       return { type: 'FW_ADVANCE' };
     }
     return null;
+  }
+
+  function getCardsList(data, deepAnswers) {
+    if (Array.isArray(deepAnswers) && deepAnswers.length > 0) return deepAnswers;
+    if (root && Array.isArray(root.FCC_DEEP_ANSWERS) && root.FCC_DEEP_ANSWERS.length > 0) return root.FCC_DEEP_ANSWERS;
+    return (data && data.act2_chapters && data.act2_chapters[4] && data.act2_chapters[4].cards) || [];
   }
 
   function cloneState(s) {
@@ -112,6 +163,10 @@
       pocChecks: s.pocChecks.slice(),
       ch3Lens: s.ch3Lens,
       openCards: Object.assign({}, s.openCards),
+      visitedChapters: Object.assign({}, s.visitedChapters),
+      visitedDeepCards: Object.assign({}, s.visitedDeepCards),
+      activeDeepCardId: s.activeDeepCardId,
+      ch5InlineMode: s.ch5InlineMode,
       curtainUnlocked: s.curtainUnlocked,
       selectedAgent: s.selectedAgent,
       promptExpanded: s.promptExpanded,
@@ -120,7 +175,7 @@
     };
   }
 
-  function reduceState(state, action, data) {
+  function reduceState(state, action, data, deepAnswers) {
     var next = cloneState(state);
     var type = action && action.type;
 
@@ -128,9 +183,13 @@
       var r = typeof action.hash === 'string' ? parseHash(action.hash) : action.route;
       next.route = r;
       if (r.act === 'act1') next.lastAct1Index = r.index;
-      if (r.act === 'act2') next.lastAct2Index = r.index;
+      if (r.act === 'act2') {
+        next.lastAct2Index = r.index;
+        next.visitedChapters[r.index] = true;
+      }
       if (r.act === 'curtain') next.curtainUnlocked = true;
       next.showShortcuts = false;
+      next.activeDeepCardId = null;
       return next;
     }
     if (type === 'TOGGLE_LANG') {
@@ -162,7 +221,7 @@
       next.act1Choices[si] = action.choice;
       var sc = data && data.act1_scenarios && data.act1_scenarios[si];
       if (sc && sc.is_fourth_wall_break) {
-        next.fourthWallStep = action.reducedMotion ? 4 : 1;
+        next.fourthWallStep = action.reducedMotion ? 4 : 0;
       }
       return next;
     }
@@ -200,22 +259,52 @@
       next.ch3Lens = action.lens || 'all';
       return next;
     }
+    if (type === 'SET_CH5_MODE') {
+      next.ch5InlineMode = action.mode === 'inline';
+      return next;
+    }
+    if (type === 'OPEN_DEEP_MODAL') {
+      if (action.id) {
+        next.activeDeepCardId = action.id;
+        next.visitedDeepCards[action.id] = true;
+        next.showShortcuts = false;
+      }
+      return next;
+    }
+    if (type === 'CLOSE_DEEP_MODAL') {
+      next.activeDeepCardId = null;
+      return next;
+    }
+    if (type === 'DEEP_MODAL_STEP') {
+      var list = getCardsList(data, deepAnswers);
+      if (list.length > 0 && next.activeDeepCardId) {
+        var cur = list.findIndex(function (c) { return c.id === next.activeDeepCardId; });
+        var target = (cur === -1 ? 0 : (cur + (action.delta || 1) + list.length) % list.length);
+        next.activeDeepCardId = list[target].id;
+        next.visitedDeepCards[list[target].id] = true;
+      }
+      return next;
+    }
     if (type === 'TOGGLE_CARD') {
-      next.openCards[action.id] = !next.openCards[action.id];
+      var willOpen = !next.openCards[action.id];
+      next.openCards[action.id] = willOpen;
+      if (willOpen) next.visitedDeepCards[action.id] = true;
       return next;
     }
     if (type === 'CARDS_TOGGLE_ALL') {
-      var cards = (root && Array.isArray(root.FCC_DEEP_ANSWERS) && root.FCC_DEEP_ANSWERS.length > 0)
-        ? root.FCC_DEEP_ANSWERS
-        : ((data && data.act2_chapters && data.act2_chapters[4] && data.act2_chapters[4].cards) || []);
+      var cards = getCardsList(data, deepAnswers);
       var allOpen = cards.every(function (c) { return Boolean(next.openCards[c.id]); });
-      cards.forEach(function (c) { next.openCards[c.id] = !allOpen; });
+      cards.forEach(function (c) {
+        next.openCards[c.id] = !allOpen;
+        if (!allOpen) next.visitedDeepCards[c.id] = true;
+      });
       return next;
     }
     if (type === 'OPEN_CURTAIN') {
       next.curtainUnlocked = true;
       next.route = { act: 'curtain', index: 0 };
       next.showShortcuts = false;
+      next.activeDeepCardId = null;
       return next;
     }
     if (type === 'SELECT_AGENT') {
@@ -236,6 +325,7 @@
     }
     if (type === 'ESCAPE') {
       if (next.showShortcuts) next.showShortcuts = false;
+      else if (next.activeDeepCardId) next.activeDeepCardId = null;
       else if (next.promptExpanded) next.promptExpanded = false;
       else if (next.presenter) next.presenter = false;
       return next;
@@ -246,6 +336,7 @@
       next.fourthWallStep = 0;
       next.route = { act: 'act1', index: 0 };
       next.lastAct1Index = 0;
+      next.activeDeepCardId = null;
       return next;
     }
     if (type === 'STEP_NEXT') {
@@ -261,10 +352,12 @@
         } else {
           next.route = { act: 'act2', index: 0 };
           next.lastAct2Index = 0;
+          next.visitedChapters[0] = true;
         }
       } else if (next.route.act === 'act2' && next.route.index < 4) {
         next.route = { act: 'act2', index: next.route.index + 1 };
         next.lastAct2Index = next.route.index;
+        next.visitedChapters[next.route.index] = true;
       }
       return next;
     }
@@ -280,6 +373,7 @@
         if (next.route.index > 0) {
           next.route = { act: 'act2', index: next.route.index - 1 };
           next.lastAct2Index = next.route.index;
+          next.visitedChapters[next.route.index] = true;
         } else {
           next.route = { act: 'act1', index: 2 };
           next.lastAct1Index = 2;
@@ -287,6 +381,7 @@
       } else if (next.route.act === 'curtain') {
         next.route = { act: 'act2', index: 4 };
         next.lastAct2Index = 4;
+        next.visitedChapters[4] = true;
       }
       return next;
     }
@@ -297,17 +392,20 @@
     if (typeof document === 'undefined' || !root.FCC_DATA || !root.FCC_COMPONENTS) return;
     var data = root.FCC_DATA;
     var comp = root.FCC_COMPONENTS;
+    var storage = null;
+    try { storage = root.localStorage; } catch (e) {}
+
     var state = createInitialState(data.meta.default_language);
+    var savedLang = readStorage(storage, 'fcc_lang', '');
+    if (savedLang === 'ko' || savedLang === 'en') state.lang = savedLang;
+    if (readStorage(storage, 'fcc_presenter', '') === 'true') state.presenter = true;
+    state.visitedChapters = readJsonMap(storage, 'fcc_visited_chapters');
+    state.visitedDeepCards = readJsonMap(storage, 'fcc_visited_deep');
+
     var fwTimer = null;
     var copyTimer = null;
 
-    try {
-      var savedLang = root.localStorage.getItem('fcc_lang');
-      if (savedLang === 'ko' || savedLang === 'en') state.lang = savedLang;
-      if (root.localStorage.getItem('fcc_presenter') === 'true') state.presenter = true;
-    } catch (e) {}
-
-    state = reduceState(state, { type: 'NAVIGATE', hash: root.location.hash || '#intro' }, data);
+    state = reduceState(state, { type: 'NAVIGATE', hash: root.location.hash || '#intro' }, data, root.FCC_DEEP_ANSWERS);
 
     function prefersReducedMotion() {
       return Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -323,10 +421,11 @@
     function scheduleFwAdvance() {
       clearFwTimer();
       if (prefersReducedMotion()) return;
-      if (state.route.act === 'act1' && state.route.index === 2 && state.act1Choices[2] && state.fourthWallStep > 0 && state.fourthWallStep < 4) {
+      if (state.route.act === 'act1' && state.route.index === 2 && state.act1Choices[2] && state.fourthWallStep < 4) {
+        var delay = state.fourthWallStep === 0 ? 650 : 1800;
         fwTimer = setTimeout(function () {
           dispatch({ type: 'FW_ADVANCE' }, false);
-        }, 1800);
+        }, delay);
       }
     }
 
@@ -343,7 +442,7 @@
       });
       setTimeout(function () {
         overlay.classList.remove('is-animating', 'is-open');
-      }, 720);
+      }, 620);
     }
 
     function render() {
@@ -371,7 +470,11 @@
       if (footer) footer.innerHTML = comp.renderFooter(state, data);
 
       var modal = document.getElementById('modal-root');
-      if (modal) modal.innerHTML = comp.renderShortcutsModal(state, data);
+      if (modal) {
+        modal.innerHTML = state.showShortcuts
+          ? comp.renderShortcutsModal(state, data)
+          : comp.renderDeepModal(state, data, root.FCC_DEEP_ANSWERS);
+      }
 
       scheduleFwAdvance();
     }
@@ -391,11 +494,11 @@
     function dispatch(action, shouldScroll) {
       var prevRoute = toHash(state.route);
       var enteringCurtain = action.type === 'OPEN_CURTAIN' || (action.type === 'NAVIGATE' && parseHash(action.hash).act === 'curtain' && state.route.act !== 'curtain');
-      state = reduceState(state, action, data);
-      try {
-        root.localStorage.setItem('fcc_lang', state.lang);
-        root.localStorage.setItem('fcc_presenter', String(state.presenter));
-      } catch (e) {}
+      state = reduceState(state, action, data, root.FCC_DEEP_ANSWERS);
+      writeStorage(storage, 'fcc_lang', state.lang);
+      writeStorage(storage, 'fcc_presenter', String(state.presenter));
+      writeStorage(storage, 'fcc_visited_chapters', JSON.stringify(state.visitedChapters));
+      writeStorage(storage, 'fcc_visited_deep', JSON.stringify(state.visitedDeepCards));
       if (enteringCurtain) triggerCurtainSweep();
       var nextRoute = toHash(state.route);
       if (prevRoute !== nextRoute) {
@@ -447,8 +550,8 @@
       }
       var actEl = e.target.closest('[data-action]');
       if (!actEl) return;
-      if (actEl.getAttribute('data-action') === 'close-modal' && stopEl && actEl !== stopEl && !actEl.classList.contains('util-btn')) return;
       var act = actEl.getAttribute('data-action');
+      if ((act === 'close-modal' || act === 'close-deep-modal') && stopEl && actEl !== stopEl && !actEl.classList.contains('util-btn')) return;
       if (act === 'toggle-lang') dispatch({ type: 'TOGGLE_LANG' }, false);
       else if (act === 'toggle-presenter') dispatch({ type: 'TOGGLE_PRESENTER' }, false);
       else if (act === 'toggle-shortcuts') dispatch({ type: 'TOGGLE_SHORTCUTS' }, false);
@@ -466,6 +569,10 @@
       else if (act === 'poc-all') dispatch({ type: 'POC_SET_ALL', value: true }, false);
       else if (act === 'poc-reset') dispatch({ type: 'POC_SET_ALL', value: false }, false);
       else if (act === 'set-lens') dispatch({ type: 'SET_LENS', lens: actEl.dataset.lens }, false);
+      else if (act === 'set-ch5-mode') dispatch({ type: 'SET_CH5_MODE', mode: actEl.dataset.mode }, false);
+      else if (act === 'open-deep-modal') dispatch({ type: 'OPEN_DEEP_MODAL', id: actEl.dataset.id }, false);
+      else if (act === 'close-deep-modal') dispatch({ type: 'CLOSE_DEEP_MODAL' }, false);
+      else if (act === 'deep-modal-step') dispatch({ type: 'DEEP_MODAL_STEP', delta: Number(actEl.dataset.delta) }, false);
       else if (act === 'toggle-card') dispatch({ type: 'TOGGLE_CARD', id: actEl.dataset.id }, false);
       else if (act === 'cards-toggle-all') dispatch({ type: 'CARDS_TOGGLE_ALL' }, false);
       else if (act === 'open-curtain') dispatch({ type: 'OPEN_CURTAIN' }, true);
@@ -482,6 +589,7 @@
       var action = resolveKeyAction(state, e.key, tag);
       if (!action) return;
       e.preventDefault();
+      if (action.type === 'PICK_CHOICE') action.reducedMotion = prefersReducedMotion();
       var shouldScroll = action.type === 'STEP_NEXT' || action.type === 'STEP_PREV' || action.type === 'OPEN_CURTAIN';
       dispatch(action, shouldScroll);
     });
@@ -497,6 +605,8 @@
   }
 
   var api = {
+    readStorage: readStorage,
+    writeStorage: writeStorage,
     createInitialState: createInitialState,
     parseHash: parseHash,
     toHash: toHash,

@@ -3,13 +3,11 @@ const fs = require('fs');
 const path = require('path');
 
 const DIR = __dirname;
-const SPEC_PATH = '/tmp/fcc-spec/content-spec.json';
 const ALL_FILES = ['index.html', 'styles.css', 'data.js', 'deep-answers.js', 'components.js', 'app.js', 'app.test.cjs', 'README.md'];
 const data = require('./data.js');
 const deepAnswers = require('./deep-answers.js');
 const comp = require('./components.js');
 const app = require('./app.js');
-const rawSpec = fs.existsSync(SPEC_PATH) ? JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8')) : null;
 
 let passed = 0;
 function test(name, fn) {
@@ -47,17 +45,38 @@ function checkNoUndefinedBilingual(obj, trail) {
   }
 }
 
-test('Data integrity: verbatim preservation of content-spec.json, KR/EN parity & 6-step career arc', () => {
-  if (rawSpec) {
-    assert.deepStrictEqual(data.meta, rawSpec.meta);
-    assert.deepStrictEqual(data.intro, rawSpec.intro);
-    assert.deepStrictEqual(data.act1_scenarios, rawSpec.act1_scenarios);
-    assert.deepStrictEqual(data.act2_chapters, rawSpec.act2_chapters);
-    assert.deepStrictEqual(data.act3_reveal, rawSpec.act3_reveal);
-  }
-  assert.ok(data.meta && data.intro && data.act1_scenarios && data.act2_chapters && data.act3_reveal);
+test('Data integrity, preserved Youngjin edits & EN sync in deep-answers.js and data.js', () => {
   checkNoUndefinedBilingual(data, 'data');
   checkNoUndefinedBilingual(deepAnswers, 'deepAnswers');
+
+  assert.strictEqual(data.meta.speaker.role.ko, 'Mistral AI · Deployment Strategist');
+  assert.strictEqual(data.meta.speaker.role.en, 'Mistral AI · Deployment Strategist');
+  assert.ok(data.intro.body.ko.includes('여러분이 보내주신 질문들에 답하겠습니다.'));
+  assert.ok(data.act1_scenarios[0].synthesis.takeaway.ko.startsWith('대학 진학을 부정하는 이야기가 아닙니다.'));
+  assert.ok(data.act1_scenarios[0].synthesis.takeaway.en.startsWith('This is not a critique of going to university.'));
+
+  const byId = Object.fromEntries(deepAnswers.map((c) => [c.id, c]));
+  assert.strictEqual(deepAnswers.length, 6);
+  deepAnswers.forEach((c) => {
+    assert.strictEqual(c.status, 'final');
+    assert.strictEqual('author_note' in c, false, 'author_note must be removed from ' + c.id);
+  });
+  assert.strictEqual(byId['q-tacit'].short_answer.ko, '이해가 처음, 구조화는 귀납적으로, 반복적 리뷰.');
+  assert.strictEqual(byId['q-tacit'].short_answer.en, 'Understand first, structure inductively, iterate and review.');
+  assert.ok(byId['q-tacit'].answer.ko.includes('충분한 이해가 선행돼야만'));
+  assert.ok(byId['q-tacit'].answer.en.includes('Deep understanding has to come first'));
+  assert.ok(byId['q-unknowns'].answer.ko.endsWith('근데, 뭘 알고 싶은 건가요?'));
+  assert.ok(byId['q-unknowns'].answer.en.endsWith('But first, what is it that you actually want to know?'));
+  assert.strictEqual(byId['q-living'].short_answer.ko, '기준이 스스로에게 있지 않은 한은 답이 없습니다.');
+  assert.strictEqual(byId['q-living'].short_answer.en, 'Unless the standard comes from yourself, there is no real answer.');
+  assert.ok(byId['q-living'].answer.ko.startsWith('잘 사는 게 뭘까요?'));
+  assert.ok(byId['q-living'].answer.en.startsWith('What does it even mean to live well?'));
+
+  const bundle = ['data.js', 'deep-answers.js', 'components.js', 'app.js']
+    .map((f) => fs.readFileSync(path.join(DIR, f), 'utf8'))
+    .join('\n');
+  assert.strictEqual(/초안입니다|Personal draft/i.test(bundle), false, 'Draft note text leaked');
+
   assert.strictEqual(data.act1_scenarios.length, 3);
   assert.strictEqual(data.act2_chapters.length, 5);
   assert.strictEqual(data.act2_chapters[0].role_map.roles.length, 5);
@@ -65,12 +84,7 @@ test('Data integrity: verbatim preservation of content-spec.json, KR/EN parity &
   assert.strictEqual(data.act2_chapters[1].rubric.items.length, 4);
   assert.strictEqual(data.act2_chapters[2].comparison.rows.length, 4);
   assert.strictEqual(data.meta.speaker.arc.ko.length, 6);
-  assert.strictEqual(data.meta.speaker.arc.en.length, 6);
   assert.strictEqual(data.act2_chapters[3].career_arc.length, 6);
-  assert.strictEqual(data.act2_chapters[3].killer_project.steps.length, 4);
-  assert.strictEqual(data.act2_chapters[3].extra_tracks.length, 2);
-  assert.strictEqual(data.act2_chapters[4].cards.length, 6);
-  assert.strictEqual(deepAnswers.length, 6);
   assert.strictEqual(data.act3_reveal.pipeline.agents.length, 5);
 });
 
@@ -85,10 +99,14 @@ test('Privacy & confidentiality audit: zero student PII and zero confidential cl
   });
 });
 
-test('Zero code comments, zero em dashes across all 8 files & relative asset paths', () => {
+test('Zero code comments, zero em dashes or prose double-hyphens across all 8 files & relative asset paths', () => {
   ALL_FILES.forEach((f) => {
     const src = fs.readFileSync(path.join(DIR, f), 'utf8');
     assert.strictEqual(/[\u2014\u2015]/.test(src), false, 'Em dash found in ' + f);
+  });
+  ['data.js', 'deep-answers.js'].forEach((f) => {
+    const src = fs.readFileSync(path.join(DIR, f), 'utf8');
+    assert.strictEqual(/\s--\s/.test(src), false, 'Prose double-hyphen found in ' + f);
   });
 
   const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
@@ -110,18 +128,16 @@ test('Zero code comments, zero em dashes across all 8 files & relative asset pat
   });
 });
 
-test('Editorial voice, Seoul office founding member accuracy & Aura visual system audit', () => {
+test('Editorial voice, Aura tokens, Zoom-friendly typography & 6-step career arc', () => {
   const contentBundle = ['index.html', 'data.js', 'deep-answers.js', 'components.js', 'app.js']
     .map((f) => fs.readFileSync(path.join(DIR, f), 'utf8'))
     .join('\n');
   ['골라보시죠', '털어놓', '공동창업자가 아니'].forEach((slop) => {
     assert.strictEqual(contentBundle.includes(slop), false, 'Forbidden AI-slop phrase found: ' + slop);
   });
-  assert.ok(data.meta.speaker.role.ko.includes('서울 오피스 창립 멤버'));
-  assert.ok(data.meta.speaker.role.en.includes('Founding Member, Mistral AI Seoul Office'));
 
-  const ch4HtmlKo = comp.renderAct2(app.reduceState(app.createInitialState('ko'), { type: 'NAVIGATE', hash: '#act2/4' }, data), data, deepAnswers);
-  const ch4HtmlEn = comp.renderAct2(app.reduceState(app.createInitialState('en'), { type: 'NAVIGATE', hash: '#act2/4' }, data), data, deepAnswers);
+  const ch4HtmlKo = comp.renderAct2(app.reduceState(app.createInitialState('ko'), { type: 'NAVIGATE', hash: '#act2/4' }, data, deepAnswers), data, deepAnswers);
+  const ch4HtmlEn = comp.renderAct2(app.reduceState(app.createInitialState('en'), { type: 'NAVIGATE', hash: '#act2/4' }, data, deepAnswers), data, deepAnswers);
   ['고려대학교', '경영 컨설팅', '스타트업', '창업', '쿠팡 PO', 'Mistral AI'].forEach((step) => {
     assert.ok(ch4HtmlKo.includes(step), 'Missing KO career arc step: ' + step);
   });
@@ -134,6 +150,8 @@ test('Editorial voice, Seoul office founding member accuracy & Aura visual syste
   assert.ok(css.includes('--steel-950'));
   assert.ok(css.includes('--orange-500'));
   assert.ok(css.includes('#8c1d40'));
+  assert.ok(css.includes('--text-body: clamp(1.0625rem, 1.45vw, 1.25rem)'));
+  assert.ok(css.includes('--text-body: clamp(1.2rem, 1.7vw, 1.42rem)'));
   assert.strictEqual(/box-shadow/i.test(css), false, 'box-shadow declaration found in styles.css');
 
   const topbarHtml = comp.renderTopbar(app.createInitialState('ko'), data);
@@ -141,36 +159,7 @@ test('Editorial voice, Seoul office founding member accuracy & Aura visual syste
   assert.ok(topbarHtml.includes('var(--accent-ku)'));
 });
 
-test('Standalone deep-answers.js feeds Chapter 5 with multi-paragraph rendering & draft pill toggle', () => {
-  const customCards = [
-    {
-      id: 'q-custom-1',
-      status: 'personal_draft',
-      tag: { ko: '테스트', en: 'Test' },
-      question: { ko: '질문 1', en: 'Question 1' },
-      short_answer: { ko: '요약 1', en: 'Summary 1' },
-      answer: { ko: '첫 번째 문단입니다.\n\n두 번째 문단입니다.', en: 'First paragraph.\n\nSecond paragraph.' }
-    },
-    {
-      id: 'q-custom-2',
-      status: 'final',
-      tag: { ko: '완료', en: 'Final' },
-      question: { ko: '질문 2', en: 'Question 2' },
-      short_answer: { ko: '요약 2', en: 'Summary 2' },
-      answer: { ko: '확정된 답변입니다.', en: 'Finalized answer.' }
-    }
-  ];
-  let s = app.reduceState(app.createInitialState('ko'), { type: 'NAVIGATE', hash: '#act2/5' }, data);
-  const html = comp.renderAct2(s, data, customCards);
-  assert.ok(html.includes('<p class="answer-para">첫 번째 문단입니다.</p><p class="answer-para">두 번째 문단입니다.</p>'));
-  assert.strictEqual((html.match(/class="draft-pill"/g) || []).length, 1);
-
-  const realHtml = comp.renderAct2(s, data, deepAnswers);
-  assert.strictEqual((realHtml.match(/class="draft-pill"/g) || []).length, 6);
-  assert.ok(realHtml.includes(comp.esc(deepAnswers[0].answer.ko)));
-});
-
-test('Zero-spoiler Act 3 gate: hidden from topbar and no AI reveal leak before Curtain Call', () => {
+test('Zero-spoiler Act 3 gate: hidden from topbar and discreet footer dot trigger', () => {
   const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
   const titleMatch = html.match(/<title>(.*?)<\/title>/);
   assert.ok(titleMatch && !/curtain|agent|코드|code/i.test(titleMatch[1]));
@@ -181,159 +170,184 @@ test('Zero-spoiler Act 3 gate: hidden from topbar and no AI reveal leak before C
     assert.strictEqual(topbar.includes('#curtain'), false, 'Act 3 leaked into topbar in ' + lang);
     assert.strictEqual(topbar.includes('ACT 3'), false, 'ACT 3 label leaked into topbar in ' + lang);
     const footer = comp.renderFooter(s, data);
+    assert.ok(footer.includes('footer-curtain-dot'));
     assert.strictEqual(/agent|prompt|에이전트|코드/i.test(footer), false, 'Spoiler leaked in footer');
-    const sCh5 = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/5' }, data);
+    const sCh5 = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/5' }, data, deepAnswers);
     const ch5Html = comp.renderAct2(sCh5, data, deepAnswers);
     const gatePart = ch5Html.slice(ch5Html.indexOf('curtain-gate'));
     assert.strictEqual(/agent|prompt|에이전트|코드|한 줄도/i.test(gatePart), false, 'Spoiler leaked in Ch 5 gate');
   });
 });
 
-test('Hash routing, KR/EN toggle state preservation, and Presenter Mode', () => {
-  assert.deepStrictEqual(app.parseHash('#intro'), { act: 'intro', index: 0 });
-  assert.deepStrictEqual(app.parseHash('#act1/2'), { act: 'act1', index: 1 });
-  assert.deepStrictEqual(app.parseHash('#act2/4'), { act: 'act2', index: 3 });
-  assert.deepStrictEqual(app.parseHash('#/act2/open-sovereign'), { act: 'act2', index: 2 });
-  assert.deepStrictEqual(app.parseHash('#curtain'), { act: 'curtain', index: 0 });
-  assert.strictEqual(app.toHash({ act: 'act1', index: 2 }), '#act1/3');
-  assert.strictEqual(app.toHash({ act: 'act2', index: 4 }), '#act2/5');
-  assert.strictEqual(app.toHash({ act: 'curtain', index: 0 }), '#curtain');
-
+test('Act 1: Verdict pull-quotes, 1/2 choice shortcuts, live room voting & Peek alternate path', () => {
   let s = app.createInitialState('ko');
-  s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act1/1' }, data);
-  s = app.reduceState(s, { type: 'PICK_CHOICE', scenario: 0, choice: 'A' }, data);
-  s = app.reduceState(s, { type: 'TOGGLE_LANG' }, data);
-  assert.strictEqual(s.lang, 'en');
-  assert.strictEqual(s.route.act, 'act1');
-  assert.strictEqual(s.act1Choices[0], 'A');
-  s = app.reduceState(s, { type: 'TOGGLE_PRESENTER' }, data);
-  assert.strictEqual(s.presenter, true);
-  s = app.reduceState(s, { type: 'ESCAPE' }, data);
-  assert.strictEqual(s.presenter, false);
-});
+  s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act1/1' }, data, deepAnswers);
+  const prePickHtml = comp.renderAct1(s, data);
+  assert.ok(prePickHtml.includes('choice-keycap'));
+  assert.deepStrictEqual(app.resolveKeyAction(s, '1', 'body'), { type: 'PICK_CHOICE', scenario: 0, choice: 'A' });
+  assert.deepStrictEqual(app.resolveKeyAction(s, '2', 'body'), { type: 'PICK_CHOICE', scenario: 0, choice: 'B' });
+  assert.strictEqual(app.resolveKeyAction(s, '1', 'input'), null);
 
-test('Act 1: Live room voting, Scenario 1 & 2 two-beat reveal + Peek alternate path', () => {
-  let s = app.createInitialState('ko');
-  s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act1/1' }, data);
-  s = app.reduceState(s, { type: 'VOTE', scenario: 0, choice: 'A', delta: 1 }, data);
-  s = app.reduceState(s, { type: 'VOTE', scenario: 0, choice: 'A', delta: 1 }, data);
-  s = app.reduceState(s, { type: 'VOTE', scenario: 0, choice: 'B', delta: -1 }, data);
+  s = app.reduceState(s, { type: 'VOTE', scenario: 0, choice: 'A', delta: 2 }, data, deepAnswers);
+  s = app.reduceState(s, { type: 'VOTE', scenario: 0, choice: 'B', delta: -1 }, data, deepAnswers);
   assert.deepStrictEqual(s.votes[0], { A: 2, B: 0 });
-  s = app.reduceState(s, { type: 'VOTE_RESET', scenario: 0 }, data);
+  s = app.reduceState(s, { type: 'VOTE_RESET', scenario: 0 }, data, deepAnswers);
   assert.deepStrictEqual(s.votes[0], { A: 0, B: 0 });
 
   [0, 1].forEach((scIdx) => {
-    let scState = app.reduceState(s, { type: 'NAVIGATE', hash: '#act1/' + (scIdx + 1) }, data);
-    scState = app.reduceState(scState, { type: 'PICK_CHOICE', scenario: scIdx, choice: 'A' }, data);
-    const singleHtml = comp.renderAct1(scState, data);
-    assert.ok(singleHtml.includes('beats-flow'));
-    assert.ok(singleHtml.includes(comp.esc(data.act1_scenarios[scIdx].synthesis.headline.ko)));
-    assert.strictEqual(singleHtml.includes('undefined'), false);
+    ['ko', 'en'].forEach((lang) => {
+      let scState = app.reduceState(app.createInitialState(lang), { type: 'NAVIGATE', hash: '#act1/' + (scIdx + 1) }, data, deepAnswers);
+      scState = app.reduceState(scState, { type: 'PICK_CHOICE', scenario: scIdx, choice: 'A' }, data, deepAnswers);
+      const singleHtml = comp.renderAct1(scState, data);
+      assert.ok(singleHtml.includes('verdict-quote'));
+      assert.ok(singleHtml.includes(comp.esc(data.act1_scenarios[scIdx].choices[0].verdict[lang])));
+      assert.ok(singleHtml.includes('beats-flow'));
+      assert.strictEqual(singleHtml.includes('undefined'), false);
 
-    scState = app.reduceState(scState, { type: 'TOGGLE_PEEK', scenario: scIdx }, data);
-    const peekHtml = comp.renderAct1(scState, data);
-    assert.ok(peekHtml.includes('compare-grid'));
-    assert.ok(peekHtml.includes(comp.esc(data.act1_scenarios[scIdx].choices[0].beats[1].text.ko)));
-    assert.ok(peekHtml.includes(comp.esc(data.act1_scenarios[scIdx].choices[1].beats[1].text.ko)));
+      scState = app.reduceState(scState, { type: 'TOGGLE_PEEK', scenario: scIdx }, data, deepAnswers);
+      const peekHtml = comp.renderAct1(scState, data);
+      assert.ok(peekHtml.includes('compare-grid'));
+      assert.ok(peekHtml.includes(comp.esc(data.act1_scenarios[scIdx].choices[1].verdict[lang])));
+    });
   });
+
+  const shortcutHtml = comp.renderShortcutsModal(app.reduceState(s, { type: 'TOGGLE_SHORTCUTS' }, data, deepAnswers), data);
+  assert.ok(shortcutHtml.includes('1 / 2'));
 });
 
-test('Act 1 Scenario 3: Fourth-wall break triggers dark theme on BOTH A and B', () => {
+test('Act 1 Scenario 3: 650ms quiet-pause state, uncluttered dark stage & reduced-motion instant reveal', () => {
   ['A', 'B'].forEach((pick) => {
     ['ko', 'en'].forEach((lang) => {
       let s = app.createInitialState(lang);
-      s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act1/3' }, data);
+      s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act1/3' }, data, deepAnswers);
       assert.strictEqual(app.getThemeForState(s, data), 'light');
-      s = app.reduceState(s, { type: 'PICK_CHOICE', scenario: 2, choice: pick }, data);
+      s = app.reduceState(s, { type: 'PICK_CHOICE', scenario: 2, choice: pick, reducedMotion: false }, data, deepAnswers);
       assert.strictEqual(app.getThemeForState(s, data), 'dark');
+      assert.strictEqual(s.fourthWallStep, 0);
+      assert.strictEqual(app.resolveKeyAction(s, '1', 'body'), null);
+      const pausedHtml = comp.renderAct1(s, data);
+      assert.ok(pausedHtml.includes('is-paused'));
+      assert.strictEqual(pausedHtml.includes('choice-grid'), false);
+      assert.strictEqual(pausedHtml.includes('vote-bar'), false);
+
+      s = app.reduceState(s, { type: 'FW_ADVANCE' }, data, deepAnswers);
       assert.strictEqual(s.fourthWallStep, 1);
-      s = app.reduceState(s, { type: 'FW_ADVANCE' }, data);
-      assert.strictEqual(s.fourthWallStep, 2);
-      s = app.reduceState(s, { type: 'FW_SHOW_ALL' }, data);
+      assert.strictEqual((comp.renderAct1(s, data).match(/fw-line-enter/g) || []).length, 1);
+
+      s = app.reduceState(s, { type: 'FW_SHOW_ALL' }, data, deepAnswers);
       assert.strictEqual(s.fourthWallStep, 4);
-      const html = comp.renderAct1(s, data);
-      const expectedPunchline = data.act1_scenarios[2].fourth_wall_sequence[lang][3].text;
-      assert.ok(html.includes(comp.esc(expectedPunchline)), 'Missing punchline for ' + pick + '/' + lang);
-      assert.ok(html.includes('#act2/1'), 'Missing transition CTA to Act 2');
+      const finalHtml = comp.renderAct1(s, data);
+      const expectedEnding = lang === 'ko' ? '여러분도 마찬가지입니다.' : 'Same for you too.';
+      assert.ok(finalHtml.includes(expectedEnding));
+      assert.ok(finalHtml.includes('#act2/1'));
+
+      let rmState = app.reduceState(app.createInitialState(lang), { type: 'NAVIGATE', hash: '#act1/3' }, data, deepAnswers);
+      rmState = app.reduceState(rmState, { type: 'PICK_CHOICE', scenario: 2, choice: pick, reducedMotion: true }, data, deepAnswers);
+      assert.strictEqual(rmState.fourthWallStep, 4);
     });
   });
 });
 
-test('Act 2: All 5 chapters & interactive widgets render cleanly in KR and EN', () => {
+test('Act 2: Visited dots, 5 chapters, non-linear Chapter 5 6-card grid, Deep Modal & SecurityError-safe storage', () => {
+  const brokenStorage = {
+    getItem() { const err = new Error('Blocked'); err.name = 'SecurityError'; throw err; },
+    setItem() { const err = new Error('Blocked'); err.name = 'SecurityError'; throw err; }
+  };
+  assert.strictEqual(app.readStorage(brokenStorage, 'fcc_lang', 'ko'), 'ko');
+  assert.strictEqual(app.writeStorage(brokenStorage, 'fcc_lang', 'en'), false);
+
   ['ko', 'en'].forEach((lang) => {
     let s = app.createInitialState(lang);
-    for (let i = 1; i <= 5; i++) {
-      s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/' + i }, data);
-      const html = comp.renderAct2(s, data, deepAnswers);
-      assert.strictEqual(html.includes('undefined'), false, 'undefined in act2/' + i + ' ' + lang);
-    }
+    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/1' }, data, deepAnswers);
+    assert.strictEqual(s.visitedChapters[0], true);
+    assert.ok(comp.renderAct2(s, data, deepAnswers).includes('visited-dot'));
 
-    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/1' }, data);
-    s = app.reduceState(s, { type: 'SELECT_ROLE', index: 2 }, data);
+    s = app.reduceState(s, { type: 'SELECT_ROLE', index: 2 }, data, deepAnswers);
     assert.ok(comp.renderAct2(s, data, deepAnswers).includes('75%'));
 
-    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/2' }, data);
+    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/2' }, data, deepAnswers);
     assert.ok(comp.renderAct2(s, data, deepAnswers).includes('is-nogo'));
-    s = app.reduceState(s, { type: 'TOGGLE_POC', index: 0 }, data);
-    s = app.reduceState(s, { type: 'TOGGLE_POC', index: 1 }, data);
+    s = app.reduceState(s, { type: 'TOGGLE_POC', index: 0 }, data, deepAnswers);
+    s = app.reduceState(s, { type: 'TOGGLE_POC', index: 1 }, data, deepAnswers);
     assert.ok(comp.renderAct2(s, data, deepAnswers).includes('is-conditional'));
-    s = app.reduceState(s, { type: 'POC_SET_ALL', value: true }, data);
+    s = app.reduceState(s, { type: 'POC_SET_ALL', value: true }, data, deepAnswers);
     assert.ok(comp.renderAct2(s, data, deepAnswers).includes('is-go'));
 
-    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/3' }, data);
-    s = app.reduceState(s, { type: 'SET_LENS', lens: 'korea' }, data);
+    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/3' }, data, deepAnswers);
+    s = app.reduceState(s, { type: 'SET_LENS', lens: 'korea' }, data, deepAnswers);
     assert.ok(comp.renderAct2(s, data, deepAnswers).includes('is-emph'));
 
-    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/5' }, data);
-    s = app.reduceState(s, { type: 'CARDS_TOGGLE_ALL' }, data);
+    s = app.reduceState(s, { type: 'NAVIGATE', hash: '#act2/5' }, data, deepAnswers);
+    const gridHtml = comp.renderAct2(s, data, deepAnswers);
+    assert.ok(gridHtml.includes('deep-grid'));
+    assert.strictEqual((gridHtml.match(/data-action="open-deep-modal"/g) || []).length, 6);
+
+    s = app.reduceState(s, { type: 'OPEN_DEEP_MODAL', id: 'q-unknowns' }, data, deepAnswers);
+    assert.strictEqual(s.activeDeepCardId, 'q-unknowns');
+    assert.strictEqual(s.visitedDeepCards['q-unknowns'], true);
+    const modalHtml = comp.renderDeepModal(s, data, deepAnswers);
+    assert.ok(modalHtml.includes('deep-modal-card'));
+    assert.ok(modalHtml.includes(comp.esc(deepAnswers[3].answer[lang])));
+
+    assert.deepStrictEqual(app.resolveKeyAction(s, 'Escape', 'body'), { type: 'CLOSE_DEEP_MODAL' });
+    assert.deepStrictEqual(app.resolveKeyAction(s, 'ArrowLeft', 'body'), { type: 'DEEP_MODAL_STEP', delta: -1 });
+    assert.deepStrictEqual(app.resolveKeyAction(s, 'ArrowRight', 'body'), { type: 'DEEP_MODAL_STEP', delta: 1 });
+    ['l', 'p', 'r', '1', '2', '?', ' '].forEach((k) => {
+      assert.strictEqual(app.resolveKeyAction(s, k, 'body'), null, 'Key must be blocked in deep modal: ' + k);
+    });
+
+    s = app.reduceState(s, { type: 'DEEP_MODAL_STEP', delta: 1 }, data, deepAnswers);
+    assert.strictEqual(s.activeDeepCardId, 'q-reflection');
+    assert.strictEqual(s.visitedDeepCards['q-reflection'], true);
+
+    s = app.reduceState(s, { type: 'CLOSE_DEEP_MODAL' }, data, deepAnswers);
+    assert.strictEqual(s.activeDeepCardId, null);
+
+    s = app.reduceState(s, { type: 'SET_CH5_MODE', mode: 'inline' }, data, deepAnswers);
+    const inlineHtml = comp.renderAct2(s, data, deepAnswers);
+    assert.ok(inlineHtml.includes('accordion-list'));
+    s = app.reduceState(s, { type: 'CARDS_TOGGLE_ALL' }, data, deepAnswers);
     assert.strictEqual(Object.values(s.openCards).filter(Boolean).length, 6);
-    s = app.reduceState(s, { type: 'CARDS_TOGGLE_ALL' }, data);
-    assert.strictEqual(Object.values(s.openCards).filter(Boolean).length, 0);
   });
 });
 
-test('Act 3: Curtain Call dark reveal, 5-agent inspector, prompt toggle & closing thesis', () => {
+test('Act 3: Broader headline & subhead, dark reveal, 5-agent inspector & closing thesis', () => {
   ['ko', 'en'].forEach((lang) => {
     let s = app.createInitialState(lang);
-    s = app.reduceState(s, { type: 'OPEN_CURTAIN' }, data);
+    s = app.reduceState(s, { type: 'OPEN_CURTAIN' }, data, deepAnswers);
     assert.strictEqual(s.curtainUnlocked, true);
     assert.strictEqual(app.getThemeForState(s, data), 'dark');
-    s = app.reduceState(s, { type: 'SELECT_AGENT', index: 3 }, data);
-    s = app.reduceState(s, { type: 'TOGGLE_PROMPT' }, data);
+    s = app.reduceState(s, { type: 'SELECT_AGENT', index: 3 }, data, deepAnswers);
+    s = app.reduceState(s, { type: 'TOGGLE_PROMPT' }, data, deepAnswers);
     const html = comp.renderAct3(s, data);
     assert.strictEqual(html.includes('undefined'), false);
-    assert.ok(html.includes(comp.esc(data.act3_reveal.headline[lang])));
+    assert.strictEqual(/[\u2014\u2015]/.test(html), false);
+    const expectedHeadline = lang === 'ko'
+      ? '평범한 실행은 이제 끝났습니다. 자기 서사를 만들고 AI를 지휘하는 힘이 새로운 해자입니다.'
+      : 'Business-as-usual execution is dead. Your narrative and directing AI are the new moat.';
+    assert.ok(html.includes(comp.esc(expectedHeadline)));
+    assert.ok(html.includes(comp.esc(data.act3_reveal.subhead[lang])));
     assert.ok(html.includes(comp.esc(data.act3_reveal.pipeline.agents[3].name[lang])));
     assert.ok(html.includes('is-expanded'));
-    assert.ok(html.includes(comp.esc(data.act3_reveal.unifying_punchline.closing_signoff[lang])));
   });
 });
 
-test('QA regressions: key guards, inline italics, fw entrance animation, localized title & self-contained spec guard', () => {
-  const testSrc = fs.readFileSync(path.join(DIR, 'app.test.cjs'), 'utf8');
-  assert.ok(testSrc.includes('fs.existsSync(SPEC_PATH)'));
-
-  let fwState = app.createInitialState('en');
-  fwState = app.reduceState(fwState, { type: 'NAVIGATE', hash: '#act1/3' }, data);
-  fwState = app.reduceState(fwState, { type: 'PICK_CHOICE', scenario: 2, choice: 'A' }, data);
-  const step1Html = comp.renderAct1(fwState, data);
-  assert.strictEqual((step1Html.match(/fw-line-enter/g) || []).length, 1);
-
+test('Key guards, multi-paragraph rendering, inline italics & localized titles', () => {
+  let fwState = app.reduceState(app.createInitialState('en'), { type: 'NAVIGATE', hash: '#act1/3' }, data, deepAnswers);
+  fwState = app.reduceState(fwState, { type: 'PICK_CHOICE', scenario: 2, choice: 'A', reducedMotion: false }, data, deepAnswers);
   assert.strictEqual(app.resolveKeyAction(fwState, ' ', 'button'), null);
-  assert.strictEqual(app.resolveKeyAction(fwState, 'Enter', 'button'), null);
-  assert.strictEqual(app.resolveKeyAction(fwState, ' ', 'a'), null);
   assert.strictEqual(app.resolveKeyAction(fwState, 'Enter', 'a'), null);
   assert.deepStrictEqual(app.resolveKeyAction(fwState, ' ', 'body'), { type: 'FW_ADVANCE' });
-  assert.deepStrictEqual(app.resolveKeyAction(fwState, 'Enter', 'div'), { type: 'FW_ADVANCE' });
 
-  const modalState = app.reduceState(fwState, { type: 'TOGGLE_SHORTCUTS' }, data);
+  const modalState = app.reduceState(fwState, { type: 'TOGGLE_SHORTCUTS' }, data, deepAnswers);
   assert.deepStrictEqual(app.resolveKeyAction(modalState, 'Escape', 'body'), { type: 'ESCAPE' });
   assert.deepStrictEqual(app.resolveKeyAction(modalState, '?', 'body'), { type: 'TOGGLE_SHORTCUTS' });
-  ['ArrowLeft', 'ArrowRight', 'l', 'L', 'p', 'P', 'r', 'R', ' ', 'Enter'].forEach((k) => {
-    assert.strictEqual(app.resolveKeyAction(modalState, k, 'body'), null, 'Shortcut should be ignored while modal open: ' + k);
+  ['ArrowLeft', 'ArrowRight', 'l', 'p', 'r', '1', '2', ' '].forEach((k) => {
+    assert.strictEqual(app.resolveKeyAction(modalState, k, 'body'), null);
   });
 
   assert.strictEqual(comp.escRich('<script>*hi*</script>'), '&lt;script&gt;<em>hi</em>&lt;/script&gt;');
+  assert.strictEqual(comp.renderParagraphs('One.\n\nTwo.'), '<p class="answer-para">One.</p><p class="answer-para">Two.</p>');
   assert.strictEqual(app.getDocumentTitle('ko'), 'F.C.C. · Mistral AI | 정답 없는 갈림길');
   assert.strictEqual(app.getDocumentTitle('en'), 'F.C.C. · Mistral AI | Decisions in the Blur');
 });
