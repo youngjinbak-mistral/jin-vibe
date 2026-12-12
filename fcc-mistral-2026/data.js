@@ -567,8 +567,8 @@
         "en": "Why Demos Succeed and Production Fails"
       },
       "lead": {
-        "ko": "요즘 그럴듯한 데모를 만드는 일은 주말이면 충분합니다. 규제가 엄격한 국내 대형 금융 및 엔터프라이즈 환경에서는 프롬프트 바깥의 제약이 실제 성패를 가릅니다.",
-        "en": "Building a convincing demo now takes a single weekend. In heavily regulated Korean financial and enterprise environments, the real challenges sit outside the prompt."
+        "ko": "요즘 그럴듯한 데모를 만드는 일은 주말이면 충분합니다. 규제가 엄격한 엔터프라이즈 환경에서는 프롬프트 바깥의 제약이 실제 성패를 가릅니다.",
+        "en": "Building a convincing demo now takes a single weekend. In heavily regulated enterprise environments, the real challenges sit outside the prompt."
       },
       "bottlenecks": [
         {
@@ -699,8 +699,8 @@
               "en": "Owning Weights vs. Renting an API"
             },
             "detail": {
-              "ko": "외부 블랙박스 모델 변경에 휘둘리지 않고, 자사 도메인에 맞춘 가중치와 레시피를 내부 자산으로 보유할 수 있습니다.",
-              "en": "Instead of renting a black-box API that can change without notice, enterprises can own customized weights and recipes."
+              "ko": "외부 API 모델 버전 변경에 따라 동작이 달라질 수 있는 구조 대신, 자사 도메인에 맞춘 가중치와 레시피를 내부 자산으로 직접 관리할 수 있습니다.",
+              "en": "Instead of relying solely on external API release cycles, enterprises can own and version customized weights and recipes as internal assets."
             }
           },
           {
@@ -1131,13 +1131,13 @@
         },
         "items": {
           "ko": [
-            "오케스트레이터와 5개 모델별 서브 에이전트(서사 Opus, 디자인 Astra, 코드 Sol, 리뷰 ML4, QA·배포 GLM)가 역할별로 작업했습니다.",
+            "오케스트레이터와 5개의 역할별 서브 에이전트(서사, 디자인, 코드, 리뷰, QA·배포)가 단계별로 작업했습니다.",
             "시나리오 구조화, 한영 콘텐츠 정리, 화면 디자인 시스템을 구현했습니다.",
             "반응형 웹 프론트엔드 작성, QA 검증, GitHub 라이브 배포까지 마무리했습니다.",
             "슬라이드 편집과 코딩에 들 시간을 줄여, 제가 전하고 싶은 본질에 집중하게 해주었습니다."
           ],
           "en": [
-            "One orchestrator coordinated five model-specialized sub-agents: Scenario (Opus), Design (Astra), Code (Sol), Review (ML4), and QA & Deploy (GLM).",
+            "One orchestrator coordinated five role-specialized sub-agents (Scenario, Design, Code, Review, QA & Deploy).",
             "Structured the bilingual specification and built the visual design system.",
             "Implemented the interactive frontend, ran QA checks, and published to GitHub.",
             "Freed my time from slide formatting and coding so I could focus on the substance."
@@ -1147,8 +1147,8 @@
     },
     "pipeline": {
       "title": {
-        "ko": "이 페이지를 만든 5-모델 에이전트 작업 구조",
-        "en": "The 5-Model Agent Workflow Behind This Page"
+        "ko": "이 페이지를 만든 5-에이전트 작업 구조",
+        "en": "The 5-Agent Workflow Behind This Page"
       },
       "orchestrator": {
         "ko": "Orchestrator (방향 조율, 품질 확인, 통합)",
@@ -1158,8 +1158,8 @@
         {
           "step": "01",
           "name": {
-            "ko": "서사 · Opus",
-            "en": "Scenario · Opus"
+            "ko": "서사 에이전트",
+            "en": "Scenario Agent"
           },
           "role": {
             "ko": "3-Act 구성, 분기 시나리오, 한영 텍스트 스펙 작성",
@@ -1169,19 +1169,19 @@
         {
           "step": "02",
           "name": {
-            "ko": "디자인 · Astra",
-            "en": "Design · Astra"
+            "ko": "디자인 에이전트",
+            "en": "Design Agent"
           },
           "role": {
-            "ko": "Mistral Aura 기반 시각 시스템, 타이포그래피, 인터랙션 흐름 설계",
-            "en": "Mistral Aura visual system, typography, and interaction flow"
+            "ko": "일관된 시각 시스템, 타이포그래피, 인터랙션 흐름 설계",
+            "en": "Consistent visual system, typography, and interaction flow"
           }
         },
         {
           "step": "03",
           "name": {
-            "ko": "코드 · Sol",
-            "en": "Code · Sol"
+            "ko": "코드 에이전트",
+            "en": "Code Agent"
           },
           "role": {
             "ko": "인터랙티브 단일 페이지 정적 웹앱 구현",
@@ -1191,8 +1191,8 @@
         {
           "step": "04",
           "name": {
-            "ko": "리뷰 · ML4",
-            "en": "Review · ML4"
+            "ko": "리뷰 에이전트",
+            "en": "Review Agent"
           },
           "role": {
             "ko": "문체 검수, 개인정보 및 기밀 누수 점검, 구조적 코드 리뷰",
@@ -1202,8 +1202,8 @@
         {
           "step": "05",
           "name": {
-            "ko": "QA·배포 · GLM",
-            "en": "QA & Deploy · GLM"
+            "ko": "QA·배포 에이전트",
+            "en": "QA & Deploy Agent"
           },
           "role": {
             "ko": "기능 테스트 검증과 GitHub Pages 정적 배포",
@@ -1218,8 +1218,8 @@
         "en": "Sanitized Working Brief (Privacy and NDA Redacted)"
       },
       "code": {
-        "ko": "고려대 경영대학 F.C.C.(2026년 12월)용 인터랙티브 웹페이지를 만들어줘.\n학부생 8명이 미리 보낸 질문지를 첨부할게. 학생 이름이나 연락처는 절대 넣지 마.\n\n구성:\n  1) 내 인생의 갈림길 세 개. 학생들이 직접 고르고, 고른 길의 결과를 보게 해줘.\n  2) 학생 질문을 주제별로 묶은 Q&A.\n  3) 마지막 숨은 반전: 이 페이지 자체를 AI 에이전트가 만들었다는 것.\n\n시나리오 원본:\n[1] 열아홉. 집이 넉넉하지 않고 수능을 망쳤다. 재수하고 싶은데 아버지는 동네에서 취직하라고 한다.\n  A) 재수 → 고려대 → 평범한 회사, 답답한 승진. 15년 뒤 AI가 내 일을 흔든다.\n  B) 공단 취업, 밤에 공부 → 빠른 승진, 온라인 학위. 그 회사가 하이닉스. 20년 뒤 부자가 돼서 하고 싶던 가게를 차리고 행복하다.\n\n[2] 4학년. 졸업하고 취업해야 하는데 교환학생 마지막 기회가 있다.\n  A) 독일 교환 → 졸업 유예, 대출. 당장은 손해 같지만, 나중에 유럽 회사에서 문화적 맥락과 영어 자신감이 된다.\n  B) 제때 졸업 → 부담은 적지만 20대에 뭘 놓쳤나 싶다. 나중에 간 유럽 여행은 별로였고, 잘한 선택이라고 생각한다.\n\n[3] 30대. 좋은 회사, 좋은 매니저, 승진 예정, 딸의 어린이집, 행복한 가족. 그때 빠르게 크는 업계의 무명 스타트업이 나를 원한다.\n  남을까, 떠날까? → 결말을 보여주지 마.\n  \"어떻게 끝날지 나도 모른다. 괜찮다. 정해진 이야기가 아니니까.\n   결말은 내 노력과 추진력과 믿음으로 내가 만드는 통로다. 여러분도 마찬가지다.\"\n\n조건: 한/영 토글. 줌 화면공유와 모바일 모두 지원. GitHub Pages에 정적 배포.\n모델 5개로 나눠서 진행: 서사(Opus), 디자인(Astra), 코드(Sol), 리뷰(ML4), QA·배포(GLM).",
-        "en": "Build an interactive webpage for Korea University Business School F.C.C. (December 2026).\nI am attaching the pre-session questionnaire from 8 undergrads. Never include any student names or contact info.\n\nStructure:\n  1) Three real forks from my life. Let students pick directly and see how each path plays out.\n  2) Q&A grouping the students' questions by theme.\n  3) Final hidden twist: this page itself was built by AI agents.\n\nRaw scenarios:\n[1] Age 19. Family is not wealthy and I bombed the CSAT. I want to retake it; my father tells me to get a job in our hometown.\n  A) Retake → Korea University → mediocre company, frustrating promotion ladder. 15 years later AI shakes up my job.\n  B) Industrial complex job, study at night → fast promotions, online degree. That company turns out to be Hynix. 20 years later I am wealthy, run a shop I love, and feel happy.\n\n[2] Senior year. Need to graduate and get a job, and this is my last chance to apply for an exchange semester.\n  A) Exchange in Germany → delayed graduation, extra loan. Feels like a loss at first, then years later gives me cultural context and English confidence at a European company.\n  B) Graduate on time → lighter burden, lingering wonder about what I missed in my 20s. A later vacation to Europe is underwhelming, so I feel I made the right call.\n\n[3] 30s. Good company, good manager, promotion lined up, great daycare for my daughter, happy family. Then an unknown startup in a fast-growing industry wants what I am good at.\n  Stay or leave? → Do not show an ending.\n  \"I do not know how it will end. And that is okay. It is not a preset story.\n   It is a passage whose ending I write myself through effort, drive, and belief. Same for you too.\"\n\nRequirements: KR/EN toggle. Work cleanly on both Zoom screenshare and mobile. Static deploy to GitHub Pages.\nSplit across 5 models: Scenario (Opus), Design (Astra), Code (Sol), Review (ML4), QA & Deploy (GLM)."
+        "ko": "고려대 경영대학 F.C.C.(2026년 12월)용 인터랙티브 웹페이지를 만들어줘.\n학부생 8명이 미리 보낸 질문지를 첨부할게. 학생 이름이나 연락처는 절대 넣지 마.\n\n구성:\n  1) 내 인생의 갈림길 세 개. 학생들이 직접 고르고, 고른 길의 결과를 보게 해줘.\n  2) 학생 질문을 주제별로 묶은 Q&A.\n  3) 마지막 숨은 반전: 이 페이지 자체를 AI 에이전트가 만들었다는 것.\n\n시나리오 원본:\n[1] 열아홉. 집이 넉넉하지 않고 수능을 망쳤다. 재수하고 싶은데 아버지는 동네에서 취직하라고 한다.\n  A) 재수 → 고려대 → 평범한 회사, 답답한 승진. 15년 뒤 AI가 내 일을 흔든다.\n  B) 공단 취업, 밤에 공부 → 빠른 승진, 온라인 학위. 그 회사가 하이닉스. 20년 뒤 부자가 돼서 하고 싶던 가게를 차리고 행복하다.\n\n[2] 4학년. 졸업하고 취업해야 하는데 교환학생 마지막 기회가 있다.\n  A) 독일 교환 → 졸업 유예, 대출. 당장은 손해 같지만, 나중에 유럽 회사에서 문화적 맥락과 영어 자신감이 된다.\n  B) 제때 졸업 → 부담은 적지만 20대에 뭘 놓쳤나 싶다. 나중에 간 유럽 여행은 별로였고, 잘한 선택이라고 생각한다.\n\n[3] 30대. 좋은 회사, 좋은 매니저, 승진 예정, 딸의 어린이집, 행복한 가족. 그때 빠르게 크는 업계의 무명 스타트업이 나를 원한다.\n  남을까, 떠날까? → 결말을 보여주지 마.\n  \"어떻게 끝날지 나도 모른다. 괜찮다. 정해진 이야기가 아니니까.\n   결말은 내 노력과 추진력과 믿음으로 내가 만드는 통로다. 여러분도 마찬가지다.\"\n\n조건: 한/영 토글. 줌 화면공유와 모바일 모두 지원. GitHub Pages에 정적 배포.\n역할별 서브 에이전트 5개로 나눠서 진행: 서사, 디자인, 코드, 리뷰, QA·배포.",
+        "en": "Build an interactive webpage for Korea University Business School F.C.C. (December 2026).\nI am attaching the pre-session questionnaire from 8 undergrads. Never include any student names or contact info.\n\nStructure:\n  1) Three real forks from my life. Let students pick directly and see how each path plays out.\n  2) Q&A grouping the students' questions by theme.\n  3) Final hidden twist: this page itself was built by AI agents.\n\nRaw scenarios:\n[1] Age 19. Family is not wealthy and I bombed the CSAT. I want to retake it; my father tells me to get a job in our hometown.\n  A) Retake → Korea University → mediocre company, frustrating promotion ladder. 15 years later AI shakes up my job.\n  B) Industrial complex job, study at night → fast promotions, online degree. That company turns out to be Hynix. 20 years later I am wealthy, run a shop I love, and feel happy.\n\n[2] Senior year. Need to graduate and get a job, and this is my last chance to apply for an exchange semester.\n  A) Exchange in Germany → delayed graduation, extra loan. Feels like a loss at first, then years later gives me cultural context and English confidence at a European company.\n  B) Graduate on time → lighter burden, lingering wonder about what I missed in my 20s. A later vacation to Europe is underwhelming, so I feel I made the right call.\n\n[3] 30s. Good company, good manager, promotion lined up, great daycare for my daughter, happy family. Then an unknown startup in a fast-growing industry wants what I am good at.\n  Stay or leave? → Do not show an ending.\n  \"I do not know how it will end. And that is okay. It is not a preset story.\n   It is a passage whose ending I write myself through effort, drive, and belief. Same for you too.\"\n\nRequirements: KR/EN toggle. Work cleanly on both Zoom screenshare and mobile. Static deploy to GitHub Pages.\nSplit across 5 role-specialized sub-agents: Scenario, Design, Code, Review, QA & Deploy."
       }
     },
     "unifying_punchline": {
@@ -1603,8 +1603,8 @@
       "en": "Restart from Act 1"
     },
     "footer_org": {
-      "ko": "고려대학교 경영대학 · Friday Career Chat",
-      "en": "Korea University Business School · Friday Career Chat"
+      "ko": "고려대학교 경영대학 F.C.C. · 개인 발표 자료 (Mistral AI 공식 입장이 아닙니다)",
+      "en": "Korea University Business School F.C.C. · Personal notes (views are my own, not official Mistral AI positions)"
     },
     "footer_curtain_btn": {
       "ko": "마지막 한 가지",
@@ -1841,8 +1841,8 @@
           "korea"
         ],
         "closed": {
-          "ko": "외부 멀티테넌트 클라우드 전송 전제, 망분리 환경 제약",
-          "en": "Requires external cloud transit; friction in air-gapped networks"
+          "ko": "외부 클라우드 전송이 기본 전제여서 망분리나 데이터 상주 규제가 엄격한 환경에서는 제약이 생길 수 있습니다",
+          "en": "Cloud transit is the default, which can add friction under strict air-gapped or residency rules"
         }
       },
       {
@@ -1851,8 +1851,8 @@
           "security"
         ],
         "closed": {
-          "ko": "모델 업그레이드 및 정책 변경 시 동작 변화 위험과 벤더 종속",
-          "en": "Silent upstream model drift and ongoing vendor lock-in"
+          "ko": "외부 API 모델 업데이트와 정책 변경 주기에 맞춰 운영 동작을 재검증해야 합니다",
+          "en": "Upstream API updates follow the vendor release cycle and require ongoing re-validation"
         }
       },
       {
@@ -1861,8 +1861,8 @@
           "korea"
         ],
         "closed": {
-          "ko": "범용 대형 모델 고정 과금으로 대규모 트래픽 시 단가 상승",
-          "en": "One-size-fits-all token pricing spikes at enterprise volume"
+          "ko": "범용 대형 모델 중심의 토큰 과금 구조는 대규모 트래픽에서 단가 부담이 커질 수 있습니다",
+          "en": "General-purpose token pricing can scale steeply at high enterprise request volume"
         }
       },
       {
@@ -1871,8 +1871,8 @@
           "security"
         ],
         "closed": {
-          "ko": "표준 문서와 티켓 중심 지원으로 깊은 현장 공동 설계에 한계",
-          "en": "Standard docs and ticket queues with limited co-engineering"
+          "ko": "표준 클라우드 API는 빠른 초기 도입에 강점이 있으나, 깊은 현장 공동 설계에는 한계가 있을 수 있습니다",
+          "en": "Standard cloud APIs are great for fast starts, while deep on-site co-engineering can be harder to tailor"
         }
       }
     ],
@@ -1890,18 +1890,18 @@
     },
     "act3_agent_why": {
       "ko": [
-        "Opus가 발표의 서사, 톤, 이중언어 문장을 코드 구현과 분리해 문장의 밀도를 먼저 고정했습니다.",
-        "Astra가 Mistral Aura 토큰, 타이포, 모바일 및 Zoom 발표 가독성 규칙을 별도 명세로 설계했습니다.",
-        "Sol이 확정된 콘텐츠와 디자인 명세를 기준으로 제로 의존성 정적 웹앱을 구현했습니다.",
-        "ML4가 문체 일관성, 개인정보 및 기밀 누수, 스포일러 차단 여부를 교차 리뷰했습니다.",
-        "GLM이 자동화 QA 검증을 거쳐 검증된 산출물만 GitHub Pages로 정적 배포했습니다."
+        "발표의 서사, 톤, 이중언어 문장을 코드 구현과 분리해 문장의 밀도를 먼저 고정했습니다.",
+        "색상 토큰, 타이포, 모바일 및 Zoom 발표 가독성 규칙을 별도 명세로 설계했습니다.",
+        "확정된 콘텐츠와 디자인 명세를 기준으로 제로 의존성 정적 웹앱을 구현했습니다.",
+        "문체 일관성, 개인정보 및 기밀 누수, 스포일러 차단 여부를 독립적으로 교차 리뷰했습니다.",
+        "자동화 QA 검증을 거쳐 검증된 산출물만 GitHub Pages로 정적 배포했습니다."
       ],
       "en": [
-        "Opus separated narrative craft and bilingual copy from coding to keep every sentence crisp and authentic.",
-        "Astra defined Aura tokens, typography, dark transitions, and Zoom/mobile ergonomics upfront.",
-        "Sol implemented the zero-dependency static web app directly against the frozen content and design specs.",
-        "ML4 cross-reviewed copy consistency, privacy/NDA hygiene, and spoiler guards.",
-        "GLM verified functional QA checks and packaged the validated static output for GitHub Pages."
+        "Separating narrative craft and bilingual copy from coding kept every sentence crisp and authentic.",
+        "Defining visual tokens, typography, dark transitions, and Zoom/mobile ergonomics upfront prevented generic UI.",
+        "Implementing directly against frozen content and design specs produced clean, zero-dependency static code.",
+        "An independent review pass verified copy consistency, privacy/NDA hygiene, and spoiler guards.",
+        "Automated QA verification and static packaging kept deployment clean and ready for live sharing."
       ]
     }
   }

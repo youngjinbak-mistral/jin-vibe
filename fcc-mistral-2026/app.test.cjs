@@ -88,7 +88,7 @@ test('Data integrity, preserved Youngjin edits & EN sync in deep-answers.js and 
   assert.strictEqual(data.act3_reveal.pipeline.agents.length, 5);
 });
 
-test('Privacy & confidentiality audit: zero student PII and zero confidential client names', () => {
+test('Privacy & confidentiality audit: zero student PII, zero confidential client names, zero model names in Act 3', () => {
   const bundle = ['index.html', 'styles.css', 'data.js', 'deep-answers.js', 'components.js', 'app.js']
     .map((f) => fs.readFileSync(path.join(DIR, f), 'utf8'))
     .join('\n');
@@ -97,6 +97,14 @@ test('Privacy & confidentiality audit: zero student PII and zero confidential cl
   ['KB국민', '신한은행', '하나은행', '우리은행', '삼성전자', '현대차', '네이버클라우드'].forEach((term) => {
     assert.strictEqual(bundle.includes(term), false, 'Unexpected confidential client term: ' + term);
   });
+  const act3Json = JSON.stringify({
+    reveal: data.act3_reveal,
+    why: data.enrichment.act3_agent_why,
+  });
+  assert.strictEqual(/모델 5개|5-모델|5-Model|Split across 5 models/i.test(act3Json), false, 'Model-split phrasing leaked in Act 3');
+  assert.strictEqual(/서사\(|디자인\(|코드\(|리뷰\(|배포\(/i.test(act3Json), false, 'Parenthetical model name leaked in Act 3');
+  assert.ok(data.ui.footer_org.ko.includes('공식 입장이 아닙니다'));
+  assert.ok(data.ui.footer_org.en.includes('not official Mistral AI positions'));
 });
 
 test('Zero code comments, zero em dashes or prose double-hyphens across all 8 files & relative asset paths', () => {

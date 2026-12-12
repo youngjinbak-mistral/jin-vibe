@@ -1,6 +1,6 @@
 # F.C.C. · Mistral AI | Interactive Playable Presentation
 
-Standalone zero-dependency bilingual (`KR` / `EN`) playable presentation built for Youngjin Bak's Korea University Business School Friday Career Chat (F.C.C.) Mistral AI session, styled with Mistral Aura design tokens and restrained Korea University crimson seasoning.
+Standalone zero-dependency bilingual (`KR` / `EN`) playable presentation built for Youngjin Bak's Korea University Business School Friday Career Chat (F.C.C.) Mistral AI session, styled with Mistral-inspired warm editorial tokens and restrained Korea University crimson seasoning.
 
 ## Run Locally or on GitHub Pages
 
@@ -40,7 +40,7 @@ The 6 deep reflection cards in Act 2 Chapter 5 are stored in a standalone, human
 ## Architecture
 
 - `index.html` : Semantic HTML5 shell with relative paths only and thin 2px Mistral 5-band brand bar
-- `styles.css` : Authentic Mistral Aura tokens (`--cream-50`, `--steel-950`, `--orange-500`), Korea University `#8c1d40` seasoning, 4px Aura corner-dots, tight 2px to 8px radii, zero box-shadows, Zoom-friendly `--text-body` typography, Presenter Mode, `prefers-reduced-motion`, and responsive 375px to 1440px rules
+- `styles.css` : Warm cream and deep steel tokens (`--cream-50`, `--steel-950`, `--orange-500`), Korea University `#8c1d40` seasoning, 4px corner-dots, tight 2px to 8px radii, zero box-shadows, Zoom-friendly `--text-body` typography, Presenter Mode, `prefers-reduced-motion`, and responsive 375px to 1440px rules
 - `data.js` : Complete bilingual session dataset (`window.FCC_DATA`)
 - `deep-answers.js` : Standalone editable Chapter 5 reflections (`window.FCC_DEEP_ANSWERS`)
 - `components.js` : Pure HTML/SVG renderers (`window.FCC_COMPONENTS`)
